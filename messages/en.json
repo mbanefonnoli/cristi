@@ -125,7 +125,8 @@
       "consentRequired": "I need your agreement before I can store your details.",
       "turnstileRequired": "Please complete the spam check.",
       "turnstileFailed": "The spam check did not pass. Please reload the page and try again.",
-      "rateLimited": "That is a lot of requests from one connection. Please try again later, or call me directly."
+      "rateLimited": "That is a lot of requests from one connection. Please try again later, or call me directly.",
+      "generic": "Please check this field."
     }
   },
   "offices": {

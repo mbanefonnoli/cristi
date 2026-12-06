@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
@@ -11,6 +10,7 @@ import {
   CONTACT_PREF,
   DEMO_FOR,
   fieldErrors,
+  isValidationKey,
   leadSchema,
   type ContactPref,
   type DemoFor,
@@ -31,15 +31,39 @@ const FIELD_ORDER = [
   'form',
 ] as const;
 
-export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
+export type DemoFormPreselection = {
+  /** Product slug from `?product=`, already validated on the server. */
+  product: string | null;
+  /** `?demo_for=`, already validated on the server. */
+  demoFor: DemoFor | null;
+  /** True when `?monthly=1`. */
+  monthly: boolean;
+  /** utm_* parameters, forwarded with the lead. */
+  utm: Record<string, string>;
+};
+
+/**
+ * Preselection arrives as props rather than from `useSearchParams`, so the
+ * form is present in the server-rendered HTML instead of behind a Suspense
+ * fallback. On a lead-capture page the form has to be there on first paint.
+ */
+export function DemoForm({
+  turnstileSiteKey,
+  preselection,
+}: {
+  turnstileSiteKey: string;
+  preselection: DemoFormPreselection;
+}) {
   const t = useTranslations('demo');
   const tc = useTranslations('common');
   const locale = useLocale();
-  const searchParams = useSearchParams();
 
-  const preselectedProduct = searchParams.get('product');
-  const preselectedDemoFor = searchParams.get('demo_for');
-  const preselectedMonthly = searchParams.get('monthly') === '1';
+  const {
+    product: preselectedProduct,
+    demoFor: preselectedDemoFor,
+    monthly: preselectedMonthly,
+    utm,
+  } = preselection;
 
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('+40');
@@ -49,10 +73,8 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
       ? [preselectedProduct]
       : [],
   );
-  const [demoFor, setDemoFor] = useState<DemoFor | ''>(() =>
-    (DEMO_FOR as readonly string[]).includes(preselectedDemoFor ?? '')
-      ? (preselectedDemoFor as DemoFor)
-      : '',
+  const [demoFor, setDemoFor] = useState<DemoFor | ''>(
+    preselectedDemoFor ?? '',
   );
   const [contactPref, setContactPref] = useState<ContactPref | ''>('');
   const [preferredTimes, setPreferredTimes] = useState('');
@@ -76,6 +98,18 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
   const onToken = useCallback((token: string | null) => {
     setTurnstileToken(token);
   }, []);
+
+  /**
+   * Translates a validation message key.
+   *
+   * Only keys this app defines are translated; anything else (a raw Zod
+   * message, or a key from a newer server build) falls back to a generic
+   * sentence rather than showing the visitor English internals.
+   */
+  const vt = useCallback(
+    (key: string) => (isValidationKey(key) ? t(`validation.${key}`) : t('validation.generic')),
+    [t],
+  );
 
   // Move focus to whichever block just appeared, so the outcome is announced.
   useEffect(() => {
@@ -120,9 +154,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
       wantsMonthlyInfo,
       consentGiven,
       sourcePage: typeof window !== 'undefined' ? window.location.pathname : '',
-      utm: Object.fromEntries(
-        [...searchParams.entries()].filter(([key]) => key.startsWith('utm_')),
-      ),
+      utm,
     };
 
     // Same schema the server runs, so the browser catches the same problems.
@@ -214,7 +246,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
             {orderedErrors.map(({ field, key }) => (
               <li key={field}>
                 <a href={`#${field}`} className="underline">
-                  {t(`validation.${key}`)}
+                  {vt(key)}
                 </a>
               </li>
             ))}
@@ -253,7 +285,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         />
         {errors.fullName && (
           <p id="fullName-error" className="mt-2 text-sm text-danger">
-            {t(`validation.${errors.fullName}`)}
+            {vt(errors.fullName)}
           </p>
         )}
       </div>
@@ -282,7 +314,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         </p>
         {errors.phone && (
           <p id="phone-error" className="mt-2 text-sm text-danger">
-            {t(`validation.${errors.phone}`)}
+            {vt(errors.phone)}
           </p>
         )}
       </div>
@@ -307,7 +339,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         />
         {errors.email && (
           <p id="email-error" className="mt-2 text-sm text-danger">
-            {t(`validation.${errors.email}`)}
+            {vt(errors.email)}
           </p>
         )}
       </div>
@@ -337,11 +369,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
       </fieldset>
 
       {/* --------------------------------------------------------- Demo for */}
-      <fieldset
-        id="demoFor"
-        aria-invalid={errors.demoFor ? 'true' : undefined}
-        aria-describedby={describedBy('demoFor')}
-      >
+      <fieldset id="demoFor" aria-describedby={describedBy('demoFor')}>
         <legend className="block font-medium text-ink">
           {t('demoFor')} <span aria-hidden className="text-danger">*</span>
           <span className="sr-only"> ({t('required')})</span>
@@ -369,17 +397,13 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         </div>
         {errors.demoFor && (
           <p id="demoFor-error" className="mt-2 text-sm text-danger">
-            {t(`validation.${errors.demoFor}`)}
+            {vt(errors.demoFor)}
           </p>
         )}
       </fieldset>
 
       {/* --------------------------------------------------- Contact method */}
-      <fieldset
-        id="contactPref"
-        aria-invalid={errors.contactPref ? 'true' : undefined}
-        aria-describedby={describedBy('contactPref')}
-      >
+      <fieldset id="contactPref" aria-describedby={describedBy('contactPref')}>
         <legend className="block font-medium text-ink">
           {t('contactPref')} <span aria-hidden className="text-danger">*</span>
           <span className="sr-only"> ({t('required')})</span>
@@ -409,7 +433,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         </div>
         {errors.contactPref && (
           <p id="contactPref-error" className="mt-2 text-sm text-danger">
-            {t(`validation.${errors.contactPref}`)}
+            {vt(errors.contactPref)}
           </p>
         )}
       </fieldset>
@@ -448,7 +472,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         />
         {errors.message && (
           <p id="message-error" className="mt-2 text-sm text-danger">
-            {t(`validation.${errors.message}`)}
+            {vt(errors.message)}
           </p>
         )}
       </div>
@@ -491,7 +515,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         </p>
         {errors.consentGiven && (
           <p id="consentGiven-error" className="mt-2 pl-8 text-sm text-danger">
-            {t(`validation.${errors.consentGiven}`)}
+            {vt(errors.consentGiven)}
           </p>
         )}
       </div>
@@ -523,7 +547,7 @@ export function DemoForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         />
         {errors.turnstileToken && (
           <p id="turnstileToken-error" className="mt-2 text-sm text-danger">
-            {t(`validation.${errors.turnstileToken}`)}
+            {vt(errors.turnstileToken)}
           </p>
         )}
       </div>

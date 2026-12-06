@@ -125,7 +125,8 @@
       "consentRequired": "Am nevoie de acordul dumneavoastră pentru a vă putea păstra datele.",
       "turnstileRequired": "Vă rugăm să finalizați verificarea anti-spam.",
       "turnstileFailed": "Verificarea anti-spam nu a trecut. Vă rugăm să reîncărcați pagina și să încercați din nou.",
-      "rateLimited": "Au fost trimise prea multe solicitări de la aceeași conexiune. Încercați mai târziu sau sunați-mă direct."
+      "rateLimited": "Au fost trimise prea multe solicitări de la aceeași conexiune. Încercați mai târziu sau sunați-mă direct.",
+      "generic": "Vă rugăm să verificați acest câmp."
     }
   },
   "offices": {
