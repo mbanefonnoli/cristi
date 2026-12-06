@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { fontClassNames } from '@/lib/fonts';
 import { site } from '@/config/site';
 
@@ -24,12 +26,12 @@ export default function RootNotFound() {
             Pagina nu există sau a fost mutată.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="/en" className="btn-primary">
+            <Link href="/en" className="btn-primary">
               English
-            </a>
-            <a href="/ro" className="btn-secondary" lang="ro">
+            </Link>
+            <Link href="/ro" className="btn-secondary" lang="ro">
               Română
-            </a>
+            </Link>
           </div>
           <p className="mt-10 text-sm text-muted">
             {site.name} — {site.phoneDisplay}

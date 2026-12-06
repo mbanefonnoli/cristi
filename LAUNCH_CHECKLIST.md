@@ -1,0 +1,215 @@
+# Launch checklist — harmonizedhome.com
+
+Target launch: **10 December 2026.**
+
+Work top to bottom. Anything in **Blockers** must be done before the domain
+points at the site — several of them are legal or compliance items, not
+polish.
+
+---
+
+## Blockers — do not launch without these
+
+### Approval and identity
+
+- [ ] **Enagic / upline approval of the site obtained.** Send them the
+      preview URL and get the sign-off in writing. Distributor agreements
+      usually restrict what a distributor may publish; this is the one item
+      that can force a rewrite, so do it first, not last.
+- [ ] Confirm Cristi's distributor status is active and that he may present
+      these five machines.
+- [ ] Fill in `site.legalName` and `site.legalAddress` in
+      [`config/site.ts`](config/site.ts) — both are `TODO` placeholders and
+      they appear on all four legal pages.
+- [ ] Replace the placeholder phone, WhatsApp and email in `config/site.ts`
+      with Cristi's real ones (`+40700000000` is a placeholder).
+
+### Legal pages
+
+- [ ] **Cristi reads all four legal pages end to end** (`/privacy`, `/terms`,
+      `/returns`, `/cookies`, in both languages) and confirms they describe
+      what he actually does. They are marked **DRAFT** and are written to be
+      understood, not lawyer-reviewed.
+- [ ] Resolve the `TODO`s inside [`content/legal.ts`](content/legal.ts):
+  - [ ] the GDPR Chapter V safeguard each US processor currently relies on
+  - [ ] the exact withdrawal window, who the purchase contract is with, and
+        the return procedure, from Enagic's current distributor terms
+  - [ ] warranty length and claim procedure per model
+- [ ] Remove `robots: { index: false }` from the four legal pages
+      (`app/[locale]/{privacy,terms,returns,cookies}/page.tsx`) and add their
+      paths to [`app/sitemap.ts`](app/sitemap.ts). They are deliberately
+      excluded from indexing while they say DRAFT.
+- [ ] Remove the DRAFT banner from `components/LegalPage.tsx` once reviewed.
+- [ ] Consider having the privacy policy checked by someone qualified. Cristi
+      is the data controller personally.
+
+### Product content
+
+- [ ] **Every `TODO` in [`content/products.ts`](content/products.ts) filled
+      from Enagic's official brochures** — descriptions, taglines, all eight
+      spec rows per machine, care and filter notes, and FAQ answers, in
+      **both** English and Romanian. Run `grep -rn "TODO" content/ config/`
+      to list what is left.
+- [ ] Decide per machine whether to publish a price. Leaving `price: null`
+      shows "Ask for the current price", which is correct if prices move.
+- [ ] Replace `home.aboutBody` in `messages/en.json` and `messages/ro.json`
+      with Cristi's own bio, in the first person.
+
+### Photos
+
+- [ ] Product stills in `public/products/<slug>/` as WebP under 200 KB.
+- [ ] 360° frame sequences in `public/products/<slug>/360/` (see the README).
+- [ ] Set `photosAvailable: true` and the correct `threeSixtyFrames` for each
+      product that has photos.
+- [ ] Hero photo, offices photo and Cristi's portrait. Every remaining grey
+      box on the site is a labelled placeholder.
+- [ ] Logo, favicon and an Open Graph image.
+- [ ] Check every `alt` text: descriptive, and **no health claims**.
+
+### Services and environment
+
+- [ ] Supabase project created **in the EU (Frankfurt)** region — not US.
+- [ ] `supabase/migrations/001_leads.sql` run; confirm `leads` and
+      `lead_submissions` exist and that **RLS is on with no policies**.
+- [ ] Schedule `prune_lead_submissions()` (daily) and `prune_inactive_leads()`
+      (monthly) in Supabase Cron. The 24-month retention is a promise made in
+      the privacy policy — it needs something actually enforcing it.
+- [ ] Resend account, and the sending domain **verified with SPF and DKIM**.
+      Until this is done, confirmation emails go to spam.
+- [ ] `EMAIL_FROM` set to a verified sender on that domain.
+- [ ] Twilio number active, able to send SMS to Romanian mobiles, with
+      enough balance. Check whether alphanumeric sender IDs need
+      pre-registration for Romania.
+- [ ] Cloudflare Turnstile site created for `harmonizedhome.com`; site key and
+      secret key set.
+- [ ] `ADMIN_USER` and `ADMIN_PASSWORD` set to a strong, unique password
+      stored in a password manager. `/admin` exposes every lead's personal
+      data behind this one password.
+- [ ] All variables from `.env.example` set in Vercel for **Production** and
+      **Preview**.
+- [ ] `NEXT_PUBLIC_SITE_URL=https://harmonizedhome.com` in Production.
+
+### Domain
+
+- [ ] `harmonizedhome.com` purchased.
+- [ ] Domain added in Vercel, apex and `www` both configured.
+- [ ] SSL certificate issued; Vercel shows "Valid Configuration".
+- [ ] `https://harmonizedhome.com` and `http://` both resolve to HTTPS.
+- [ ] `www` redirects to the apex (or the other way — just pick one).
+
+### End-to-end test
+
+- [ ] **Submit the demo form on a real phone, on mobile data, in Romanian**,
+      and confirm all four outcomes:
+  - [ ] the lead appears in `/admin`
+  - [ ] Cristi receives the alert email, with working `tel:` and WhatsApp links
+  - [ ] Cristi receives the SMS
+  - [ ] the customer receives the confirmation email, in Romanian, not in spam
+- [ ] Repeat in English.
+- [ ] Submit from a product page and confirm that machine arrives preselected.
+- [ ] Submit from the offices CTA and confirm `demo_for=office` arrives.
+- [ ] Try submitting with the consent box unticked — it must be refused.
+- [ ] Submit six times in an hour from one connection — the sixth must be
+      rate-limited.
+- [ ] Delete the test leads from the database afterwards.
+
+### Compliance read-through
+
+- [ ] Read every page in both languages looking only for health, medical,
+      cure, prevention or disease claims. Include alt text, meta descriptions
+      and JSON-LD. Anything found gets rewritten, not softened.
+- [ ] Same pass for earnings or "financial freedom" claims.
+- [ ] Confirm the footer disclaimer appears on every page, in both languages.
+- [ ] Confirm `flags.showTestimonials` is still `false` unless real
+      testimonials exist **with written permission**.
+- [ ] Confirm the consent checkbox is unticked on first load.
+- [ ] Confirm no cookie-setting script has been added. If one has, a consent
+      banner is now mandatory and the cookies page must be updated.
+
+---
+
+## Verify before launch
+
+### Build and code
+
+- [ ] `pnpm build` passes
+- [ ] `pnpm typecheck` passes
+- [ ] `pnpm lint` passes with no warnings
+- [ ] No `.env` file committed; `git log -p -- .env*` shows nothing secret
+
+### Responsive and accessibility
+
+- [ ] Every page checked at **375**, **768** and **1280** px
+- [ ] Primary CTA visible without scrolling on mobile (375px)
+- [ ] Sticky mobile bar does not cover the footer or any form control
+- [ ] Tab through the home page, a product page and the demo form: focus is
+      always visible and never trapped
+- [ ] 360° viewer operable with left/right arrow keys and with the slider
+- [ ] FAQ accordion operable by keyboard
+- [ ] Form errors announced — submit the empty form with a screen reader on
+- [ ] Text contrast ≥ 4.5:1 everywhere (check white-on-green buttons)
+- [ ] Zoom to 200%: nothing clipped or overlapping
+- [ ] Test with `prefers-reduced-motion: reduce` enabled
+
+### i18n
+
+- [ ] A browser set to Romanian lands on `/ro`; anything else lands on `/en`
+- [ ] The language switcher keeps you on the same page
+- [ ] No English text left on Romanian pages, and no untranslated keys
+- [ ] Romanian diacritics render correctly (ă â î ș ț)
+
+### SEO
+
+- [ ] Every page has a unique `<title>` and meta description, in both languages
+- [ ] `hreflang` alternates correct on all pages (`en`, `ro`, `x-default`)
+- [ ] `https://harmonizedhome.com/sitemap.xml` loads and lists both languages
+- [ ] `robots.txt` disallows `/admin`
+- [ ] `llms.txt` loads and reads correctly
+- [ ] `Product` JSON-LD validates, with **no `offers`** while price is null
+      and **no `aggregateRating`** anywhere
+- [ ] `LocalBusiness` JSON-LD validates
+- [ ] Open Graph preview looks right (paste a link into WhatsApp)
+- [ ] Every image is WebP and under 200 KB
+
+### Privacy and security
+
+- [ ] `/admin` returns 401 without credentials, from a logged-out browser
+- [ ] `/admin/export` also returns 401 without credentials
+- [ ] `/admin` is not in the sitemap and is disallowed in `robots.txt`
+- [ ] The service role key is not in any client bundle:
+      `grep -r "service_role" .next/static/` returns nothing
+- [ ] Confirm raw IPs are not stored — `lead_submissions` holds hashes only
+- [ ] Vercel Web Analytics enabled; no other third-party script present
+
+---
+
+## After launch
+
+- [ ] Google Search Console: property created, ownership verified, sitemap
+      submitted
+- [ ] Google Business Profile created for Constanța, with the same phone
+      number and no health claims in the description
+- [ ] Add Cristi's public profile links to `sameAs` in
+      [`lib/seo.ts`](lib/seo.ts) if he has any
+- [ ] Send a test lead a week after launch to confirm nothing has silently
+      broken (API keys expire, Twilio balances run out)
+- [ ] Write the six seeded blog posts and set `draft: false` as each is done
+- [ ] Diarise: review the 24-month lead retention is actually running
+
+---
+
+## Known deliberate gaps in v1
+
+Not oversights — scoped out, and worth saying out loud so nobody "fixes"
+them by accident:
+
+- **No checkout, payments or ordering.** Enagic has no public order API and
+  Cristi's distributor setup is not confirmed. Every buying intent routes to
+  a demo booking.
+- **No CMS.** Blog posts are MDX files in the repo, edited by committing.
+- **No testimonials.** The section exists behind a flag and stays off until
+  real ones with written permission exist.
+- **No cookie banner,** because nothing requiring consent is set. This
+  becomes wrong the moment a third-party script is added.
+- **Prices are hidden by default** (`price: null`) rather than risking a
+  stale figure.
