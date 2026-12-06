@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+/*
+ * ---------------------------------------------------------------------------
+ * Brand tokens — the only place colours, radii and fonts are defined.
+ * Cristi has not finalised branding, so changing a value here changes it
+ * everywhere. Do not hard-code hex values in components.
+ * ---------------------------------------------------------------------------
+ */
+@theme {
+  /* Brand */
+  --color-primary: #2f5d50;
+  --color-primary-hover: #26483f;
+  --color-primary-contrast: #ffffff;
+
+  /* Text */
+  --color-ink: #1f1f1f;
+  --color-muted: #45413b;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-sand: #f5f3ef;
+  --color-line: #d9d6d0;
+
+  /* Feedback */
+  --color-danger: #8f2d1f;
+  --color-success: #2f5d50;
+
+  /* Radii — rounded 8–12px */
+  --radius-card: 12px;
+  --radius-control: 8px;
+
+  /* Type */
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    /* Room for the sticky mobile action bar. */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Visible focus ring on every interactive element (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Respect the user's motion preference everywhere (WCAG 2.3.3). */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility btn {
+  /* Minimum 44px touch target on every primary control. */
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control px-5 py-3 text-base font-medium transition-colors;
+}
+
+@utility btn-primary {
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control bg-primary px-5 py-3 text-base font-medium text-primary-contrast transition-colors hover:bg-primary-hover;
+}
+
+@utility btn-secondary {
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border border-primary bg-transparent px-5 py-3 text-base font-medium text-primary transition-colors hover:bg-sand;
+}
+
+@utility btn-quiet {
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border border-line bg-surface px-5 py-3 text-base font-medium text-ink transition-colors hover:bg-sand;
+}
+
+@utility card {
+  @apply rounded-card border border-line bg-surface;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+}
+
+@utility prose-body {
+  @apply text-base leading-relaxed text-muted;
+}
+
+/* Grey box standing in for a photo Cristi will supply later. */
+@utility photo-placeholder {
+  @apply flex items-center justify-center rounded-card border border-dashed border-line bg-sand p-6 text-center text-sm text-muted;
+}
