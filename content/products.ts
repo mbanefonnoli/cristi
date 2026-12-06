@@ -38,6 +38,12 @@ export type Product = {
   currency: 'RON';
   /** Number of frames in public/products/<slug>/360/. 0 = no sequence yet. */
   threeSixtyFrames: number;
+  /**
+   * False while the files listed in `images` do not exist yet. The gallery
+   * then renders labelled placeholders instead of broken <Image> tags.
+   * Flip to true for a product once its WebP photos are in /public.
+   */
+  photosAvailable: boolean;
   /** Still images used for the thumbnail strip and as the 360 fallback. */
   images: { src: string; alt: LocalizedText }[];
   specs: ProductSpec[];
@@ -117,6 +123,7 @@ export const products: Product[] = [
     price: null,
     currency: 'RON',
     threeSixtyFrames: 0,
+    photosAvailable: false,
     images: placeholderImages('k8', 'Kangen K8'),
     specs: placeholderSpecs(),
     care: placeholderCare(),
@@ -133,6 +140,7 @@ export const products: Product[] = [
     price: null,
     currency: 'RON',
     threeSixtyFrames: 0,
+    photosAvailable: false,
     images: placeholderImages('sd501', 'Kangen SD501'),
     specs: placeholderSpecs(),
     care: placeholderCare(),
@@ -149,6 +157,7 @@ export const products: Product[] = [
     price: null,
     currency: 'RON',
     threeSixtyFrames: 0,
+    photosAvailable: false,
     images: placeholderImages('sd501-platinum', 'Kangen SD501 Platinum'),
     specs: placeholderSpecs(),
     care: placeholderCare(),
@@ -165,6 +174,7 @@ export const products: Product[] = [
     price: null,
     currency: 'RON',
     threeSixtyFrames: 0,
+    photosAvailable: false,
     images: placeholderImages('anespa-dx', 'Anespa DX'),
     specs: placeholderSpecs(),
     care: placeholderCare(),
@@ -181,6 +191,7 @@ export const products: Product[] = [
     price: null,
     currency: 'RON',
     threeSixtyFrames: 0,
+    photosAvailable: false,
     images: placeholderImages('emguard', 'E-Mguard'),
     specs: placeholderSpecs(),
     care: placeholderCare(),
