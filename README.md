@@ -341,6 +341,38 @@ Cristi.
 
 ## Deploying to Vercel
 
+### Why Vercel and not Cloudflare
+
+Cloudflare Workers is cheaper and would probably work. It was not chosen
+because of one specific file: [`proxy.ts`](proxy.ts).
+
+Next.js 16 renamed `middleware.ts` to `proxy.ts` and made it Node.js-only.
+`@opennextjs/cloudflare` supports it, but **as an experimental feature**. In
+this project `proxy.ts` is the only thing standing between the public
+internet and `/admin`, which lists every lead's name, phone number and email
+address. An experimental code path is the wrong place for the access control
+on a page full of personal data.
+
+The honest trade-off:
+
+| | Vercel | Cloudflare Workers |
+| --- | --- | --- |
+| Cost | **$20/mo** — Hobby forbids commercial use, and this is a commercial site | Free tier allows commercial use; ~$5/mo paid |
+| `proxy.ts` (admin auth + i18n) | First-party, supported | Experimental |
+| `next/image` | Built in | Needs Cloudflare Images or a custom loader |
+| Web Analytics | Already wired up, cookieless | Would need swapping (also cookieless, so the no-banner position survives) |
+| Function region | Can be pinned to Frankfurt (`fra1`) | Runs globally at the edge |
+
+Pinning functions to Frankfurt is worth doing: it is the closest region to
+Constanța, and it keeps lead processing in the EU alongside the Supabase
+database, which makes the privacy policy easier to stand behind.
+
+Revisit Cloudflare if the hosting bill ever matters more than it does now,
+but only once OpenNext's `proxy.ts` support is no longer marked experimental
+— and re-test the `/admin` 401 before and after the move.
+
+### Steps
+
 1. Push the repo to GitHub.
 2. In Vercel, **Add New → Project** and import it. The framework is detected;
    no build settings to change.

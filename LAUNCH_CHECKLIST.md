@@ -87,6 +87,10 @@ polish.
       data behind this one password.
 - [ ] All variables from `.env.example` set in Vercel for **Production** and
       **Preview**.
+- [ ] Vercel **Pro** plan active. The free Hobby plan forbids commercial use,
+      and this site promotes a business.
+- [ ] Function region set to **Frankfurt (`fra1`)** — closest to Constanța,
+      and it keeps lead processing in the EU next to the database.
 - [ ] `NEXT_PUBLIC_SITE_URL=https://harmonizedhome.com` in Production.
 
 ### Domain
