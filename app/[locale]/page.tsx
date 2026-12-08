@@ -7,7 +7,7 @@ import { isLocale, type Locale } from '@/i18n/routing';
 import { mailtoHref, site, telHref, waHref } from '@/config/site';
 import { flags } from '@/config/flags';
 import { products } from '@/content/products';
-import { getLatestPosts, formatPostDate } from '@/lib/blog';
+import { getLatestPosts, formatPostDate, postDate } from '@/lib/posts';
 import { canonicalFor } from '@/lib/seo';
 import { Section } from '@/components/Section';
 import { ProductCard } from '@/components/ProductCard';
@@ -45,7 +45,7 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale });
-  const latestPosts = getLatestPosts(locale, 3);
+  const latestPosts = await getLatestPosts(locale, 3);
 
   const steps = [
     { title: t('home.howStep1Title'), body: t('home.howStep1Body') },
@@ -168,7 +168,7 @@ export default async function HomePage({
         ) : (
           <ul className="grid gap-6 md:grid-cols-3">
             {latestPosts.map((post) => (
-              <li key={post.slug} className="card p-6">
+              <li key={post.id} className="card p-6">
                 <p className="text-sm text-muted">
                   {t(`blog.categories.${post.category}`)}
                 </p>
@@ -182,8 +182,8 @@ export default async function HomePage({
                 </h3>
                 <p className="prose-body mt-2 text-sm">{post.excerpt}</p>
                 <p className="mt-3 text-xs text-muted">
-                  <time dateTime={post.date}>
-                    {formatPostDate(post.date, locale)}
+                  <time dateTime={postDate(post)}>
+                    {formatPostDate(postDate(post), locale)}
                   </time>
                 </p>
               </li>

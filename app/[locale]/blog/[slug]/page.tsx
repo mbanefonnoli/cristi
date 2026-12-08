@@ -1,21 +1,20 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { MDXRemote } from 'next-mdx-remote/rsc';
 
 import { Link } from '@/i18n/navigation';
-import { isLocale, locales, type Locale } from '@/i18n/routing';
+import { isLocale, type Locale } from '@/i18n/routing';
 import { site } from '@/config/site';
 import { canonicalFor } from '@/lib/seo';
-import { formatPostDate, getPost, getPosts } from '@/lib/blog';
+import { formatPostDate, getPublishedPost, postDate } from '@/lib/posts';
 import { Breadcrumb } from '@/components/Breadcrumb';
-import { mdxComponents } from '@/components/mdxComponents';
+import { PostBody } from '@/components/PostBody';
 
-export function generateStaticParams() {
-  return locales.flatMap((locale) =>
-    getPosts(locale).map((post) => ({ locale, slug: post.slug })),
-  );
-}
+/**
+ * Per request, so unpublishing a post takes it down straight away rather
+ * than leaving a cached copy served to the public.
+ */
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -25,7 +24,7 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
 
-  const post = getPost(locale, slug);
+  const post = await getPublishedPost(locale, slug);
   if (!post) return {};
 
   return {
@@ -37,7 +36,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       url: `${site.url}/${locale}/blog/${post.slug}`,
-      publishedTime: post.date,
+      publishedTime: postDate(post),
     },
   };
 }
@@ -52,8 +51,8 @@ export default async function BlogPostPage({
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
 
-  // getPost excludes drafts, so a `draft: true` post 404s rather than leaking.
-  const post = getPost(locale, slug);
+  // Only published posts are returned, so a draft 404s rather than leaking.
+  const post = await getPublishedPost(locale, slug);
   if (!post) notFound();
 
   const t = await getTranslations({ locale });
@@ -74,11 +73,13 @@ export default async function BlogPostPage({
         </p>
         <h1 className="mt-2 font-heading text-3xl sm:text-4xl">{post.title}</h1>
         <p className="mt-3 text-sm text-muted">
-          <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>
+          <time dateTime={postDate(post)}>
+            {formatPostDate(postDate(post), locale)}
+          </time>
         </p>
 
-        <div className="mt-8 space-y-4">
-          <MDXRemote source={post.content} components={mdxComponents} />
+        <div className="mt-8">
+          <PostBody source={post.body} />
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-8 sm:flex-row">

@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 import { site } from '@/config/site';
 import { locales } from '@/i18n/routing';
 import { products } from '@/content/products';
-import { getPosts } from '@/lib/blog';
+import { getPublishedSlugs } from '@/lib/posts';
 
 /**
  * Sitemap for both languages, with hreflang alternates on every entry.
@@ -12,7 +12,9 @@ import { getPosts } from '@/lib/blog';
  * marked DRAFT and carry `robots: noindex`. Add the legal paths here once
  * Cristi has reviewed them — see LAUNCH_CHECKLIST.md.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const publishedSlugs = await getPublishedSlugs();
+
   const paths = [
     { path: '', priority: 1, changeFrequency: 'monthly' as const },
     { path: '/demo', priority: 0.9, changeFrequency: 'yearly' as const },
@@ -23,10 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       changeFrequency: 'monthly' as const,
     })),
-    // Published posts in either language; drafts are excluded by getPosts.
-    ...[
-      ...new Set(locales.flatMap((l) => getPosts(l).map((post) => post.slug))),
-    ].map((slug) => ({
+    // Published posts in either language; drafts are never returned.
+    ...[...new Set(publishedSlugs.map((entry) => entry.slug))].map((slug) => ({
       path: `/blog/${slug}`,
       priority: 0.6,
       changeFrequency: 'yearly' as const,

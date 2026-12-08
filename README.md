@@ -39,7 +39,7 @@ payments*; Cristi places orders manually through his upline.
 | SMS | Twilio |
 | Spam protection | Cloudflare Turnstile + honeypot + per-IP rate limit |
 | i18n | next-intl, `/en/...` and `/ro/...` |
-| Blog | MDX files in `content/blog/{en,ro}` |
+| Blog | Posts in Supabase, written in `/admin` |
 | Analytics | Vercel Web Analytics (cookieless) |
 | Fonts | Space Grotesk (headings), Inter (body), via `next/font` |
 | Hosting | Vercel |
@@ -101,18 +101,21 @@ Cristi's phone, WhatsApp and email live in **one** file:
 
 ## Database
 
-Run [`supabase/migrations/001_leads.sql`](supabase/migrations/001_leads.sql)
-against a Supabase project **in the EU (Frankfurt)** region — paste it into
-the SQL editor, or use the Supabase CLI.
+Run the migrations in `supabase/migrations/` **in order** against a Supabase
+project in the EU (Frankfurt) region — paste each into the SQL editor, or use
+the Supabase CLI.
 
-It creates:
+`001_leads.sql` creates:
 
 - `leads` — the demo requests.
 - `lead_submissions` — rate-limit counters holding a salted SHA-256 of the
   submitter's IP. **The raw IP is never stored.**
 
-Both tables have RLS enabled with **no policies**, so only the service role
-can read or write them.
+`002_posts.sql` creates `posts` — the blog, written in `/admin` — and seeds
+the six planned articles as drafts.
+
+All three tables have RLS enabled with **no policies**, so only the service
+role can read or write them.
 
 Two housekeeping functions are included. Schedule them (Supabase → Database →
 Cron) or run them by hand:
@@ -140,7 +143,7 @@ app/
     blog/              index + [slug]
     privacy|terms|returns|cookies/
     not-found.tsx, error.tsx
-  admin/               lead admin (outside i18n, Basic Auth, noindex)
+  admin/               leads + blog editor (outside i18n, Basic Auth, noindex)
   api/lead/            lead intake route handler
   sitemap.ts, robots.ts, llms.txt/
   globals.css          ← all design tokens
@@ -149,9 +152,8 @@ config/site.ts         Cristi's contact details and legal identity
 config/flags.ts        feature flags (testimonials are off)
 content/products.ts    the five machines
 content/legal.ts       legal page drafts, both languages
-content/blog/{en,ro}/  MDX posts
 i18n/                  next-intl routing, navigation, request config
-lib/                   schema, Supabase, Turnstile, rate limit, notify, seo
+lib/                   schema, Supabase, Turnstile, rate limit, notify, posts, seo
 messages/{en,ro}.json  all UI copy
 proxy.ts               locale negotiation + admin Basic Auth
 supabase/migrations/   SQL
@@ -259,47 +261,55 @@ grep -rn "TODO" content/ config/ messages/
 
 ## How to publish a blog post
 
-Posts are MDX files in `content/blog/en/` and `content/blog/ro/`. Six drafts
-are already seeded with titles only.
+Posts are written in the admin, not in the repo. Cristi does not need git,
+a GitHub account, or help from a developer.
 
-1. Open the file, e.g. `content/blog/en/when-to-change-the-filter.mdx`.
-2. Write the body in Markdown below the frontmatter.
-3. Fill in `excerpt` — it is used on the cards and as the meta description.
-4. Set `draft: false`.
-5. Commit and push. Vercel rebuilds and the post appears.
+1. Go to `/admin/posts` and click **Write a new post**.
+2. Fill in the title, pick the language and category, write the article.
+3. Leave **Publish this post** unticked to keep it a draft; tick it to go live.
+4. Save. A published post appears on the site immediately.
 
-```markdown
----
-title: "When to change the filter"
-date: 2026-12-06
-category: maintenance
-excerpt: "How to tell when a filter is due, and what happens if you leave it."
-cover: null
-draft: true
----
+The editor is a plain HTML form posting to a server action, so it works on a
+phone and works with JavaScript disabled.
 
-Your text here.
-```
+### How posts are stored
 
-| Field | Notes |
-| --- | --- |
-| `title` | Shown as the `<h1>`; use `##` for headings inside the body |
-| `date` | `YYYY-MM-DD`; the index sorts newest first |
-| `category` | One of `how-it-works`, `maintenance`, `choosing` |
-| `excerpt` | One sentence |
-| `cover` | A path under `/public`, or `null` |
-| `draft` | `true` hides it completely — no page, no index entry, no sitemap entry |
+One row in the `posts` table per language version. Two rows sharing a `slug`
+— one `en`, one `ro` — are the same post in two languages, which is what
+keeps the language switcher and the `hreflang` pair working. This is the same
+rule the old MDX files used, where both locale folders held the same filename.
 
-A draft is not merely unlinked: its URL 404s. Translate the Romanian file
-separately, keeping the same filename so both languages share a URL and the
-`hreflang` pair stays valid. A post with a missing or unrecognised
-`category` is skipped rather than breaking the build.
+A draft is genuinely invisible: not listed, its URL 404s, and it never
+reaches the sitemap. Previewing a draft happens at
+`/admin/posts/<id>/preview`, which sits behind the admin's Basic Auth.
+
+### Writing safely
+
+The body is **plain Markdown, not MDX**. It is compiled with
+`format: 'md'`, so a stray `<` or `{` is literal text rather than code —
+Cristi cannot write something that executes or fails to build. If a body
+somehow still fails to compile, `components/PostBody.tsx` falls back to
+rendering it as plain paragraphs rather than returning a 500.
+
+One known quirk: something that looks like an HTML tag (`<nu>`) is treated as
+HTML by Markdown and disappears from the output. Use the Preview button
+before publishing and it is obvious.
+
+### Compliance
+
+The editor shows the rule in red next to the text box, and it is not
+decoration: no health, medical, cure, prevention or disease claims, and no
+earnings claims. The blog is the easiest place on the site to break this.
 
 ## The lead admin
 
 `/admin`, protected by HTTP Basic Auth (`ADMIN_USER` / `ADMIN_PASSWORD`),
-`noindex`, and disallowed in `robots.txt`. It lists leads newest first, filters
-by status, changes status, saves notes, and exports CSV. Nothing else.
+`noindex`, and disallowed in `robots.txt`. Two sections:
+
+- **Leads** — newest first, filter by status, change status, save notes,
+  export CSV.
+- **Blog posts** (`/admin/posts`) — write, edit, preview, publish and delete
+  posts in both languages.
 
 With either credential unset the admin returns 401 — it fails closed rather
 than falling open.

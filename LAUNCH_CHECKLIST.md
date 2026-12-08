@@ -69,8 +69,12 @@ polish.
 ### Services and environment
 
 - [ ] Supabase project created **in the EU (Frankfurt)** region — not US.
-- [ ] `supabase/migrations/001_leads.sql` run; confirm `leads` and
-      `lead_submissions` exist and that **RLS is on with no policies**.
+- [ ] Both migrations run **in order**: `001_leads.sql` then
+      `002_posts.sql`. Confirm `leads`, `lead_submissions` and `posts` exist
+      and that **RLS is on with no policies** on all three.
+- [ ] Open `/admin/posts` and confirm the six seeded drafts are listed.
+- [ ] Write a throwaway post, preview it, publish it, check it appears on
+      `/ro/blog`, then unpublish and delete it.
 - [ ] Schedule `prune_lead_submissions()` (daily) and `prune_inactive_leads()`
       (monthly) in Supabase Cron. The 24-month retention is a promise made in
       the privacy policy — it needs something actually enforcing it.
@@ -197,7 +201,10 @@ polish.
       [`lib/seo.ts`](lib/seo.ts) if he has any
 - [ ] Send a test lead a week after launch to confirm nothing has silently
       broken (API keys expire, Twilio balances run out)
-- [ ] Write the six seeded blog posts and set `draft: false` as each is done
+- [ ] Write the six seeded blog posts in `/admin/posts` and publish each when
+      it is ready
+- [ ] Show Cristi how to write a post — it is his tool, and he will not use
+      it if nobody walks him through it once
 - [ ] Diarise: review the 24-month lead retention is actually running
 
 ---
@@ -210,7 +217,8 @@ them by accident:
 - **No checkout, payments or ordering.** Enagic has no public order API and
   Cristi's distributor setup is not confirmed. Every buying intent routes to
   a demo booking.
-- **No CMS.** Blog posts are MDX files in the repo, edited by committing.
+- **No third-party CMS.** The blog editor is built into `/admin`, behind the
+  same password as the leads.
 - **No testimonials.** The section exists behind a flag and stays off until
   real ones with written permission exist.
 - **No cookie banner,** because nothing requiring consent is set. This

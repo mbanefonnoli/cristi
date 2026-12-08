@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { LEAD_STATUSES, isLeadStatus, listLeads, type LeadRow } from '@/lib/leads';
+import { AdminNav } from '@/components/admin/AdminNav';
 import { updateLeadNotes, updateLeadStatus } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -178,6 +179,8 @@ export default async function AdminPage({
 
   return (
     <div className="mx-auto w-full max-w-4xl px-5 py-10">
+      <AdminNav current="leads" />
+
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-heading text-2xl font-semibold">Leads</h1>

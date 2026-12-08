@@ -9,9 +9,17 @@ import { canonicalFor } from '@/lib/seo';
 import {
   BLOG_CATEGORIES,
   formatPostDate,
-  getPosts,
-  type BlogCategory,
-} from '@/lib/blog';
+  getPublishedPosts,
+  isBlogCategory,
+  postDate,
+} from '@/lib/posts';
+
+/**
+ * Rendered per request so a post published in /admin appears immediately,
+ * and an unpublished one disappears immediately. At this traffic level the
+ * extra query is cheaper than reasoning about stale caches.
+ */
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -34,10 +42,6 @@ export async function generateMetadata({
   };
 }
 
-function isBlogCategory(value: string | undefined): value is BlogCategory {
-  return !!value && (BLOG_CATEGORIES as readonly string[]).includes(value);
-}
-
 export default async function BlogIndexPage({
   params,
   searchParams,
@@ -54,13 +58,9 @@ export default async function BlogIndexPage({
   const activeCategory = isBlogCategory(category) ? category : null;
 
   const t = await getTranslations({ locale, namespace: 'blog' });
+  const posts = await getPublishedPosts(locale, activeCategory ?? undefined);
 
-  const allPosts = getPosts(locale);
-  const posts = activeCategory
-    ? allPosts.filter((post) => post.category === activeCategory)
-    : allPosts;
-
-  const filters: { href: string; label: string; active: boolean }[] = [
+  const filters = [
     { href: '/blog', label: t('all'), active: activeCategory === null },
     ...BLOG_CATEGORIES.map((candidate) => ({
       href: `/blog?category=${candidate}`,
@@ -103,7 +103,7 @@ export default async function BlogIndexPage({
       ) : (
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <li key={post.slug} className="card flex h-full flex-col p-6">
+            <li key={post.id} className="card flex h-full flex-col p-6">
               <p className="text-sm text-muted">
                 {t(`categories.${post.category}`)}
               </p>
@@ -114,8 +114,8 @@ export default async function BlogIndexPage({
               </h2>
               <p className="prose-body mt-2 flex-1 text-sm">{post.excerpt}</p>
               <p className="mt-4 text-xs text-muted">
-                <time dateTime={post.date}>
-                  {formatPostDate(post.date, locale)}
+                <time dateTime={postDate(post)}>
+                  {formatPostDate(postDate(post), locale)}
                 </time>
               </p>
             </li>
