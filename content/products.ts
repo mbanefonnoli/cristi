@@ -197,23 +197,31 @@ function ionizerFaq(name: string): ProductFaq[] {
 
 // --------------------------------------------------- Bathing system (Anespa)
 
-function bathingSpecs(): ProductSpec[] {
-  return [
-    {
-      label: { en: 'Cartridge type', ro: 'Tip cartuș' },
-      value: todo('cartridge contents and what it filters'),
-    },
-    {
-      label: { en: 'Flow rate', ro: 'Debit' },
-      value: todo('litres per minute'),
-    },
-    {
-      label: { en: 'Connection', ro: 'Racordare' },
-      value: todo('which shower or bath fittings it attaches to'),
-    },
-    ...sizeSpecs,
-    warrantySpec,
+type BathingSpecValues = Partial<{
+  cartridge: LocalizedText;
+  productionRate: LocalizedText;
+  connection: LocalizedText;
+  dimensions: LocalizedText;
+  weight: LocalizedText;
+  power: LocalizedText;
+  warranty: LocalizedText;
+}>;
+
+function bathingSpecs(values: BathingSpecValues = {}): ProductSpec[] {
+  const rows: [keyof BathingSpecValues, LocalizedText, string][] = [
+    ['cartridge', { en: 'Cartridge', ro: 'Cartuș' }, 'cartridge contents and what it filters'],
+    ['productionRate', { en: 'Production rate (l/min)', ro: 'Debit (l/min)' }, 'litres per minute'],
+    ['connection', { en: 'Connection', ro: 'Racordare' }, 'which shower or bath fittings it attaches to'],
+    ['dimensions', { en: 'Dimensions (mm)', ro: 'Dimensiuni (mm)' }, 'dimensions in mm'],
+    ['weight', { en: 'Total weight (kg)', ro: 'Greutate totală (kg)' }, 'weight in kg'],
+    ['power', { en: 'Power supply', ro: 'Alimentare' }, 'whether it needs electricity'],
+    ['warranty', { en: 'Warranty', ro: 'Garanție' }, 'warranty length and terms'],
   ];
+
+  return rows.map(([key, label, hint]) => ({
+    label,
+    value: values[key] ?? todo(hint),
+  }));
 }
 
 function bathingCare(): LocalizedText[] {
@@ -392,7 +400,7 @@ export const products: Product[] = [
         ro: 'Complet automat, foarte simplu de utilizat',
       },
       languages: both('10'),
-      // Warranty deliberately left as a TODO: confirm the Romanian terms.
+      warranty: { en: '5 years', ro: '5 ani' },
     }),
   }),
   build({
@@ -404,6 +412,20 @@ export const products: Product[] = [
       ro: 'TODO (RO): rezumat într-o linie pentru SD501.',
     },
     description: todo('full SD501 description, 2-3 paragraphs'),
+    /**
+     * PARTIALLY FILLED. Only these four come from Enagic's own machine
+     * comparison table. The remaining rows are left as TODO on purpose: the
+     * SD501 does not have its own published spec table on enagic.com, and
+     * copying the Platinum's figures across would be a guess, not a source.
+     * Get them from the SD501 brochure or Enagic directly.
+     */
+    specs: ionizerSpecs({
+      plates: both('7'),
+      generates: { en: 'Five water types', ro: 'Cinci tipuri de apă' },
+      wattage: both('230'),
+      languages: both('1'),
+      warranty: { en: '5 years', ro: '5 ani' },
+    }),
   }),
   build({
     slug: 'sd501-platinum',
@@ -414,6 +436,27 @@ export const products: Product[] = [
       ro: 'TODO (RO): rezumat într-o linie pentru SD501 Platinum.',
     },
     description: todo('full SD501 Platinum description, 2-3 paragraphs'),
+    // Values from Enagic's published SD501 Platinum specification table.
+    specs: ionizerSpecs({
+      plates: both('7'),
+      plateSize: both('135 x 75'),
+      negativeOrp: both('-631'),
+      phRange: both('2.5 - 11.5'),
+      generates: { en: 'Five water types', ro: 'Cinci tipuri de apă' },
+      wattage: both('230'),
+      weight: both('6.3'),
+      dimensions: both('264 x 338 x 171'),
+      productionRate: {
+        en: 'Kangen Water®: 4.5 - 7.6\nAcidic Water: 1.5 - 2.6\nStrong Acidic Water: 0.6 - 1.1',
+        ro: 'Kangen Water®: 4,5 - 7,6\nApă acidă: 1,5 - 2,6\nApă puternic acidă: 0,6 - 1,1',
+      },
+      easeOfUse: {
+        en: 'Fully automatic, very simple to operate',
+        ro: 'Complet automat, foarte simplu de utilizat',
+      },
+      languages: both('5'),
+      warranty: { en: '5 years', ro: '5 ani' },
+    }),
   }),
   build({
     slug: 'anespa-dx',
@@ -426,6 +469,27 @@ export const products: Product[] = [
     description: todo(
       'full Anespa DX description, 2-3 paragraphs, stating clearly that it is a shower/bath system',
     ),
+    // Values from Enagic's published Anespa DX page. Kept strictly physical:
+    // no wellness or relaxation framing, which is where this product's
+    // marketing usually drifts into health claims.
+    specs: bathingSpecs({
+      cartridge: {
+        en: 'Dual-stage: active charcoal and Futamata ceramic',
+        ro: 'În două trepte: carbon activ și ceramică Futamata',
+      },
+      productionRate: both('2.6'),
+      dimensions: {
+        en: '130 x 346 (width x diameter)',
+        ro: '130 x 346 (lățime x diametru)',
+      },
+      weight: both('4.2'),
+      power: {
+        en: 'None — it does not use electricity',
+        ro: 'Niciuna — nu folosește electricitate',
+      },
+      warranty: { en: '3 years', ro: '3 ani' },
+      // Connection left TODO: confirm which shower fittings it suits in Romania.
+    }),
   }),
   build({
     slug: 'emguarde',
@@ -438,6 +502,19 @@ export const products: Product[] = [
     description: todo(
       'full emGuarde description, 2-3 paragraphs, factual only and with NO health claims',
     ),
+    /**
+     * SPECS DELIBERATELY LEFT BLANK — do not fill these from a web search.
+     *
+     * Enagic's current emGuarde page describes a portable, battery-powered
+     * unit sold in pairs (rechargeable battery, USB-C, ~3 m coverage,
+     * 1-year warranty). Older material describes a mains-powered unit that
+     * covers a whole room. These are not the same product and their specs
+     * do not overlap.
+     *
+     * Cristi must confirm which emGuarde he actually distributes in Romania
+     * before any figure goes here. Publishing the wrong one would be a false
+     * product claim, not a typo.
+     */
   }),
 ];
 

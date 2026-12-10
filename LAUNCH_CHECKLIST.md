@@ -56,9 +56,20 @@ polish.
       spec rows per machine, care and filter notes, and FAQ answers, in
       **both** English and Romanian. Run `grep -rn "TODO" content/ config/`
       to list what is left.
-- [ ] K8's spec table is filled from Enagic's published table. Do the same
-      for SD501, SD501 Platinum, Anespa DX and emGuarde — the row labels
-      are already correct, only the values are missing.
+- [ ] **Verify every spec figure against Enagic's Romanian materials.**
+      K8, SD501 Platinum and Anespa DX are filled from enagic.com.
+      Still outstanding:
+  - [ ] SD501: only plates, water types, wattage, languages and warranty
+        are confirmed. Enagic publishes no standalone SD501 spec table,
+        so plate size, ORP, pH, weight, dimensions and production rate
+        were NOT copied from the Platinum. Get them from the brochure.
+  - [ ] Anespa DX: shower/bath connection type for Romania.
+  - [ ] **emGuarde: confirm which product Cristi actually sells.**
+        Enagic currently shows a portable battery unit sold in pairs;
+        older material shows a mains-powered room unit. Specs are left
+        blank until this is settled — they are different products.
+  - [ ] Note: Enagic's comparison page lists K8 languages as 8, its K8
+        product page says 10. The site uses 10. Confirm which is right.
 - [ ] **Never annotate the Negative ORP row.** The number alone is a
       measurement; explaining what it supposedly does to the body is a
       health claim and is prohibited.
