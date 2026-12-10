@@ -13,7 +13,8 @@ export function GET() {
   const body = `# ${site.name}
 
 > Independent Enagic distributor in ${site.city}, ${site.country}. Free
-> in-person demonstrations of Kangen water machines for homes and businesses.
+> in-person demonstrations of Kangen water machines and other Enagic
+> products for homes and businesses.
 > Nothing is sold on the website: every enquiry leads to a free demo booking.
 
 ## About
@@ -32,9 +33,16 @@ curing, preventing or diagnosing anything. It makes no earnings claims.
 - Monthly payment options, with terms and totals given in writing before any commitment.
 - Ongoing contact for filters and questions after installation.
 
-## Machines
+## Products
 
-${products.map((product) => `- ${product.name}: ${site.url}/en/products/${product.slug}`).join('\n')}
+Water machines:
+
+${products.filter((p) => p.kind === 'ionizer').map((p) => `- ${p.name} (drinking water ionizer): ${site.url}/en/products/${p.slug}`).join('\n')}
+${products.filter((p) => p.kind === 'bathing').map((p) => `- ${p.name} (shower and bath system, not for drinking): ${site.url}/en/products/${p.slug}`).join('\n')}
+
+Not a water product:
+
+${products.filter((p) => p.kind === 'air').map((p) => `- ${p.name} (electromagnetic wave reduction device): ${site.url}/en/products/${p.slug}`).join('\n')}
 
 Prices are not published while they are subject to change; the current figure
 is given on request.

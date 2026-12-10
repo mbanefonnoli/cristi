@@ -17,7 +17,7 @@ export function localBusinessSchema() {
     telephone: site.phone,
     email: site.email,
     description:
-      'Independent Enagic distributor in Constanța, Romania. Free in-person demonstrations of Kangen water machines for homes and businesses.',
+      'Independent Enagic distributor in Constanța, Romania. Free in-person demonstrations of Kangen water machines and other Enagic products for homes and businesses.',
     areaServed: [
       { '@type': 'City', name: site.city },
       { '@type': 'Country', name: site.country },

@@ -17,7 +17,13 @@ polish.
       usually restrict what a distributor may publish; this is the one item
       that can force a rewrite, so do it first, not last.
 - [ ] Confirm Cristi's distributor status is active and that he may present
-      these five machines.
+      these five products.
+- [ ] **Confirm each product name against Enagic's own Romanian materials.**
+      `emGuarde` was initially wrong in two ways here (spelled "E-Mguard" and
+      described as a water machine). Check the others the same way.
+- [ ] **emGuarde copy reviewed specifically for EMF health claims.** It is the
+      highest-risk product on the site: no protection, sleep, fatigue,
+      symptom or "EMF sensitivity" wording anywhere, including specs and FAQ.
 - [ ] Fill in `site.legalName` and `site.legalAddress` in
       [`config/site.ts`](config/site.ts) — both are `TODO` placeholders and
       they appear on all four legal pages.
