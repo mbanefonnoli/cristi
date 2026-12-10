@@ -158,7 +158,9 @@ export default async function ProductPage({
                   >
                     {spec.label[locale]}
                   </th>
-                  <td className="py-3 align-top text-muted">
+                  {/* pre-line so multi-row values (e.g. production rate per
+                      water type) keep their line breaks. */}
+                  <td className="whitespace-pre-line py-3 align-top text-muted">
                     {spec.value[locale]}
                   </td>
                 </tr>

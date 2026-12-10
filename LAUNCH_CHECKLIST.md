@@ -56,6 +56,12 @@ polish.
       spec rows per machine, care and filter notes, and FAQ answers, in
       **both** English and Romanian. Run `grep -rn "TODO" content/ config/`
       to list what is left.
+- [ ] K8's spec table is filled from Enagic's published table. Do the same
+      for SD501, SD501 Platinum, Anespa DX and emGuarde — the row labels
+      are already correct, only the values are missing.
+- [ ] **Never annotate the Negative ORP row.** The number alone is a
+      measurement; explaining what it supposedly does to the body is a
+      health claim and is prohibited.
 - [ ] Decide per machine whether to publish a price. Leaving `price: null`
       shows "Ask for the current price", which is correct if prices move.
 - [ ] Replace `home.aboutBody` in `messages/en.json` and `messages/ro.json`

@@ -105,27 +105,59 @@ const sizeSpecs: ProductSpec[] = [
 
 // ------------------------------------------------- Drinking water ionizers
 
-function ionizerSpecs(): ProductSpec[] {
-  return [
-    {
-      label: { en: 'Electrode plates', ro: 'Plăci electrod' },
-      value: todo('plate count and material'),
-    },
-    {
-      label: { en: 'Water settings', ro: 'Setări de apă' },
-      value: todo('selectable water types'),
-    },
-    {
-      label: { en: 'Flow rate', ro: 'Debit' },
-      value: todo('litres per minute per setting'),
-    },
-    ...sizeSpecs,
-    {
-      label: { en: 'Installation', ro: 'Instalare' },
-      value: todo('how it connects to the tap'),
-    },
-    warrantySpec,
+/**
+ * Spec rows for the drinking water ionizers.
+ *
+ * The row set and their order mirror Enagic's own published specification
+ * table, so a customer comparing this page against Enagic's sees the same
+ * fields in the same order. Do not invent extra rows or rename these.
+ *
+ * COMPLIANCE: these are physical measurements and nothing more. "Negative
+ * ORP" in particular is a measured electrical property in millivolts — state
+ * the number and stop. Never attach an explanation of what ORP supposedly
+ * does for the body, which is the usual route into a prohibited health claim.
+ *
+ * Pass only the values you have. Anything omitted renders as a TODO with the
+ * correct label, so an unfilled row is visible rather than invented.
+ */
+type IonizerSpecValues = Partial<{
+  plates: LocalizedText;
+  plateSize: LocalizedText;
+  negativeOrp: LocalizedText;
+  phRange: LocalizedText;
+  generates: LocalizedText;
+  wattage: LocalizedText;
+  weight: LocalizedText;
+  dimensions: LocalizedText;
+  productionRate: LocalizedText;
+  easeOfUse: LocalizedText;
+  languages: LocalizedText;
+  warranty: LocalizedText;
+}>;
+
+/** Same string in both languages — numbers, dimensions and the like. */
+const both = (value: string): LocalizedText => ({ en: value, ro: value });
+
+function ionizerSpecs(values: IonizerSpecValues = {}): ProductSpec[] {
+  const rows: [keyof IonizerSpecValues, LocalizedText, string][] = [
+    ['plates', { en: 'Electrode plates', ro: 'Plăci electrod' }, 'number of electrode plates'],
+    ['plateSize', { en: 'Plate size (mm)', ro: 'Dimensiunea plăcilor (mm)' }, 'plate size in mm'],
+    ['negativeOrp', { en: 'Negative ORP (mV)', ro: 'ORP negativ (mV)' }, 'negative ORP in mV'],
+    ['phRange', { en: 'pH range', ro: 'Interval pH' }, 'pH range'],
+    ['generates', { en: 'Generates', ro: 'Generează' }, 'how many water types it produces'],
+    ['wattage', { en: 'Wattage (W)', ro: 'Putere (W)' }, 'wattage'],
+    ['weight', { en: 'Total weight (kg)', ro: 'Greutate totală (kg)' }, 'total weight in kg'],
+    ['dimensions', { en: 'Dimensions W x H x D (mm)', ro: 'Dimensiuni L x Î x A (mm)' }, 'dimensions in mm'],
+    ['productionRate', { en: 'Production rate (l/min)', ro: 'Debit de producție (l/min)' }, 'production rate per water type'],
+    ['easeOfUse', { en: 'Ease of use', ro: 'Ușurință în utilizare' }, 'operating summary'],
+    ['languages', { en: 'Languages', ro: 'Limbi' }, 'number of voice guidance languages'],
+    ['warranty', { en: 'Warranty', ro: 'Garanție' }, 'warranty length and terms'],
   ];
+
+  return rows.map(([key, label, todoHint]) => ({
+    label,
+    value: values[key] ?? todo(todoHint),
+  }));
 }
 
 function ionizerCare(): LocalizedText[] {
@@ -311,17 +343,21 @@ const templates: Record<
 };
 
 function build(
-  entry: Pick<Product, 'slug' | 'name' | 'kind' | 'tagline' | 'description'>,
+  entry: Pick<Product, 'slug' | 'name' | 'kind' | 'tagline' | 'description'> & {
+    /** Real spec rows, where known. Falls back to the kind's TODO template. */
+    specs?: ProductSpec[];
+  },
 ): Product {
   const template = templates[entry.kind];
+  const { specs, ...rest } = entry;
   return {
-    ...entry,
+    ...rest,
     price: null,
     currency: 'RON',
     threeSixtyFrames: 0,
     photosAvailable: false,
     images: placeholderImages(entry.slug, entry.name),
-    specs: template.specs(),
+    specs: specs ?? template.specs(),
     care: template.care(),
     faq: template.faq(entry.name),
   };
@@ -337,6 +373,27 @@ export const products: Product[] = [
       ro: 'TODO (RO): rezumat într-o linie pentru K8.',
     },
     description: todo('full K8 description, 2-3 paragraphs'),
+    // Values taken from Enagic's published K8 specification table.
+    specs: ionizerSpecs({
+      plates: both('8'),
+      plateSize: both('135 x 75'),
+      negativeOrp: both('-722'),
+      phRange: both('2.5 - 11.5'),
+      generates: { en: 'Five water types', ro: 'Cinci tipuri de apă' },
+      wattage: both('230'),
+      weight: both('5'),
+      dimensions: both('279 x 345 x 147'),
+      productionRate: {
+        en: 'Kangen Water®: 4.5 - 7.6\nAcidic Water: 1.5 - 2.6\nStrong Acidic Water: 0.6 - 1.1',
+        ro: 'Kangen Water®: 4,5 - 7,6\nApă acidă: 1,5 - 2,6\nApă puternic acidă: 0,6 - 1,1',
+      },
+      easeOfUse: {
+        en: 'Fully automatic, very simple to operate',
+        ro: 'Complet automat, foarte simplu de utilizat',
+      },
+      languages: both('10'),
+      // Warranty deliberately left as a TODO: confirm the Romanian terms.
+    }),
   }),
   build({
     slug: 'sd501',
