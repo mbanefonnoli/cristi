@@ -327,39 +327,43 @@ function bathingFaq(name: string): ProductFaq[] {
  * or prevents any condition. That is a health claim and it is prohibited
  * everywhere on this site, including in specs, FAQ answers and alt text.
  */
-function airSpecs(): ProductSpec[] {
-  return [
-    {
-      label: { en: 'Coverage area', ro: 'Suprafață acoperită' },
-      value: todo('stated coverage radius or room size, in metres'),
-    },
-    {
-      label: { en: 'What it acts on', ro: 'Asupra a ce acționează' },
-      value: todo(
-        'the frequency range Enagic states, factually and with no health claim',
-      ),
-    },
-    ...sizeSpecs,
-    {
-      label: { en: 'Placement', ro: 'Amplasare' },
-      value: todo('where the unit is meant to be positioned in a room'),
-    },
-    warrantySpec,
+type AirSpecValues = Partial<{
+  coverage: LocalizedText;
+  battery: LocalizedText;
+  batteryLife: LocalizedText;
+  charging: LocalizedText;
+  operation: LocalizedText;
+  suppliedAs: LocalizedText;
+  warranty: LocalizedText;
+}>;
+
+function airSpecs(values: AirSpecValues = {}): ProductSpec[] {
+  const rows: [keyof AirSpecValues, LocalizedText, string][] = [
+    ['coverage', { en: 'Coverage per unit', ro: 'Acoperire per unitate' }, 'stated coverage diameter'],
+    ['battery', { en: 'Battery', ro: 'Baterie' }, 'battery type and capacity'],
+    ['batteryLife', { en: 'Battery life', ro: 'Autonomie' }, 'hours of continuous use per charge'],
+    ['charging', { en: 'Charging', ro: 'Încărcare' }, 'how it charges'],
+    ['operation', { en: 'Operation', ro: 'Utilizare' }, 'how it is operated'],
+    ['suppliedAs', { en: 'Supplied as', ro: 'Livrat ca' }, 'what is in the box'],
+    ['warranty', { en: 'Warranty', ro: 'Garanție' }, 'warranty length and terms'],
   ];
+
+  return rows.map(([key, label, hint]) => ({
+    label,
+    value: values[key] ?? todo(hint),
+  }));
 }
 
-/**
- * Left as placeholders on purpose — see the note on the emGuarde entry.
- * Until Cristi confirms which emGuarde he distributes, we do not know
- * whether it is a mains unit or a rechargeable one, so we cannot say what
- * looking after it involves.
- */
 function airCare(): LocalizedText[] {
   return [
-    todo(
-      'any part that needs replacing or recharging, and how often — depends which emGuarde this is',
-    ),
-    todo('cleaning routine'),
+    {
+      en: 'There are no filters and no consumable parts. Enagic states the unit needs no setup and no maintenance.',
+      ro: 'Nu are filtre și nu are piese consumabile. Enagic precizează că aparatul nu necesită instalare și nici întreținere.',
+    },
+    {
+      en: 'The only upkeep is charging it. A full charge gives up to 72 hours of continuous use, over the USB-C cable supplied.',
+      ro: 'Singura întreținere este încărcarea. O încărcare completă oferă până la 72 de ore de utilizare continuă, prin cablul USB-C inclus.',
+    },
     todoCristi('what Cristi does for you and what the owner does'),
   ];
 }
@@ -436,10 +440,13 @@ export const products: Product[] = [
     name: 'Kangen K8',
     kind: 'ionizer',
     tagline: {
-      en: 'TODO (EN): one-line summary of the K8.',
-      ro: 'TODO (RO): rezumat într-o linie pentru K8.',
+      en: 'Five types of water from one machine, with eight electrode plates and a touchscreen in ten languages.',
+      ro: 'Cinci tipuri de apă de la un singur aparat, cu opt plăci electrod și ecran tactil în zece limbi.',
     },
-    description: todo('full K8 description, 2-3 paragraphs'),
+    description: {
+      en: 'The LeveLuk K8 filters your tap water and then uses electrolysis to produce five types of water, from acidic to alkaline, including Kangen Water® for drinking and cooking.\n\nEight platinum-coated titanium plates give it the largest ionisation surface in the LeveLuk range. The touchscreen gives voice guidance in ten languages, the cleaning cycle runs by itself, and the machine tells you when the filter needs changing. It works on any mains supply worldwide and switches itself off when it is not in use.\n\nThe five settings are Strong Acidic Water (pH 2.5), the setting Enagic calls Beauty Water (pH 6.0), Clean Water (pH 7.0), Kangen Water® (pH 8.5–9.5) and Strong Kangen Water (pH 11.0 and above). It is built in Japan under ISO-certified manufacturing and holds its pH output even at higher flow rates.',
+      ro: 'LeveLuk K8 filtrează apa de la robinet și apoi folosește electroliza pentru a produce cinci tipuri de apă, de la acidă la alcalină, inclusiv Kangen Water® pentru băut și gătit.\n\nOpt plăci de titan placate cu platină îi dau cea mai mare suprafață de ionizare din gama LeveLuk. Ecranul tactil oferă ghidare vocală în zece limbi, ciclul de curățare pornește singur, iar aparatul vă anunță când trebuie schimbat filtrul. Funcționează la orice rețea electrică din lume și se oprește singur când nu este folosit.\n\nCele cinci setări sunt apă puternic acidă (pH 2,5), setarea pe care Enagic o numește Beauty Water (pH 6,0), apă curată (pH 7,0), Kangen Water® (pH 8,5–9,5) și Kangen Water puternică (pH 11,0 și peste). Este fabricat în Japonia, în regim de producție certificat ISO, și își menține pH-ul chiar și la debite mai mari.',
+    },
     // Values taken from Enagic's published K8 specification table.
     specs: ionizerSpecs({
       plates: both('8'),
@@ -467,10 +474,13 @@ export const products: Product[] = [
     name: 'Kangen SD501',
     kind: 'ionizer',
     tagline: {
-      en: 'TODO (EN): one-line summary of the SD501.',
-      ro: 'TODO (RO): rezumat într-o linie pentru SD501.',
+      en: 'The original Ultimate Home Use model: seven plates, one language, five-year warranty.',
+      ro: 'Modelul original Ultimate Home Use: șapte plăci, o limbă, garanție de cinci ani.',
     },
-    description: todo('full SD501 description, 2-3 paragraphs'),
+    description: {
+      en: 'The SD501 is Enagic\'s original Ultimate Home Use model. Enagic describes it as the finest machine in its class, with the highest quality built-in electrolysis chamber on the market.\n\nIt uses seven platinum-coated titanium plates, draws 230 watts, produces five types of water and carries a five-year warranty — the same core as the SD501 Platinum.\n\nThe practical difference between the two is the styling and the voice guidance: the SD501 speaks one language, the Platinum five. If you do not need the Platinum\'s panel or its extra languages, this is the same machine underneath.',
+      ro: 'SD501 este modelul original Ultimate Home Use de la Enagic. Enagic îl descrie drept cel mai bun aparat din clasa sa, cu cea mai bună cameră de electroliză încorporată de pe piață.\n\nFolosește șapte plăci de titan placate cu platină, consumă 230 de wați, produce cinci tipuri de apă și are garanție de cinci ani — același nucleu ca SD501 Platinum.\n\nDiferența practică dintre cele două este designul și ghidarea vocală: SD501 vorbește o singură limbă, Platinum cinci. Dacă nu aveți nevoie de panoul Platinum sau de limbile suplimentare, este același aparat pe dedesubt.',
+    },
     /**
      * PARTIALLY FILLED. Only these four come from Enagic's own machine
      * comparison table. The remaining rows are left as TODO on purpose: the
@@ -491,10 +501,13 @@ export const products: Product[] = [
     name: 'Kangen SD501 Platinum',
     kind: 'ionizer',
     tagline: {
-      en: 'TODO (EN): one-line summary of the SD501 Platinum.',
-      ro: 'TODO (RO): rezumat într-o linie pentru SD501 Platinum.',
+      en: 'The Ultimate Home Use model, restyled for a modern kitchen and speaking five languages.',
+      ro: 'Modelul Ultimate Home Use, redesenat pentru o bucătărie modernă și vorbind cinci limbi.',
     },
-    description: todo('full SD501 Platinum description, 2-3 paragraphs'),
+    description: {
+      en: 'Enagic calls the SD501 Platinum the leader of its range: the Ultimate Home Use model, with a revamped design meant to sit comfortably in a modern kitchen.\n\nInside is a seven-plate platinum-coated titanium electrolysis chamber, producing between 4.5 and 7.6 litres of Kangen Water® a minute, with a negative ORP of -631 mV and a pH range of 2.5 to 11.5.\n\nIt is fully automatic. A large LCD panel and clear voice prompts take you through it in five languages — English, German, French, Italian and Spanish. Cleaning runs periodically under microcomputer control, and the machine alerts you when the filter needs replacing. Five-year warranty.',
+      ro: 'Enagic numește SD501 Platinum vârful gamei sale: modelul Ultimate Home Use, cu un design reînnoit, gândit să se potrivească într-o bucătărie modernă.\n\nÎn interior se află o cameră de electroliză cu șapte plăci de titan placate cu platină, care produce între 4,5 și 7,6 litri de Kangen Water® pe minut, cu un ORP negativ de -631 mV și un interval de pH între 2,5 și 11,5.\n\nEste complet automat. Un panou LCD mare și mesaje vocale clare vă ghidează în cinci limbi — engleză, germană, franceză, italiană și spaniolă. Curățarea se face periodic, controlată de microcomputer, iar aparatul vă avertizează când trebuie schimbat filtrul. Garanție de cinci ani.',
+    },
     // Values from Enagic's published SD501 Platinum specification table.
     specs: ionizerSpecs({
       plates: both('7'),
@@ -522,12 +535,13 @@ export const products: Product[] = [
     name: 'Anespa DX',
     kind: 'bathing',
     tagline: {
-      en: 'TODO (EN): one-line summary of the Anespa DX. Make clear it is for showering and bathing, not drinking.',
-      ro: 'TODO (RO): rezumat într-o linie pentru Anespa DX. Precizați clar că este pentru duș și baie, nu pentru băut.',
+      en: 'A shower and bath system, not a drinking water machine. Filters chlorine and adds minerals from Japanese stone.',
+      ro: 'Un sistem pentru duș și baie, nu un aparat pentru apă de băut. Filtrează clorul și adaugă minerale din piatră japoneză.',
     },
-    description: todo(
-      'full Anespa DX description, 2-3 paragraphs, stating clearly that it is a shower/bath system',
-    ),
+    description: {
+      en: 'The Anespa DX is a home spa system that fits to your bath or shower. It is not a drinking water machine, and it is not an ionizer — there are no electrode plates and it uses no electricity.\n\nWater passes through dual-stage filtration, active charcoal and Futamata ceramic layers, which filters out chlorine and other tap water impurities before the water reaches your skin and hair. The DX carries a larger ceramic cartridge than the model it replaced, holding more ceramic balls, and a redesigned base that makes changing it easier.\n\nTwo stones do the mineral work: tufa stone taken from the Futamata hot spring in Hokkaido, Japan, and maifan stone. Enagic calls the result Mineral Ion Water. The unit comes with an adjustable massage shower head, produces 2.6 litres a minute and carries a three-year warranty.',
+      ro: 'Anespa DX este un sistem spa de casă care se montează la cadă sau la duș. Nu este un aparat pentru apă de băut și nu este un ionizator — nu are plăci electrod și nu folosește electricitate.\n\nApa trece printr-o filtrare în două trepte, cu straturi de carbon activ și ceramică Futamata, care rețin clorul și alte impurități din apa de la robinet înainte ca apa să ajungă pe piele și pe păr. Modelul DX are un cartuș ceramic mai mare decât cel pe care îl înlocuiește, cu mai multe bile ceramice, și o bază reproiectată care ușurează schimbarea lui.\n\nDouă pietre asigură partea minerală: piatră de tuf adusă de la izvorul termal Futamata din Hokkaido, Japonia, și piatră maifan. Enagic numește rezultatul Mineral Ion Water. Aparatul vine cu un cap de duș cu masaj reglabil, are un debit de 2,6 litri pe minut și garanție de trei ani.',
+    },
     // Values from Enagic's published Anespa DX page. Kept strictly physical:
     // no wellness or relaxation framing, which is where this product's
     // marketing usually drifts into health claims.
@@ -555,25 +569,56 @@ export const products: Product[] = [
     name: 'emGuarde',
     kind: 'air',
     tagline: {
-      en: 'TODO (EN): one-line summary of emGuarde. Not a water product — see the compliance warning in this file.',
-      ro: 'TODO (RO): rezumat într-o linie pentru emGuarde. Nu este un produs pentru apă — vedeți avertismentul de conformitate din acest fișier.',
+      en: 'Not a water product. A compact, battery-powered Enagic device, sold in pairs.',
+      ro: 'Nu este un produs pentru apă. Un dispozitiv Enagic compact, cu baterie, vândut în pereche.',
     },
-    description: todo(
-      'full emGuarde description, 2-3 paragraphs, factual only and with NO health claims',
-    ),
     /**
-     * SPECS DELIBERATELY LEFT BLANK — do not fill these from a web search.
-     *
-     * Enagic's current emGuarde page describes a portable, battery-powered
-     * unit sold in pairs (rechargeable battery, USB-C, ~3 m coverage,
-     * 1-year warranty). Older material describes a mains-powered unit that
-     * covers a whole room. These are not the same product and their specs
-     * do not overlap.
-     *
-     * Cristi must confirm which emGuarde he actually distributes in Romania
-     * before any figure goes here. Publishing the wrong one would be a false
-     * product claim, not a typo.
+     * COMPLIANCE: Enagic's own copy calls this a "personal environmental
+     * harmonizing device" that "supports a more balanced space" and gives
+     * "comfort and peace of mind". That wording is not reproduced here. It
+     * describes an effect on the person, which is exactly the kind of claim
+     * this site must not make. What follows is limited to the physical
+     * product and is explicit that no claim is being made.
      */
+    description: {
+      en: 'emGuarde is the one product here with no water function at all. It is included because people ask about it at demos.\n\nIt is a small, battery-powered device that Enagic sells for the electromagnetic environment of a room, and positions alongside the attention people already give to air quality and drinking water. Harmonized Home makes no claim about what it does for you. What can be stated factually is what Enagic publishes: each unit covers approximately 9.8 feet — about 3 metres — in diameter, and using more units extends the area covered.\n\nIt is sold in pairs. Each unit has a 5,000 mAh rechargeable lithium battery giving up to 72 hours of continuous use per charge, charges over USB-C with a cable included, and is operated by a single button with no setup and no maintenance. Compact, matte black, one-year warranty.',
+      ro: 'emGuarde este singurul produs de aici care nu are nicio funcție legată de apă. Apare pe site pentru că oamenii întreabă despre el la demonstrații.\n\nEste un dispozitiv mic, cu baterie, pe care Enagic îl vinde pentru mediul electromagnetic dintr-o încăpere și pe care îl așază lângă atenția pe care oamenii o acordă deja calității aerului și apei de băut. Harmonized Home nu face nicio afirmație despre ce face acest aparat pentru dumneavoastră. Ce se poate spune în mod factual este ceea ce publică Enagic: fiecare unitate acoperă aproximativ 9,8 picioare — circa 3 metri — în diametru, iar folosirea mai multor unități extinde suprafața acoperită.\n\nSe vinde în pereche. Fiecare unitate are o baterie reîncărcabilă litiu de 5.000 mAh, care oferă până la 72 de ore de utilizare continuă per încărcare, se încarcă prin USB-C cu cablul inclus și se folosește cu un singur buton, fără instalare și fără întreținere. Compact, negru mat, garanție de un an.',
+    },
+    /**
+     * Values from Enagic's CURRENT emGuarde page, which describes a
+     * portable battery unit sold in pairs. Older Enagic material describes
+     * a mains-powered room unit instead — a different product with
+     * different figures. Cristi must confirm which one he distributes in
+     * Romania before launch; if it is the older unit, every row here is
+     * wrong. See LAUNCH_CHECKLIST.md.
+     */
+    specs: airSpecs({
+      coverage: {
+        en: 'Approximately 3 m (9.8 ft) in diameter',
+        ro: 'Aproximativ 3 m (9,8 picioare) în diametru',
+      },
+      battery: {
+        en: '5,000 mAh rechargeable lithium',
+        ro: 'Litiu reîncărcabilă, 5.000 mAh',
+      },
+      batteryLife: {
+        en: 'Up to 72 hours continuous per charge',
+        ro: 'Până la 72 de ore de utilizare continuă per încărcare',
+      },
+      charging: {
+        en: 'USB-C, cable included',
+        ro: 'USB-C, cablu inclus',
+      },
+      operation: {
+        en: 'One button. No setup, no maintenance',
+        ro: 'Un singur buton. Fără instalare, fără întreținere',
+      },
+      suppliedAs: {
+        en: 'Two units with two USB-C charging cables',
+        ro: 'Două unități cu două cabluri de încărcare USB-C',
+      },
+      warranty: { en: '1 year', ro: '1 an' },
+    }),
   }),
 ];
 

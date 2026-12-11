@@ -64,10 +64,14 @@ polish.
         so plate size, ORP, pH, weight, dimensions and production rate
         were NOT copied from the Platinum. Get them from the brochure.
   - [ ] Anespa DX: shower/bath connection type for Romania.
-  - [ ] **emGuarde: confirm which product Cristi actually sells.**
-        Enagic currently shows a portable battery unit sold in pairs;
-        older material shows a mains-powered room unit. Specs are left
-        blank until this is settled — they are different products.
+  - [ ] **emGuarde: confirm which product Cristi actually sells.** The
+        page is now filled from Enagic's CURRENT emGuarde listing — a
+        portable battery unit sold in pairs. Older Enagic material
+        describes a mains-powered room unit instead. If Cristi stocks
+        that older one, every spec row and the description are wrong.
+  - [ ] Descriptions are adapted from Enagic's own copy with health and
+        wellness wording removed (see the notes in content/products.ts).
+        Have Cristi and the upline read all five before launch.
   - [ ] Note: Enagic's comparison page lists K8 languages as 8, its K8
         product page says 10. The site uses 10. Confirm which is right.
 - [ ] **Never annotate the Negative ORP row.** The number alone is a
