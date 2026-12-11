@@ -68,6 +68,17 @@ const todo = (what: string): LocalizedText => ({
   ro: `TODO (RO): ${what} — de completat din broșura oficială Enagic.`,
 });
 
+/**
+ * A placeholder for something only Cristi can answer — his own service
+ * policy, his local knowledge — as opposed to a figure from a brochure.
+ * Pointing these at Enagic documentation would send him looking in the
+ * wrong place.
+ */
+const todoCristi = (what: string): LocalizedText => ({
+  en: `TODO (EN): ${what} — Cristi's own policy, not a brochure figure.`,
+  ro: `TODO (RO): ${what} — politica proprie a lui Cristi, nu o cifră din broșură.`,
+});
+
 function placeholderImages(slug: string, name: string): Product['images'] {
   return [1, 2, 3].map((n) => ({
     src: `/products/${slug}/0${n}.webp`,
@@ -160,11 +171,36 @@ function ionizerSpecs(values: IonizerSpecValues = {}): ProductSpec[] {
   }));
 }
 
+/**
+ * Care notes for the drinking water ionizers.
+ *
+ * Sourced from Enagic's own FAQ. Kept to what the owner physically does and
+ * when — no claims about what the water does.
+ */
 function ionizerCare(): LocalizedText[] {
   return [
-    todo('filter type and expected replacement interval'),
-    todo('cleaning cycle and how often to run it'),
-    todo('what Cristi handles vs. what the owner does'),
+    {
+      en: 'The current filter is the FC1. If you see an older machine fitted with an HG-N or F8 filter, both have been discontinued and the FC1 replaces them.',
+      ro: 'Filtrul actual este FC1. Dacă vedeți un aparat mai vechi cu filtru HG-N sau F8, ambele au fost scoase din producție, iar FC1 le înlocuiește.',
+    },
+    {
+      en: 'You do not have to track the filter yourself. The machine counts the water it has produced and tells you on its display when it reaches 1,500 US gallons — roughly 5,700 litres. How long that takes depends entirely on how much you use it.',
+      ro: 'Nu trebuie să urmăriți dumneavoastră filtrul. Aparatul numără apa produsă și vă anunță pe ecran când ajunge la 1.500 de galoane americane — aproximativ 5.700 de litri. Cât durează depinde în întregime de cât îl folosiți.',
+    },
+    {
+      en: 'The machine cleans itself. Its automatic cleaning cycle runs for 20 seconds whenever continuous electrolysis reaches 15 minutes. There is nothing for you to start.',
+      ro: 'Aparatul se curăță singur. Ciclul automat de curățare pornește timp de 20 de secunde ori de câte ori electroliza continuă atinge 15 minute. Nu aveți nimic de pornit.',
+    },
+    {
+      en: 'Where the water is hard, Enagic suggests running the setting it calls "beauty water" for 30 seconds once a day, which helps keep the electrolysis cell clear.',
+      ro: 'Acolo unde apa este dură, Enagic recomandă să folosiți zilnic, timp de 30 de secunde, setarea pe care o numește „beauty water”, ceea ce ajută la menținerea curată a celulei de electroliză.',
+    },
+    todoCristi(
+      'how hard the water is in and around Constanța, and what that means for filter life here',
+    ),
+    todoCristi(
+      'what Cristi does for you — filter supply, fitting, reminders — and what the owner does',
+    ),
   ];
 }
 
@@ -226,9 +262,24 @@ function bathingSpecs(values: BathingSpecValues = {}): ProductSpec[] {
 
 function bathingCare(): LocalizedText[] {
   return [
-    todo('cartridge replacement interval'),
-    todo('cleaning routine'),
-    todo('what Cristi handles vs. what the owner does'),
+    {
+      en: 'The Anespa DX uses a single ceramic cartridge containing active charcoal and Futamata ceramic layers.',
+      ro: 'Anespa DX folosește un singur cartuș ceramic care conține straturi de carbon activ și ceramică Futamata.',
+    },
+    {
+      en: 'The DX base was redesigned specifically to make changing that cartridge easier than on the earlier model.',
+      ro: 'Baza modelului DX a fost reproiectată tocmai pentru a face schimbarea cartușului mai ușoară decât la modelul anterior.',
+    },
+    {
+      en: 'There is no electrical maintenance: the unit does not use electricity at all.',
+      ro: 'Nu există întreținere electrică: aparatul nu folosește deloc electricitate.',
+    },
+    todo(
+      'cartridge replacement interval — Enagic does not publish one on its product page, so take it from the manual',
+    ),
+    todoCristi(
+      'what Cristi does for you — cartridge supply, fitting, reminders — and what the owner does',
+    ),
   ];
 }
 
@@ -297,11 +348,19 @@ function airSpecs(): ProductSpec[] {
   ];
 }
 
+/**
+ * Left as placeholders on purpose — see the note on the emGuarde entry.
+ * Until Cristi confirms which emGuarde he distributes, we do not know
+ * whether it is a mains unit or a rechargeable one, so we cannot say what
+ * looking after it involves.
+ */
 function airCare(): LocalizedText[] {
   return [
-    todo('any filter or part that needs replacing, and how often'),
+    todo(
+      'any part that needs replacing or recharging, and how often — depends which emGuarde this is',
+    ),
     todo('cleaning routine'),
-    todo('what Cristi handles vs. what the owner does'),
+    todoCristi('what Cristi does for you and what the owner does'),
   ];
 }
 
