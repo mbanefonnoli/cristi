@@ -91,6 +91,9 @@ polish.
 - [ ] Hero photo, offices photo and Cristi's portrait. Every remaining grey
       box on the site is a labelled placeholder.
 - [ ] Logo, favicon and an Open Graph image.
+- [ ] **Replace the generated placeholder artwork.** Every image on the
+      site is currently output from `pnpm photos` — abstract shapes, not
+      photography. See the README for the swap procedure.
 - [ ] Check every `alt` text: descriptive, and **no health claims**.
 
 ### Services and environment
@@ -116,19 +119,27 @@ polish.
 - [ ] `ADMIN_USER` and `ADMIN_PASSWORD` set to a strong, unique password
       stored in a password manager. `/admin` exposes every lead's personal
       data behind this one password.
-- [ ] All variables from `.env.example` set in Vercel for **Production** and
-      **Preview**.
-- [ ] Vercel **Pro** plan active. The free Hobby plan forbids commercial use,
-      and this site promotes a business.
-- [ ] Function region set to **Frankfurt (`fra1`)** — closest to Constanța,
-      and it keeps lead processing in the EU next to the database.
-- [ ] `NEXT_PUBLIC_SITE_URL=https://harmonizedhome.com` in Production.
+- [ ] Every secret in `.env.example` pushed with `pnpm wrangler secret put`.
+- [ ] `NEXT_PUBLIC_SITE_URL=https://harmonizedhome.com` in the build
+      environment (it is baked in at build time, not read at runtime).
+- [ ] Cloudflare Web Analytics enabled in the dashboard. It is cookieless,
+      which is what keeps the no-consent-banner position valid.
+- [ ] **After deploying, open `/admin` in a logged-out browser and confirm
+      it returns 401.** Node middleware on Workers is experimental, so the
+      proxy that normally enforces this can regress. `lib/adminAuth.ts` is
+      the second lock — verify, do not assume.
+- [ ] Windows only: Developer Mode on, or `pnpm cf-build` fails with
+      `EPERM ... symlink`. Cloudflare's own Linux build is unaffected.
+- [ ] Re-check every image in `/public` is WebP and under 200 KB.
+      `images.unoptimized` is set because Workers has no image optimizer,
+      so nothing will shrink an oversized photo for you.
 
 ### Domain
 
 - [ ] `harmonizedhome.com` purchased.
-- [ ] Domain added in Vercel, apex and `www` both configured.
-- [ ] SSL certificate issued; Vercel shows "Valid Configuration".
+- [ ] Domain added in Cloudflare (Workers & Pages → Settings → Domains),
+      apex and `www` both configured.
+- [ ] SSL certificate issued and the domain shows as active in Cloudflare.
 - [ ] `https://harmonizedhome.com` and `http://` both resolve to HTTPS.
 - [ ] `www` redirects to the apex (or the other way — just pick one).
 
@@ -214,7 +225,7 @@ polish.
 - [ ] The service role key is not in any client bundle:
       `grep -r "service_role" .next/static/` returns nothing
 - [ ] Confirm raw IPs are not stored — `lead_submissions` holds hashes only
-- [ ] Vercel Web Analytics enabled; no other third-party script present
+- [ ] Cloudflare Web Analytics enabled; no other third-party script present
 
 ---
 

@@ -8,11 +8,14 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check:db": "node scripts/check-supabase.mjs"
+    "check:db": "node scripts/check-supabase.mjs",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-build": "opennextjs-cloudflare build",
+    "photos": "node scripts/make-placeholder-photos.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
-    "@vercel/analytics": "^2.0.1",
     "next": "^16.5.0",
     "next-intl": "^4.16.3",
     "next-mdx-remote": "^6.0.0",
@@ -23,6 +26,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
@@ -30,6 +34,16 @@
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.173.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd",
+      "@swc/core",
+      "@parcel/watcher",
+      "sharp"
+    ]
   }
 }

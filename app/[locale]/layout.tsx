@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Analytics } from '@vercel/analytics/next';
 
 import '../globals.css';
 import { fontClassNames } from '@/lib/fonts';
@@ -91,7 +90,15 @@ export default async function LocaleLayout({
           <MobileActionBar />
           <JsonLd data={localBusinessSchema()} />
         </NextIntlClientProvider>
-        <Analytics />
+        {/*
+          Analytics: Cloudflare Web Analytics, enabled in the Cloudflare
+          dashboard rather than by a script tag here. It is cookieless and
+          stores nothing in the visitor's browser, which is why this site
+          still needs no consent banner — see the cookies page.
+
+          If you ever swap it for something that sets a cookie, a consent
+          banner becomes mandatory and content/legal.ts must change too.
+        */}
       </body>
     </html>
   );

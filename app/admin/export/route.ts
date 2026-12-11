@@ -1,4 +1,5 @@
 import { isLeadStatus, listLeads } from '@/lib/leads';
+import { checkBasicAuth, unauthorizedResponse } from '@/lib/adminAuth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -50,6 +51,13 @@ function csvField(value: unknown): string {
  * never cached — it contains personal data.
  */
 export async function GET(request: Request) {
+  // Second lock, independent of proxy.ts — see lib/adminAuth.ts. This route
+  // streams every lead's personal data, so it re-checks rather than trusting
+  // that the proxy ran.
+  if (!checkBasicAuth(request.headers.get('authorization'))) {
+    return unauthorizedResponse();
+  }
+
   const statusParam = new URL(request.url).searchParams.get('status');
   const status = isLeadStatus(statusParam) ? statusParam : undefined;
 

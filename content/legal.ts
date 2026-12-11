@@ -101,14 +101,13 @@ const privacyEn: LegalDoc = {
         'Supabase — stores the form submissions. The database is in the EU (Frankfurt, Germany).',
         'Resend — sends the alert email to me and the confirmation email to you.',
         'Twilio — sends me a short SMS saying a request came in. It contains your name and phone number only.',
-        'Vercel — hosts the site and provides cookieless visit statistics that do not identify anyone.',
-        'Cloudflare — provides the Turnstile anti-spam check on the form.',
+        'Cloudflare — hosts the site, provides the Turnstile anti-spam check on the form, and provides cookieless visit statistics that do not identify anyone.',
       ],
     },
     {
       heading: 'Transfers outside the EU',
       body: [
-        'The database is in the EU. Resend, Twilio, Vercel and Cloudflare are US-based providers and may process data outside the EU under the standard safeguards in GDPR Chapter V (Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework). TODO: confirm the current safeguard each provider relies on before launch.',
+        'The database is in the EU. Resend, Twilio and Cloudflare are US-based providers and may process data outside the EU under the standard safeguards in GDPR Chapter V (Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework). TODO: confirm the current safeguard each provider relies on before launch.',
       ],
     },
     {
@@ -250,7 +249,7 @@ const cookiesEn: LegalDoc = {
       heading: 'No tracking, no advertising, no analytics cookies',
       body: [
         'There are no advertising cookies, no social media pixels, no Google Analytics and no cross-site tracking of any kind on this site.',
-        'Visit statistics come from Vercel Web Analytics, which is cookieless: it stores nothing in your browser and does not build a profile of you.',
+        'Visit statistics come from Cloudflare Web Analytics, which is cookieless: it stores nothing in your browser and does not build a profile of you.',
       ],
     },
     {
@@ -344,14 +343,13 @@ const privacyRo: LegalDoc = {
         'Supabase — stochează formularele trimise. Baza de date se află în Uniunea Europeană (Frankfurt, Germania).',
         'Resend — trimite emailul de alertă către mine și emailul de confirmare către dumneavoastră.',
         'Twilio — îmi trimite un SMS scurt care anunță că a venit o solicitare. Conține doar numele și numărul dumneavoastră de telefon.',
-        'Vercel — găzduiește site-ul și oferă statistici de vizitare fără cookie-uri, care nu identifică nicio persoană.',
-        'Cloudflare — asigură verificarea anti-spam Turnstile de pe formular.',
+        'Cloudflare — găzduiește site-ul, asigură verificarea anti-spam Turnstile de pe formular și oferă statistici de vizitare fără cookie-uri, care nu identifică nicio persoană.',
       ],
     },
     {
       heading: 'Transferuri în afara UE',
       body: [
-        'Baza de date se află în UE. Resend, Twilio, Vercel și Cloudflare sunt furnizori din Statele Unite și pot prelucra date în afara UE, pe baza garanțiilor standard prevăzute în Capitolul V din GDPR (clauze contractuale standard și, după caz, Cadrul UE–SUA privind protecția datelor). TODO: de confirmat, înainte de lansare, garanția pe care se bazează în prezent fiecare furnizor.',
+        'Baza de date se află în UE. Resend, Twilio și Cloudflare sunt furnizori din Statele Unite și pot prelucra date în afara UE, pe baza garanțiilor standard prevăzute în Capitolul V din GDPR (clauze contractuale standard și, după caz, Cadrul UE–SUA privind protecția datelor). TODO: de confirmat, înainte de lansare, garanția pe care se bazează în prezent fiecare furnizor.',
       ],
     },
     {
@@ -491,7 +489,7 @@ const cookiesRo: LegalDoc = {
       heading: 'Fără urmărire, fără publicitate, fără cookie-uri de analiză',
       body: [
         'Pe acest site nu există cookie-uri publicitare, pixeli de rețele sociale, Google Analytics sau urmărire între site-uri de niciun fel.',
-        'Statisticile de vizitare provin de la Vercel Web Analytics, care funcționează fără cookie-uri: nu stochează nimic în browserul dumneavoastră și nu construiește un profil despre dumneavoastră.',
+        'Statisticile de vizitare provin de la Cloudflare Web Analytics, care funcționează fără cookie-uri: nu stochează nimic în browserul dumneavoastră și nu construiește un profil despre dumneavoastră.',
       ],
     },
     {

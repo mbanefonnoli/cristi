@@ -23,7 +23,8 @@ payments*; Cristi places orders manually through his upline.
 - [How to publish a blog post](#how-to-publish-a-blog-post)
 - [The lead admin](#the-lead-admin)
 - [Content and compliance rules](#content-and-compliance-rules)
-- [Deploying to Vercel](#deploying-to-vercel)
+- [Deploying to Cloudflare Workers](#deploying-to-cloudflare-workers)
+- [Placeholder photos](#placeholder-photos)
 - [Connecting the domain](#connecting-the-domain)
 
 ---
@@ -40,9 +41,9 @@ payments*; Cristi places orders manually through his upline.
 | Spam protection | Cloudflare Turnstile + honeypot + per-IP rate limit |
 | i18n | next-intl, `/en/...` and `/ro/...` |
 | Blog | Posts in Supabase, written in `/admin` |
-| Analytics | Vercel Web Analytics (cookieless) |
+| Analytics | Cloudflare Web Analytics (cookieless) |
 | Fonts | Space Grotesk (headings), Inter (body), via `next/font` |
-| Hosting | Vercel |
+| Hosting | Cloudflare Workers, via `@opennextjs/cloudflare` |
 
 Two implementation choices worth knowing about:
 
@@ -81,7 +82,8 @@ pnpm lint        # eslint (includes jsx-a11y)
 ## Environment variables
 
 Every variable is listed with a comment in [`.env.example`](.env.example).
-Set the same set in Vercel for **Production** and **Preview**.
+Locally they go in `.env.local`; in production they are Cloudflare secrets
+(see [Setting secrets](#setting-secrets)).
 
 | Variable | Needed for |
 | --- | --- |
@@ -349,68 +351,130 @@ Cristi.
 - **Form contents are never logged.** Error paths log identifiers and error
   codes only.
 
-## Deploying to Vercel
+## Deploying to Cloudflare Workers
 
-### Why Vercel and not Cloudflare
+The site deploys to Cloudflare Workers via `@opennextjs/cloudflare`.
 
-Cloudflare Workers is cheaper and would probably work. It was not chosen
-because of one specific file: [`proxy.ts`](proxy.ts).
+```bash
+pnpm preview   # build + run the real Workers runtime locally
+pnpm deploy    # build + deploy
+```
 
-Next.js 16 renamed `middleware.ts` to `proxy.ts` and made it Node.js-only.
-`@opennextjs/cloudflare` supports it, but **as an experimental feature**. In
-this project `proxy.ts` is the only thing standing between the public
-internet and `/admin`, which lists every lead's name, phone number and email
-address. An experimental code path is the wrong place for the access control
-on a page full of personal data.
+### Read this before you trust the deploy
 
-The honest trade-off:
+**Node middleware on Workers is experimental.** The build prints it:
 
-| | Vercel | Cloudflare Workers |
-| --- | --- | --- |
-| Cost | **$20/mo** — Hobby forbids commercial use, and this is a commercial site | Free tier allows commercial use; ~$5/mo paid |
-| `proxy.ts` (admin auth + i18n) | First-party, supported | Experimental |
-| `next/image` | Built in | Needs Cloudflare Images or a custom loader |
-| Web Analytics | Already wired up, cookieless | Would need swapping (also cookieless, so the no-banner position survives) |
-| Function region | Can be pinned to Frankfurt (`fra1`) | Runs globally at the edge |
+> WARN Node.js middleware support is experimental in cloudflare, and not
+> officially maintained by OpenNext maintainers. Use at your own risk.
 
-Pinning functions to Frankfurt is worth doing: it is the closest region to
-Constanța, and it keeps lead processing in the EU alongside the Supabase
-database, which makes the privacy policy easier to stand behind.
+`proxy.ts` is Node middleware, and it does two jobs: locale negotiation and
+HTTP Basic Auth on `/admin`. If that support regresses, the proxy silently
+stops running.
 
-Revisit Cloudflare if the hosting bill ever matters more than it does now,
-but only once OpenNext's `proxy.ts` support is no longer marked experimental
-— and re-test the `/admin` 401 before and after the move.
+That is why admin auth is checked **twice**. `app/admin/layout.tsx` and
+`app/admin/export/route.ts` re-check the same credentials in the render
+path, via [`lib/adminAuth.ts`](lib/adminAuth.ts), so `/admin` stays locked
+even with no proxy at all. Do not remove that second check as a
+"duplicate" — it is the thing standing between a platform regression and
+every lead's phone number.
 
-### Steps
+After any deploy, confirm `/admin` returns 401 in a logged-out browser.
 
-1. Push the repo to GitHub.
-2. In Vercel, **Add New → Project** and import it. The framework is detected;
-   no build settings to change.
-3. Add every variable from `.env.example` under **Settings → Environment
-   Variables**, for Production and Preview. Set `NEXT_PUBLIC_SITE_URL` to the
-   real `https://harmonizedhome.com` for Production.
-4. Deploy, then enable **Web Analytics** in the project (cookieless; already
-   wired up in the layout).
-5. Run through [`LAUNCH_CHECKLIST.md`](LAUNCH_CHECKLIST.md) before pointing
-   the domain at it.
+### Building on Windows
 
-Pushing to the default branch deploys to production; every other branch gets
-a preview URL.
+`pnpm cf-build` fails on Windows with `EPERM: operation not permitted,
+symlink` unless symlink creation is allowed:
+
+**Settings → System → For developers → Developer Mode → On**, then restart
+the terminal.
+
+Without it you get:
+
+```
+Error: EPERM: operation not permitted, symlink '...@swc/helpers' -> '...'
+```
+
+This only affects local builds. Cloudflare's own build system runs Linux
+and is unaffected, so Git-triggered deploys work either way.
+
+### Images are not optimized
+
+Workers has no built-in Next image optimizer, so `images.unoptimized` is
+set in [`next.config.ts`](next.config.ts). **Whatever is in `/public` is
+what the visitor downloads.** The placeholder artwork is 7–9 KB each, but
+real product photography must be exported as WebP and kept under 200 KB
+per file, because nothing will shrink it for you.
+
+To get optimization back, set up Cloudflare Images and point
+`images.loader` at it.
+
+### Setting secrets
+
+Secrets do not go in `wrangler.jsonc`. Push each one:
+
+```bash
+pnpm wrangler secret put SUPABASE_URL
+pnpm wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+pnpm wrangler secret put RESEND_API_KEY
+pnpm wrangler secret put ALERT_EMAIL_TO
+pnpm wrangler secret put EMAIL_FROM
+pnpm wrangler secret put TWILIO_ACCOUNT_SID
+pnpm wrangler secret put TWILIO_AUTH_TOKEN
+pnpm wrangler secret put TWILIO_FROM
+pnpm wrangler secret put ALERT_SMS_TO
+pnpm wrangler secret put TURNSTILE_SITE_KEY
+pnpm wrangler secret put TURNSTILE_SECRET_KEY
+pnpm wrangler secret put ADMIN_USER
+pnpm wrangler secret put ADMIN_PASSWORD
+```
+
+`NEXT_PUBLIC_SITE_URL` is baked in at build time, so set it in the build
+environment, not as a secret.
+
+### Why Cloudflare and not Vercel
+
+Cloudflare's free tier permits commercial use; Vercel's Hobby plan does not,
+so a commercial Vercel deploy starts at $20/month. The trade is the
+experimental middleware support above and the loss of image optimization.
+Both are managed rather than ignored — see the two sections above.
+
+If this ever moves back to Vercel: remove `images.unoptimized`, delete
+`wrangler.jsonc` and `open-next.config.ts`, and **keep** `lib/adminAuth.ts`.
+
+## Placeholder photos
+
+Every image on the site is generated demo artwork, not photography:
+
+```bash
+pnpm photos   # regenerates everything in public/site and public/products
+```
+
+[`scripts/make-placeholder-photos.mjs`](scripts/make-placeholder-photos.mjs)
+writes PNGs using only `node:zlib`, so the repo needs no image library. They
+are deliberately abstract — flat shapes with a hatched corner — so nobody
+mistakes one for a real Enagic machine, and the alt text says "Placeholder
+graphic ... standing in for a photo of ...".
+
+To replace them with real photos:
+
+1. Export as WebP, under 200 KB each.
+2. Drop them in `public/products/<slug>/` and `public/site/`.
+3. In [`content/products.ts`](content/products.ts), change the extension in
+   `placeholderImages` from `.png` to `.webp` and rewrite the alt text to
+   describe what the photograph actually shows.
+4. Delete `scripts/make-placeholder-photos.mjs`.
 
 ## Connecting the domain
 
 1. Buy `harmonizedhome.com`.
-2. Vercel → project → **Settings → Domains → Add**, enter
-   `harmonizedhome.com`, and add `www.harmonizedhome.com` too (Vercel will
-   redirect one to the other — point `www` at the apex).
-3. At the registrar, set the records Vercel shows:
-   - apex `A` → `76.76.21.21`
-   - `www` `CNAME` → `cname.vercel-dns.com`
-
-   (Use whatever values the Vercel dashboard displays — they are
-   authoritative if they differ from these.)
-4. Wait for DNS to propagate. Vercel issues the SSL certificate
-   automatically; the domain shows "Valid Configuration" when it is done.
+2. Cloudflare dashboard → Workers & Pages → your Worker → **Settings → Domains & Routes → Add**, enter
+   `harmonizedhome.com`, and add `www.harmonizedhome.com` too, then
+   redirect one to the other with a Cloudflare redirect rule.
+3. If the domain's nameservers are on Cloudflare, adding a custom domain
+   creates the DNS records for you. If not, move the domain to Cloudflare
+   first — custom domains on Workers require it.
+4. Cloudflare issues the SSL certificate automatically. Wait for the domain
+   to show as active.
 5. Set `NEXT_PUBLIC_SITE_URL=https://harmonizedhome.com` in Production and
    redeploy, so canonical URLs, `hreflang`, the sitemap and JSON-LD all point
    at the real domain.

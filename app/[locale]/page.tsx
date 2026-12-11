@@ -11,7 +11,7 @@ import { getLatestPosts, formatPostDate, postDate } from '@/lib/posts';
 import { canonicalFor } from '@/lib/seo';
 import { Section } from '@/components/Section';
 import { ProductCard } from '@/components/ProductCard';
-import { PhotoPlaceholder } from '@/components/PhotoPlaceholder';
+import { SitePhoto } from '@/components/SitePhoto';
 
 export async function generateMetadata({
   params,
@@ -73,10 +73,11 @@ export default async function HomePage({
               </a>
             </div>
           </div>
-          <PhotoPlaceholder
-            label={t('common.photoPlaceholder')}
+          <SitePhoto
+            src="/site/hero.png"
+            alt={t('common.photoPlaceholder')}
             ratio="aspect-[4/3]"
-            className="bg-surface"
+            priority
           />
         </div>
       </section>
@@ -141,10 +142,10 @@ export default async function HomePage({
               {t('home.officesCta')}
             </Link>
           </div>
-          <PhotoPlaceholder
-            label={t('common.photoPlaceholder')}
+          <SitePhoto
+            src="/site/offices.png"
+            alt={t('common.photoPlaceholder')}
             ratio="aspect-[16/10]"
-            className="bg-surface"
           />
         </div>
       </Section>
@@ -198,10 +199,11 @@ export default async function HomePage({
       {/* --------------------------------------------------------------- About */}
       <Section id="about" tone="sand">
         <div className="grid gap-8 lg:grid-cols-[320px_1fr] lg:items-start">
-          <PhotoPlaceholder
-            label={t('common.portraitPlaceholder')}
+          <SitePhoto
+            src="/site/portrait.png"
+            alt={t('common.portraitPlaceholder')}
             ratio="aspect-[3/4]"
-            className="bg-surface"
+            sizes="(min-width: 1024px) 320px, 100vw"
           />
           <div>
             <h2 className="font-heading text-2xl sm:text-3xl">

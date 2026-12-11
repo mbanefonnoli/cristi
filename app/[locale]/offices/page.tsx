@@ -7,7 +7,7 @@ import { isLocale, type Locale } from '@/i18n/routing';
 import { site, telHref } from '@/config/site';
 import { canonicalFor } from '@/lib/seo';
 import { Section } from '@/components/Section';
-import { PhotoPlaceholder } from '@/components/PhotoPlaceholder';
+import { SitePhoto } from '@/components/SitePhoto';
 
 export async function generateMetadata({
   params,
@@ -86,10 +86,11 @@ export default async function OfficesPage({
               </a>
             </div>
           </div>
-          <PhotoPlaceholder
-            label={t('common.photoPlaceholder')}
+          <SitePhoto
+            src="/site/offices.png"
+            alt={t('common.photoPlaceholder')}
             ratio="aspect-[4/3]"
-            className="bg-surface"
+            priority
           />
         </div>
       </section>
