@@ -87,7 +87,7 @@ export default async function OfficesPage({
             </div>
           </div>
           <SitePhoto
-            src="/site/offices.png"
+            src="/site/offices.webp"
             alt={t('common.photoPlaceholder')}
             ratio="aspect-[4/3]"
             priority

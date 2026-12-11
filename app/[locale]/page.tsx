@@ -74,7 +74,7 @@ export default async function HomePage({
             </div>
           </div>
           <SitePhoto
-            src="/site/hero.png"
+            src="/site/hero.webp"
             alt={t('common.photoPlaceholder')}
             ratio="aspect-[4/3]"
             priority
@@ -143,7 +143,7 @@ export default async function HomePage({
             </Link>
           </div>
           <SitePhoto
-            src="/site/offices.png"
+            src="/site/offices.webp"
             alt={t('common.photoPlaceholder')}
             ratio="aspect-[16/10]"
           />
@@ -200,7 +200,7 @@ export default async function HomePage({
       <Section id="about" tone="sand">
         <div className="grid gap-8 lg:grid-cols-[320px_1fr] lg:items-start">
           <SitePhoto
-            src="/site/portrait.png"
+            src="/site/portrait.webp"
             alt={t('common.portraitPlaceholder')}
             ratio="aspect-[3/4]"
             sizes="(min-width: 1024px) 320px, 100vw"

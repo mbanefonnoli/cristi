@@ -91,9 +91,20 @@ polish.
 - [ ] Hero photo, offices photo and Cristi's portrait. Every remaining grey
       box on the site is a labelled placeholder.
 - [ ] Logo, favicon and an Open Graph image.
-- [ ] **Replace the generated placeholder artwork.** Every image on the
-      site is currently output from `pnpm photos` — abstract shapes, not
-      photography. See the README for the swap procedure.
+- [ ] **Confirm Enagic permits use of their product photography.** The 15
+      product images are Enagic's own official photos, taken from
+      enagic.com and re-encoded. Distributors normally get these through a
+      media kit — fold this into the Enagic approval above, and ask for the
+      media kit versions, which will be higher resolution.
+- [ ] **Replace `portrait.webp`** with a real photograph of Cristi. It is
+      still generated placeholder artwork. Do not use an AI-generated
+      person for a real named individual.
+- [ ] Decide whether to keep the two AI-generated scene photos
+      (`hero.webp`, `offices.webp`, made with Kling). They show a kitchen
+      and a workplace kitchen, no product and no people. Real photos of
+      Cristi's own installs would be better if he has any.
+- [ ] Shoot or obtain 360° frame sequences — still the one thing no
+      source provides. The viewer falls back to a still until then.
 - [ ] Check every `alt` text: descriptive, and **no health claims**.
 
 ### Services and environment

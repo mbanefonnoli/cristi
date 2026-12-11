@@ -12,7 +12,8 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-build": "opennextjs-cloudflare build",
-    "photos": "node scripts/make-placeholder-photos.mjs"
+    "photos": "node scripts/make-placeholder-photos.mjs",
+    "photos:optimize": "node scripts/optimize-images.mjs --replace"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -33,6 +34,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "wrangler": "^4.173.1"
