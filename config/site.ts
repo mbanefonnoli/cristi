@@ -5,8 +5,8 @@
 
 export const site = {
   name: 'Harmonized Home',
-  /** Full legal name of the person running the site. TODO: confirm before launch. */
-  legalName: 'TODO: Cristi — full legal name',
+  /** Full legal name of the person running the site. Appears on all four legal pages. */
+  legalName: 'Cristi Shaddai',
   /** Postal address for the legal pages. TODO: confirm before launch. */
   legalAddress: 'TODO: street, number, Constanța, Romania',
   city: 'Constanța',
@@ -27,7 +27,9 @@ export const site = {
    * Shown as a fallback, never as the primary way to get in touch.
    */
   secondary: {
-    name: 'Alina',
+    name: 'Alina Shaddai',
+    /** Informal form, used in buttons and running copy. */
+    firstName: 'Alina',
     phone: '+40726872806',
     phoneDisplay: '+40 726 872 806',
     whatsapp: '40726872806',

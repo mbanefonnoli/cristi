@@ -25,15 +25,19 @@ polish.
 - [ ] **emGuarde copy reviewed specifically for EMF health claims.** It is the
       highest-risk product on the site: no protection, sleep, fatigue,
       symptom or "EMF sensitivity" wording anywhere, including specs and FAQ.
-- [ ] Fill in `site.legalName` and `site.legalAddress` in
-      [`config/site.ts`](config/site.ts) — both are `TODO` placeholders and
-      they appear on all four legal pages.
+- [x] `site.legalName` set to **Cristi Shaddai**. It prints on all four
+      legal pages.
+- [ ] Fill in `site.legalAddress` in [`config/site.ts`](config/site.ts).
+      Still a `TODO`, and it appears on all four legal pages. If Cristi
+      does not want his home address published, check what the GDPR
+      controller disclosure actually requires for a private individual
+      before putting it up.
 - [x] Cristi's real number (+40 727 284 658) and Alina's secondary number
       (+40 726 872 806) are in `config/site.ts`.
 - [ ] Confirm `cristi@harmonizedhome.com` is a real mailbox he reads. It is
       still the only unverified contact detail.
-- [ ] Confirm Alina is happy for her number to be published on a public
-      website, and that she knows what calls to expect.
+- [ ] Confirm **Alina Shaddai** is happy for her number to be published on
+      a public website, and that she knows what calls to expect.
 
 ### Legal pages
 
