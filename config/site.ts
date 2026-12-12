@@ -15,12 +15,23 @@ export const site = {
   countryCode: 'RO',
 
   /** E.164, used for tel: links and structured data. */
-  phone: '+40700000000',
+  phone: '+40727284658',
   /** Pretty form shown to humans. */
-  phoneDisplay: '+40 700 000 000',
+  phoneDisplay: '+40 727 284 658',
   /** Digits only, used for wa.me links. */
-  whatsapp: '40700000000',
+  whatsapp: '40727284658',
   email: 'cristi@harmonizedhome.com',
+
+  /**
+   * Alina, Cristi's wife, as a second number for when he cannot pick up.
+   * Shown as a fallback, never as the primary way to get in touch.
+   */
+  secondary: {
+    name: 'Alina',
+    phone: '+40726872806',
+    phoneDisplay: '+40 726 872 806',
+    whatsapp: '40726872806',
+  },
 
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://harmonizedhome.com',
 
@@ -29,6 +40,7 @@ export const site = {
 } as const;
 
 export const telHref = `tel:${site.phone}`;
+export const secondaryTelHref = `tel:${site.secondary.phone}`;
 export const mailtoHref = `mailto:${site.email}`;
 
 export function waHref(message?: string) {

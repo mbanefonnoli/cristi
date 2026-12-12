@@ -21,7 +21,10 @@
     "backToProducts": "Toate produsele",
     "home": "Acasă",
     "openMenu": "Deschide meniul",
-    "closeMenu": "Închide meniul"
+    "closeMenu": "Închide meniul",
+    "callAlina": "Sun-o pe Alina",
+    "heroPhotoAlt": "Un robinet de bucătărie deasupra chiuvetei, cu un pahar cu apă alături, pe blat",
+    "officesPhotoAlt": "O mică bucătărie de birou, cu chiuvetă, fierbător și o masă cu două scaune"
   },
   "nav": {
     "products": "Produse",
@@ -57,7 +60,11 @@
     "aboutTitle": "Despre Cristi",
     "aboutBody": "TODO: biografia lui Cristi, cu propriile cuvinte, 2–3 paragrafe scurte — de unde este, de cât timp lucrează în Constanța, de ce face asta și faptul că răspunde personal la telefon. Scrisă la persoana întâi. Fără afirmații despre câștiguri și fără afirmații medicale.",
     "contactTitle": "Vorbiți direct cu mine",
-    "contactBody": "Sunați, scrieți sau trimiteți un email. Răspund personal la telefon — dacă nu prind apelul, vă sun înapoi."
+    "contactBody": "Sunați, scrieți sau trimiteți un email. Răspund personal la telefon — dacă nu prind apelul, vă sun înapoi.",
+    "onlineTitle": "Nu sunteți în Constanța? O putem face online",
+    "onlineBody": "Dacă sunteți prea departe ca să pot veni cu mașina, fac demonstrația printr-un apel video. Vedeți aparatul, setările și apa și puteți pune exact aceleași întrebări. Durează cam tot o oră. Scrieți „online” în formular și vă trimit un link.",
+    "secondaryContactTitle": "Dacă nu pot răspunde",
+    "secondaryContactBody": "Răspund personal la telefon, dar uneori sunt la o demonstrație. Soția mea, Alina, preia apelurile când eu nu pot și stabilește o oră la care să vă sun înapoi."
   },
   "product": {
     "galleryLabel": "Imagini ale produsului",
@@ -127,7 +134,8 @@
       "turnstileFailed": "Verificarea anti-spam nu a trecut. Vă rugăm să reîncărcați pagina și să încercați din nou.",
       "rateLimited": "Au fost trimise prea multe solicitări de la aceeași conexiune. Încercați mai târziu sau sunați-mă direct.",
       "generic": "Vă rugăm să verificați acest câmp."
-    }
+    },
+    "demoForOnlineHint": "Alegeți această variantă dacă sunteți în afara Constanței — demonstrația se face printr-un apel video."
   },
   "offices": {
     "metaTitle": "Aparate de apă pentru birouri și firme — Harmonized Home",
@@ -152,7 +160,8 @@
     "processStep4Body": "Mă ocup de instalare și rămân persoana dumneavoastră de contact pentru filtre și întrebări.",
     "ctaTitle": "Programați o vizită la locul dumneavoastră de muncă",
     "ctaBody": "Fără cost și fără obligații. Dacă nu se potrivește firmei dumneavoastră, vă spun direct.",
-    "ctaButton": "Programează o vizită"
+    "ctaButton": "Programează o vizită",
+    "onlineNote": "Prea departe pentru o vizită la fața locului? Pot face prima întâlnire printr-un apel video și să vin ulterior doar dacă merită timpul dumneavoastră."
   },
   "blog": {
     "metaTitle": "Blog — Harmonized Home",

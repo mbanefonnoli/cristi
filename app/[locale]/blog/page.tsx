@@ -103,7 +103,7 @@ export default async function BlogIndexPage({
       ) : (
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <li key={post.id} className="card flex h-full flex-col p-6">
+            <li key={post.id} className="card-interactive flex h-full flex-col p-6">
               <p className="text-sm text-muted">
                 {t(`categories.${post.category}`)}
               </p>

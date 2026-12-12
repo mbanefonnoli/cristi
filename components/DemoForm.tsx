@@ -391,6 +391,11 @@ export function DemoForm({
                   : value === 'office'
                     ? t('demoForOffice')
                     : t('demoForOnline')}
+                {value === 'online' && (
+                  <span className="block text-sm text-muted">
+                    {t('demoForOnlineHint')}
+                  </span>
+                )}
               </span>
             </label>
           ))}

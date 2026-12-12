@@ -17,7 +17,8 @@ polish.
       usually restrict what a distributor may publish; this is the one item
       that can force a rewrite, so do it first, not last.
 - [ ] Confirm Cristi's distributor status is active and that he may present
-      these five products.
+      these four products. SD501 was dropped on his instruction
+      (12 Dec 2026); only the Platinum version is listed now.
 - [ ] **Confirm each product name against Enagic's own Romanian materials.**
       `emGuarde` was initially wrong in two ways here (spelled "E-Mguard" and
       described as a water machine). Check the others the same way.
@@ -27,8 +28,12 @@ polish.
 - [ ] Fill in `site.legalName` and `site.legalAddress` in
       [`config/site.ts`](config/site.ts) — both are `TODO` placeholders and
       they appear on all four legal pages.
-- [ ] Replace the placeholder phone, WhatsApp and email in `config/site.ts`
-      with Cristi's real ones (`+40700000000` is a placeholder).
+- [x] Cristi's real number (+40 727 284 658) and Alina's secondary number
+      (+40 726 872 806) are in `config/site.ts`.
+- [ ] Confirm `cristi@harmonizedhome.com` is a real mailbox he reads. It is
+      still the only unverified contact detail.
+- [ ] Confirm Alina is happy for her number to be published on a public
+      website, and that she knows what calls to expect.
 
 ### Legal pages
 

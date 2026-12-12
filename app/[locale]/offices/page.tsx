@@ -76,6 +76,9 @@ export default async function OfficesPage({
             <p className="prose-body mt-5 max-w-xl text-lg">
               {t('offices.intro')}
             </p>
+            <p className="prose-body mt-3 max-w-xl text-sm">
+              {t('offices.onlineNote')}
+            </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               {/* Preselects "office" on the demo form. */}
               <Link href="/demo?demo_for=office" className="btn-primary">
@@ -88,7 +91,7 @@ export default async function OfficesPage({
           </div>
           <SitePhoto
             src="/site/offices.webp"
-            alt={t('common.photoPlaceholder')}
+            alt={t('common.officesPhotoAlt')}
             ratio="aspect-[4/3]"
             priority
           />
@@ -99,7 +102,7 @@ export default async function OfficesPage({
       <Section title={t('offices.whoTitle')}>
         <ul className="grid gap-6 md:grid-cols-3">
           {audiences.map((audience) => (
-            <li key={audience.title} className="card p-6">
+            <li key={audience.title} className="card-interactive p-6">
               <h3 className="font-heading text-lg font-semibold">
                 {audience.title}
               </h3>
@@ -113,7 +116,7 @@ export default async function OfficesPage({
       <Section title={t('offices.processTitle')} tone="sand">
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <li key={step.title} className="card p-6">
+            <li key={step.title} className="card-interactive p-6">
               <span
                 aria-hidden
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-heading text-base font-semibold text-primary-contrast"

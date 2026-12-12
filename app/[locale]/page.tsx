@@ -4,7 +4,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
 import { isLocale, type Locale } from '@/i18n/routing';
-import { mailtoHref, site, telHref, waHref } from '@/config/site';
+import {
+  mailtoHref,
+  secondaryTelHref,
+  site,
+  telHref,
+  waHref,
+} from '@/config/site';
 import { flags } from '@/config/flags';
 import { products } from '@/content/products';
 import { getLatestPosts, formatPostDate, postDate } from '@/lib/posts';
@@ -12,6 +18,7 @@ import { canonicalFor } from '@/lib/seo';
 import { Section } from '@/components/Section';
 import { ProductCard } from '@/components/ProductCard';
 import { SitePhoto } from '@/components/SitePhoto';
+import { Reveal } from '@/components/Reveal';
 
 export async function generateMetadata({
   params,
@@ -58,7 +65,7 @@ export default async function HomePage({
       {/* ---------------------------------------------------------------- Hero */}
       <section className="bg-sand">
         <div className="container-page grid gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:items-center lg:py-24">
-          <div>
+          <Reveal>
             <h1 className="font-heading text-3xl leading-tight sm:text-4xl lg:text-5xl">
               {t('home.heroTitle')}
             </h1>
@@ -72,13 +79,15 @@ export default async function HomePage({
                 {t('common.callCristi')}
               </a>
             </div>
-          </div>
-          <SitePhoto
-            src="/site/hero.webp"
-            alt={t('common.photoPlaceholder')}
-            ratio="aspect-[4/3]"
-            priority
-          />
+          </Reveal>
+          <Reveal delay={120}>
+            <SitePhoto
+              src="/site/hero.webp"
+              alt={t('common.heroPhotoAlt')}
+              ratio="aspect-[4/3]"
+              priority
+            />
+          </Reveal>
         </div>
       </section>
 
@@ -114,7 +123,7 @@ export default async function HomePage({
       <Section id="how" title={t('home.howTitle')}>
         <ol className="grid gap-6 md:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title} className="card p-6">
+            <li key={step.title} className="card-interactive p-6">
               <span
                 aria-hidden
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-heading text-base font-semibold text-primary-contrast"
@@ -130,8 +139,21 @@ export default async function HomePage({
         </ol>
       </Section>
 
+      {/* --------------------------------------------------------- Online demo */}
+      <Section id="online" tone="sand">
+        <div className="card mx-auto max-w-3xl p-6 sm:p-10">
+          <h2 className="font-heading text-2xl sm:text-3xl">
+            {t('home.onlineTitle')}
+          </h2>
+          <p className="prose-body mt-4">{t('home.onlineBody')}</p>
+          <Link href="/demo?demo_for=online" className="btn-primary mt-6">
+            {t('demo.demoForOnline')}
+          </Link>
+        </div>
+      </Section>
+
       {/* -------------------------------------------------------- Offices teaser */}
-      <Section id="offices" tone="sand">
+      <Section id="offices">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 className="font-heading text-2xl sm:text-3xl">
@@ -144,7 +166,7 @@ export default async function HomePage({
           </div>
           <SitePhoto
             src="/site/offices.webp"
-            alt={t('common.photoPlaceholder')}
+            alt={t('common.officesPhotoAlt')}
             ratio="aspect-[16/10]"
           />
         </div>
@@ -169,7 +191,7 @@ export default async function HomePage({
         ) : (
           <ul className="grid gap-6 md:grid-cols-3">
             {latestPosts.map((post) => (
-              <li key={post.id} className="card p-6">
+              <li key={post.id} className="card-interactive p-6">
                 <p className="text-sm text-muted">
                   {t(`blog.categories.${post.category}`)}
                 </p>
@@ -229,6 +251,25 @@ export default async function HomePage({
           </a>
           <a href={mailtoHref} className="btn-quiet">
             {t('common.email')}
+          </a>
+        </div>
+
+        {/*
+          Alina's number is a fallback, not a second front door — hence the
+          quieter treatment below the primary row rather than a fourth button.
+        */}
+        <div className="card mt-8 max-w-2xl bg-sand p-5">
+          <h3 className="font-heading text-base font-semibold text-ink">
+            {t('home.secondaryContactTitle')}
+          </h3>
+          <p className="prose-body mt-2 text-sm">
+            {t('home.secondaryContactBody')}
+          </p>
+          <a
+            href={secondaryTelHref}
+            className="mt-3 inline-flex min-h-[44px] items-center font-medium text-primary underline"
+          >
+            {t('common.callAlina')} — {site.secondary.phoneDisplay}
           </a>
         </div>
       </Section>

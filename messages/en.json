@@ -21,7 +21,10 @@
     "backToProducts": "All products",
     "home": "Home",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "callAlina": "Call Alina",
+    "heroPhotoAlt": "A kitchen tap over a sink, with a filled glass of water on the worktop beside it",
+    "officesPhotoAlt": "A small workplace kitchen with a sink, a kettle and a table with two chairs"
   },
   "nav": {
     "products": "Products",
@@ -57,7 +60,11 @@
     "aboutTitle": "About Cristi",
     "aboutBody": "TODO: Cristi's own bio, 2-3 short paragraphs — where he is from, how long he has worked in Constanța, why he does this, and the fact that he answers his own phone. Written in the first person. No earnings claims and no health claims.",
     "contactTitle": "Talk to me directly",
-    "contactBody": "Call, message or email. I answer my own phone — if I miss you, I call back."
+    "contactBody": "Call, message or email. I answer my own phone — if I miss you, I call back.",
+    "onlineTitle": "Not in Constanța? We can do it online",
+    "onlineBody": "If you are too far for me to drive to, I will run the demo over a video call instead. You see the machine, the settings and the water, and you can ask exactly the same questions. It takes about the same hour. Say \"online\" on the form and I will send you a link.",
+    "secondaryContactTitle": "If I cannot pick up",
+    "secondaryContactBody": "I answer my own phone, but I am sometimes at a demo. My wife Alina takes calls when I cannot, and she will arrange a time for me to call you back."
   },
   "product": {
     "galleryLabel": "Product images",
@@ -127,7 +134,8 @@
       "turnstileFailed": "The spam check did not pass. Please reload the page and try again.",
       "rateLimited": "That is a lot of requests from one connection. Please try again later, or call me directly.",
       "generic": "Please check this field."
-    }
+    },
+    "demoForOnlineHint": "Choose this if you are outside Constanța — the demo runs over a video call."
   },
   "offices": {
     "metaTitle": "Water machines for offices and businesses — Harmonized Home",
@@ -152,7 +160,8 @@
     "processStep4Body": "I arrange the installation and I stay your contact afterwards for filters and questions.",
     "ctaTitle": "Book a visit to your workplace",
     "ctaBody": "No charge and no obligation. If it does not suit your business, I will say so.",
-    "ctaButton": "Book a visit"
+    "ctaButton": "Book a visit",
+    "onlineNote": "Too far for a site visit? I can do the first meeting over a video call and come out later only if it is worth your time."
   },
   "blog": {
     "metaTitle": "Blog — Harmonized Home",

@@ -85,7 +85,7 @@ Describe what the machine does mechanically and what it needs. No health, medica
 
 How often, what tells you it is due, what it costs, and who fits it.$body$, false),
 
-  ('en', 'k8-vs-sd501-which-fits-your-home', 'K8 vs SD501: which fits your home?', 'choosing', '',
+  ('en', 'k8-vs-sd501-platinum-which-fits-your-home', 'K8 vs SD501 Platinum: which fits your home?', 'choosing', '',
    $body$TODO: write this post.
 
 Compare the two models factually — size, plates, flow, price band. No health claims.$body$, false),
@@ -115,7 +115,7 @@ Descrieți ce face aparatul din punct de vedere tehnic și de ce are nevoie. Fă
 
 Cât de des, după ce semne se cunoaște, cât costă și cine îl montează.$body$, false),
 
-  ('ro', 'k8-vs-sd501-which-fits-your-home', 'K8 sau SD501: care se potrivește casei dumneavoastră?', 'choosing', '',
+  ('ro', 'k8-vs-sd501-platinum-which-fits-your-home', 'K8 sau SD501 Platinum: care se potrivește casei dumneavoastră?', 'choosing', '',
    $body$TODO: de scris acest articol.
 
 Comparați cele două modele factual — dimensiuni, plăci, debit, interval de preț. Fără afirmații medicale.$body$, false),

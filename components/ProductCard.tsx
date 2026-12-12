@@ -16,7 +16,7 @@ export function ProductCard({
   const t = useTranslations('common');
 
   return (
-    <article className="card flex h-full flex-col overflow-hidden">
+    <article className="card-interactive flex h-full flex-col overflow-hidden">
       {product.photosAvailable && product.images[0] ? (
         <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-line bg-sand">
           <Image

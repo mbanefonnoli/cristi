@@ -482,33 +482,6 @@ export const products: Product[] = [
     }),
   }),
   build({
-    slug: 'sd501',
-    name: 'Kangen SD501',
-    kind: 'ionizer',
-    tagline: {
-      en: 'The original Ultimate Home Use model: seven plates, one language, five-year warranty.',
-      ro: 'Modelul original Ultimate Home Use: șapte plăci, o limbă, garanție de cinci ani.',
-    },
-    description: {
-      en: 'The SD501 is Enagic\'s original Ultimate Home Use model. Enagic describes it as the finest machine in its class, with the highest quality built-in electrolysis chamber on the market.\n\nIt uses seven platinum-coated titanium plates, draws 230 watts, produces five types of water and carries a five-year warranty — the same core as the SD501 Platinum.\n\nThe practical difference between the two is the styling and the voice guidance: the SD501 speaks one language, the Platinum five. If you do not need the Platinum\'s panel or its extra languages, this is the same machine underneath.',
-      ro: 'SD501 este modelul original Ultimate Home Use de la Enagic. Enagic îl descrie drept cel mai bun aparat din clasa sa, cu cea mai bună cameră de electroliză încorporată de pe piață.\n\nFolosește șapte plăci de titan placate cu platină, consumă 230 de wați, produce cinci tipuri de apă și are garanție de cinci ani — același nucleu ca SD501 Platinum.\n\nDiferența practică dintre cele două este designul și ghidarea vocală: SD501 vorbește o singură limbă, Platinum cinci. Dacă nu aveți nevoie de panoul Platinum sau de limbile suplimentare, este același aparat pe dedesubt.',
-    },
-    /**
-     * PARTIALLY FILLED. Only these four come from Enagic's own machine
-     * comparison table. The remaining rows are left as TODO on purpose: the
-     * SD501 does not have its own published spec table on enagic.com, and
-     * copying the Platinum's figures across would be a guess, not a source.
-     * Get them from the SD501 brochure or Enagic directly.
-     */
-    specs: ionizerSpecs({
-      plates: both('7'),
-      generates: { en: 'Five water types', ro: 'Cinci tipuri de apă' },
-      wattage: both('230'),
-      languages: both('1'),
-      warranty: { en: '5 years', ro: '5 ani' },
-    }),
-  }),
-  build({
     slug: 'sd501-platinum',
     name: 'Kangen SD501 Platinum',
     kind: 'ionizer',

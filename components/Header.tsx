@@ -5,8 +5,8 @@ import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { site } from '@/config/site';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { Logo } from './Logo';
 
 export function Header({ locale }: { locale: Locale }) {
   const t = useTranslations();
@@ -29,16 +29,7 @@ export function Header({ locale }: { locale: Locale }) {
           className="flex items-center gap-3"
           onClick={() => setMenuOpen(false)}
         >
-          {/* Logo placeholder — replace with Cristi's mark when branding is final. */}
-          <span
-            aria-hidden
-            className="flex h-10 w-10 items-center justify-center rounded-control border border-line bg-sand text-xs font-semibold text-primary"
-          >
-            HH
-          </span>
-          <span className="font-heading text-lg font-semibold leading-tight text-ink">
-            {site.name}
-          </span>
+          <Logo />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
@@ -46,7 +37,7 @@ export function Header({ locale }: { locale: Locale }) {
             <Link
               key={item.href}
               href={item.href}
-              className="flex min-h-[44px] items-center text-base text-muted hover:text-primary"
+              className="link-underline flex min-h-[44px] items-center text-base text-muted transition-colors hover:text-primary"
             >
               {item.label}
             </Link>
