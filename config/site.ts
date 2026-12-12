@@ -20,7 +20,8 @@ export const site = {
   phoneDisplay: '+40 727 284 658',
   /** Digits only, used for wa.me links. */
   whatsapp: '40727284658',
-  email: 'cristi@harmonizedhome.com',
+  /** Public contact address, also where lead alerts are sent. */
+  email: 'crsistisarpe@gmail.com',
 
   /**
    * Alina, Cristi's wife, as a second number for when he cannot pick up.

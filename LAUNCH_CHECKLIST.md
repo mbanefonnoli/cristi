@@ -34,8 +34,13 @@ polish.
       before putting it up.
 - [x] Cristi's real number (+40 727 284 658) and Alina's secondary number
       (+40 726 872 806) are in `config/site.ts`.
-- [ ] Confirm `cristi@harmonizedhome.com` is a real mailbox he reads. It is
-      still the only unverified contact detail.
+- [ ] **Check the spelling of `crsistisarpe@gmail.com`.** It reads like a
+      transposition of `cristisarpe@` — "crsisti" rather than "cristi". It
+      is used as the public contact address and as the destination for
+      every lead alert, so a wrong character means silently losing enquiries.
+      Send one test message to it before launch.
+- [ ] Note the surname mismatch: the legal name is Shaddai, the email says
+      sarpe. Harmless if intentional, worth a glance if not.
 - [ ] Confirm **Alina Shaddai** is happy for her number to be published on
       a public website, and that she knows what calls to expect.
 
