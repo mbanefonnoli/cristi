@@ -7,8 +7,11 @@ export const site = {
   name: 'Harmonized Home',
   /** Full legal name of the person running the site. Appears on all four legal pages. */
   legalName: 'Cristi Shaddai',
-  /** Postal address for the legal pages. TODO: confirm before launch. */
-  legalAddress: 'TODO: street, number, Constanța, Romania',
+  /**
+   * Postal address, printed on all four legal pages as part of the
+   * controller disclosure. A postcode would be better if he has one.
+   */
+  legalAddress: 'Al. Luminii nr. 2, et. 1, Constanța',
   city: 'Constanța',
   region: 'Constanța County',
   country: 'Romania',

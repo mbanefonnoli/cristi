@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { isLocale, locales, type Locale } from '@/i18n/routing';
 import { site, waHref } from '@/config/site';
 import { getProduct, isPlaceholder, products } from '@/content/products';
-import { canonicalFor, productSchema } from '@/lib/seo';
+import { canonicalFor, ogImages, productSchema } from '@/lib/seo';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { JsonLd } from '@/components/JsonLd';
@@ -36,6 +36,7 @@ export async function generateMetadata({
     description,
     alternates: canonicalFor(locale, `/products/${product.slug}`),
     openGraph: {
+      images: ogImages,
       title: `${product.name} — ${site.name}`,
       description,
       url: `${site.url}/${locale}/products/${product.slug}`,

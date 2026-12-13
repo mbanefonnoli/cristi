@@ -12,7 +12,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MobileActionBar } from '@/components/MobileActionBar';
 import { JsonLd } from '@/components/JsonLd';
-import { localBusinessSchema } from '@/lib/seo';
+import { localBusinessSchema, ogImages } from '@/lib/seo';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -36,6 +36,7 @@ export async function generateMetadata({
     },
     description: t('metaDescription'),
     openGraph: {
+      images: ogImages,
       type: 'website',
       siteName: site.name,
       locale: locale === 'ro' ? 'ro_RO' : 'en_GB',

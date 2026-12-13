@@ -13,7 +13,8 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-build": "opennextjs-cloudflare build",
     "photos": "node scripts/make-placeholder-photos.mjs",
-    "photos:optimize": "node scripts/optimize-images.mjs --replace"
+    "photos:optimize": "node scripts/optimize-images.mjs --replace",
+    "brand": "node scripts/make-brand-assets.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

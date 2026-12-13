@@ -27,12 +27,10 @@ polish.
       symptom or "EMF sensitivity" wording anywhere, including specs and FAQ.
 - [x] `site.legalName` set to **Cristi Shaddai**. It prints on all four
       legal pages.
-- [ ] Fill in `site.legalAddress` in [`config/site.ts`](config/site.ts).
-      The address sentence is now **omitted** rather than printing a
-      placeholder, so nothing is broken — but a controller disclosure
-      without an address is weaker. If Cristi does not want his home
-      address public, check what GDPR actually requires of a private
-      individual first. Set it and it appears on all four pages.
+- [x] `site.legalAddress` set to **Al. Luminii nr. 2, et. 1, Constanța**.
+      It prints on all four legal pages.
+- [ ] Add a postcode if Cristi has one — a controller disclosure is
+      stronger with a complete address.
 - [x] Cristi's real number (+40 727 284 658) and Alina's secondary number
       (+40 726 872 806) are in `config/site.ts`.
 - [ ] **Check the spelling of `crsistisarpe@gmail.com`.** It reads like a
@@ -108,7 +106,8 @@ polish.
       product that has photos.
 - [ ] Hero photo, offices photo and Cristi's portrait. Every remaining grey
       box on the site is a labelled placeholder.
-- [ ] Logo, favicon and an Open Graph image.
+- [x] Logo, favicon, apple touch icon and Open Graph image generated
+      from the droplet mark (`pnpm brand`).
 - [x] **Enagic product photography approved for use.** Still worth
       asking for media-kit versions — they will be higher resolution.
 - [ ] **Replace `portrait.webp`** with a real photograph of Cristi. It is
@@ -240,7 +239,8 @@ polish.
 - [ ] `Product` JSON-LD validates, with **no `offers`** while price is null
       and **no `aggregateRating`** anywhere
 - [ ] `LocalBusiness` JSON-LD validates
-- [ ] Open Graph preview looks right (paste a link into WhatsApp)
+- [ ] Open Graph preview looks right — paste the live link into WhatsApp
+      once the domain exists. The card is built and every page carries it.
 - [ ] Every image is WebP and under 200 KB
 
 ### Privacy and security

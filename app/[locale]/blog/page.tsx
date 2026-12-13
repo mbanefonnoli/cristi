@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { isLocale, type Locale } from '@/i18n/routing';
 import { site } from '@/config/site';
-import { canonicalFor } from '@/lib/seo';
+import { canonicalFor, ogImages } from '@/lib/seo';
 import {
   BLOG_CATEGORIES,
   formatPostDate,
@@ -35,6 +35,7 @@ export async function generateMetadata({
     description: t('metaDescription'),
     alternates: canonicalFor(locale, '/blog'),
     openGraph: {
+      images: ogImages,
       title: t('metaTitle'),
       description: t('metaDescription'),
       url: `${site.url}/${locale}/blog`,

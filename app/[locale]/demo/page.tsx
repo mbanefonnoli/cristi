@@ -6,7 +6,7 @@ import { isLocale, type Locale } from '@/i18n/routing';
 import { site } from '@/config/site';
 import { productSlugs } from '@/content/products';
 import { DEMO_FOR, type DemoFor } from '@/lib/leadSchema';
-import { canonicalFor } from '@/lib/seo';
+import { canonicalFor, ogImages } from '@/lib/seo';
 import { DemoForm, type DemoFormPreselection } from '@/components/DemoForm';
 
 export async function generateMetadata({
@@ -23,6 +23,7 @@ export async function generateMetadata({
     description: t('metaDescription'),
     alternates: canonicalFor(locale, '/demo'),
     openGraph: {
+      images: ogImages,
       title: t('metaTitle'),
       description: t('metaDescription'),
       url: `${site.url}/${locale}/demo`,

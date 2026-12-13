@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { isLocale, type Locale } from '@/i18n/routing';
 import { site } from '@/config/site';
-import { canonicalFor } from '@/lib/seo';
+import { canonicalFor, ogImages } from '@/lib/seo';
 import { formatPostDate, getPublishedPost, postDate } from '@/lib/posts';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { PostBody } from '@/components/PostBody';
@@ -32,6 +32,7 @@ export async function generateMetadata({
     description: post.excerpt,
     alternates: canonicalFor(locale, `/blog/${post.slug}`),
     openGraph: {
+      images: ogImages,
       type: 'article',
       title: post.title,
       description: post.excerpt,

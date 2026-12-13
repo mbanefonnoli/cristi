@@ -65,6 +65,23 @@ export function productSchema(product: Product, locale: Locale) {
   return schema;
 }
 
+/**
+ * The social share card, served from app/opengraph-image.png.
+ *
+ * Next only attaches the file-convention image automatically when a page
+ * does not define its own `openGraph` object. Every page here does, so the
+ * image has to be spread in explicitly — otherwise the og:image tag simply
+ * disappears and a shared link previews as a bare URL.
+ */
+export const ogImages = [
+  {
+    url: `${site.url}/opengraph-image.png`,
+    width: 1200,
+    height: 630,
+    alt: `${site.name} — Kangen water machines in ${site.city}`,
+  },
+];
+
 /** hreflang alternates for a path that exists in both languages. */
 export function alternatesFor(path: string) {
   const clean = path.startsWith('/') ? path : `/${path}`;
