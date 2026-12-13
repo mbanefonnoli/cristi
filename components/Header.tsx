@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
+import { isPlaceholder } from '@/content/products';
 import type { Locale } from '@/i18n/routing';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
@@ -17,7 +18,11 @@ export function Header({ locale }: { locale: Locale }) {
     { href: '/#products', label: t('nav.products') },
     { href: '/offices', label: t('nav.offices') },
     { href: '/blog', label: t('nav.blog') },
-    { href: '/#about', label: t('nav.about') },
+    // The About section is hidden until Cristi writes his bio, so the link
+    // to it would be a dead anchor until then.
+    ...(isPlaceholder(t('home.aboutBody'))
+      ? []
+      : [{ href: '/#about', label: t('nav.about') }]),
     { href: '/#contact', label: t('nav.contact') },
   ];
 

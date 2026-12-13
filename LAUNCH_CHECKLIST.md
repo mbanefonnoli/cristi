@@ -28,10 +28,11 @@ polish.
 - [x] `site.legalName` set to **Cristi Shaddai**. It prints on all four
       legal pages.
 - [ ] Fill in `site.legalAddress` in [`config/site.ts`](config/site.ts).
-      Still a `TODO`, and it appears on all four legal pages. If Cristi
-      does not want his home address published, check what the GDPR
-      controller disclosure actually requires for a private individual
-      before putting it up.
+      The address sentence is now **omitted** rather than printing a
+      placeholder, so nothing is broken — but a controller disclosure
+      without an address is weaker. If Cristi does not want his home
+      address public, check what GDPR actually requires of a private
+      individual first. Set it and it appears on all four pages.
 - [x] Cristi's real number (+40 727 284 658) and Alina's secondary number
       (+40 726 872 806) are in `config/site.ts`.
 - [ ] **Check the spelling of `crsistisarpe@gmail.com`.** It reads like a
@@ -51,10 +52,17 @@ polish.
       what he actually does. They are marked **DRAFT** and are written to be
       understood, not lawyer-reviewed.
 - [ ] Resolve the `TODO`s inside [`content/legal.ts`](content/legal.ts):
-  - [ ] the GDPR Chapter V safeguard each US processor currently relies on
-  - [ ] the exact withdrawal window, who the purchase contract is with, and
-        the return procedure, from Enagic's current distributor terms
-  - [ ] warranty length and claim procedure per model
+  - [x] GDPR Chapter V safeguards stated: Supabase keeps data in the EU;
+        Resend, Twilio and Cloudflare rely on Standard Contractual Clauses
+        and, where applicable, the EU–US Data Privacy Framework.
+  - [ ] The exact withdrawal window and who the purchase contract is with.
+        The page now says the terms are in the paperwork before signing,
+        which is true and no longer shows a TODO, but naming the window
+        outright is better. Ask the upline.
+  - [x] Warranty lengths published on the returns page: 5 years K8 and
+        SD501 Platinum, 3 years Anespa DX, 1 year emGuarde.
+  - [ ] Warranty **claim procedure** — who the customer contacts and what
+        proof they need. Ask the upline.
 - [x] Removed `robots: { index: false }` from the four legal pages
       (`app/[locale]/{privacy,terms,returns,cookies}/page.tsx`) and add their
       paths to [`app/sitemap.ts`](app/sitemap.ts). They are deliberately

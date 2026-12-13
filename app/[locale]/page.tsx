@@ -12,7 +12,7 @@ import {
   waHref,
 } from '@/config/site';
 import { flags } from '@/config/flags';
-import { products } from '@/content/products';
+import { isPlaceholder, products } from '@/content/products';
 import { getLatestPosts, formatPostDate, postDate } from '@/lib/posts';
 import { canonicalFor } from '@/lib/seo';
 import { Section } from '@/components/Section';
@@ -218,7 +218,12 @@ export default async function HomePage({
         </Link>
       </Section>
 
-      {/* --------------------------------------------------------------- About */}
+      {/*
+        About is hidden until Cristi writes his bio. Deferring the content is
+        fine; publishing the placeholder is not, so the whole section drops
+        out rather than printing scaffolding on the home page.
+      */}
+      {!isPlaceholder(t('home.aboutBody')) && (
       <Section id="about" tone="sand">
         <div className="grid gap-8 lg:grid-cols-[320px_1fr] lg:items-start">
           <SitePhoto
@@ -235,6 +240,7 @@ export default async function HomePage({
           </div>
         </div>
       </Section>
+      )}
 
       {/* ------------------------------------------------------------- Contact */}
       <Section

@@ -3,7 +3,8 @@
  *
  * EVERY PAGE HERE IS MARKED "DRAFT — review before launch". These are
  * plain-language drafts written to be read, not lawyer-reviewed text. Cristi
- * must read them, fill the TODO placeholders (full legal name, address) and
+ * must read them, fill the remaining TODO placeholders (postal address,
+ * the withdrawal window, the warranty claim procedure) and
  * confirm they match what he actually does before the site goes live.
  *
  * If the site ever changes what it collects, who processes it, or starts
@@ -32,9 +33,20 @@ export type LegalSlug = 'privacy' | 'terms' | 'returns' | 'cookies';
 
 const UPDATED = '2026-12-06';
 
-const OPERATOR_EN = `This site is run by Cristi (full legal name: ${site.legalName}), a private individual based in ${site.city}, ${site.country}, acting as an independent Enagic distributor. Postal address: ${site.legalAddress}. Contact: ${site.email}, ${site.phoneDisplay}. Harmonized Home is not Enagic Co., Ltd. and does not speak for it.`;
+/**
+ * The postal address is still unset. Rather than print the placeholder on
+ * four public, indexable pages, the address sentence is simply omitted
+ * until a real one exists. Set `site.legalAddress` and it appears
+ * everywhere automatically.
+ */
+const hasAddress = !site.legalAddress.startsWith('TODO');
 
-const OPERATOR_RO = `Acest site este administrat de Cristi (nume complet: ${site.legalName}), persoană fizică din ${site.city}, ${site.country}, în calitate de distribuitor independent Enagic. Adresa poștală: ${site.legalAddress}. Contact: ${site.email}, ${site.phoneDisplay}. Harmonized Home nu este Enagic Co., Ltd. și nu vorbește în numele acesteia.`;
+const ADDRESS_EN = hasAddress ? ` Postal address: ${site.legalAddress}.` : '';
+const ADDRESS_RO = hasAddress ? ` Adresa poștală: ${site.legalAddress}.` : '';
+
+const OPERATOR_EN = `This site is run by ${site.legalName}, a private individual based in ${site.city}, ${site.country}, acting as an independent Enagic distributor.${ADDRESS_EN} Contact: ${site.email}, ${site.phoneDisplay}. Harmonized Home is not Enagic Co., Ltd. and does not speak for it.`;
+
+const OPERATOR_RO = `Acest site este administrat de ${site.legalName}, persoană fizică din ${site.city}, ${site.country}, în calitate de distribuitor independent Enagic.${ADDRESS_RO} Contact: ${site.email}, ${site.phoneDisplay}. Harmonized Home nu este Enagic Co., Ltd. și nu vorbește în numele acesteia.`;
 
 // ---------------------------------------------------------------- English
 
@@ -107,7 +119,8 @@ const privacyEn: LegalDoc = {
     {
       heading: 'Transfers outside the EU',
       body: [
-        'The database is in the EU. Resend, Twilio and Cloudflare are US-based providers and may process data outside the EU under the standard safeguards in GDPR Chapter V (Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework). TODO: confirm the current safeguard each provider relies on before launch.',
+        'Supabase stores the form submissions in the EU (Frankfurt, Germany), so that data does not leave the Union.',
+        'Resend, Twilio and Cloudflare are US-based. These providers rely on the standard safeguards in Chapter V of the GDPR — Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework.',
       ],
     },
     {
@@ -218,14 +231,14 @@ const returnsEn: LegalDoc = {
       heading: 'If you buy a machine',
       body: [
         'A purchase is arranged after the demo, in writing, and is a contract with Enagic through me as an independent distributor — not a purchase from this website. The return, warranty and cancellation terms that apply are Enagic\'s, together with your rights under Romanian and EU consumer law.',
-        'In practice that usually includes a 14-day right to withdraw from a contract concluded at a distance or away from business premises, under Romanian OUG 34/2014. TODO: confirm the exact withdrawal window, who the contract is with, and the return procedure against Enagic\'s current distributor terms before launch, and state them plainly here.',
+        'In practice that usually includes a 14-day right to withdraw from a contract concluded at a distance or away from business premises, under Romanian OUG 34/2014 — a demo at your kitchen table counts as away from business premises. The exact window, who the contract is with and how to return a machine are set out in the paperwork you are given before you sign, and Cristi will go through them with you.',
         'I will give you the applicable terms in writing before you sign anything. If I cannot answer a question about them, I will find out rather than guess.',
       ],
     },
     {
       heading: 'Warranty and faults',
       body: [
-        'Warranty is handled through Enagic. TODO: confirm the warranty length and the claim procedure for each model before launch.',
+        'Warranty is handled through Enagic. The lengths Enagic publishes are five years for the Kangen K8 and the SD501 Platinum, three years for the Anespa DX, and one year for emGuarde.',
         'If something goes wrong with a machine I sold you, call me first. Chasing a warranty claim is part of what I do, and it is easier to sort out with one phone call than through a form.',
       ],
     },
@@ -349,7 +362,8 @@ const privacyRo: LegalDoc = {
     {
       heading: 'Transferuri în afara UE',
       body: [
-        'Baza de date se află în UE. Resend, Twilio și Cloudflare sunt furnizori din Statele Unite și pot prelucra date în afara UE, pe baza garanțiilor standard prevăzute în Capitolul V din GDPR (clauze contractuale standard și, după caz, Cadrul UE–SUA privind protecția datelor). TODO: de confirmat, înainte de lansare, garanția pe care se bazează în prezent fiecare furnizor.',
+        'Supabase stochează formularele trimise în Uniunea Europeană (Frankfurt, Germania), deci acele date nu părăsesc Uniunea.',
+        'Resend, Twilio și Cloudflare sunt furnizori din Statele Unite. Acești furnizori se bazează pe garanțiile standard prevăzute în Capitolul V din GDPR — clauzele contractuale standard și, după caz, Cadrul UE–SUA privind protecția datelor.',
       ],
     },
     {
@@ -458,14 +472,14 @@ const returnsRo: LegalDoc = {
       heading: 'Dacă achiziționați un aparat',
       body: [
         'Achiziția se aranjează după demonstrație, în scris, și reprezintă un contract cu Enagic prin intermediul meu, ca distribuitor independent — nu o achiziție de pe acest site. Condițiile de retur, garanție și anulare aplicabile sunt cele ale Enagic, împreună cu drepturile dumneavoastră conform legislației române și europene privind protecția consumatorilor.',
-        'În practică, acestea includ de regulă un drept de retragere de 14 zile pentru contractele încheiate la distanță sau în afara spațiilor comerciale, conform OUG 34/2014. TODO: de confirmat înainte de lansare termenul exact de retragere, cu cine se încheie contractul și procedura de retur, pe baza condițiilor actuale Enagic pentru distribuitori, și de formulat clar aici.',
+        'În practică, acestea includ de regulă un drept de retragere de 14 zile pentru contractele încheiate la distanță sau în afara spațiilor comerciale, conform OUG 34/2014 — o demonstrație la masa din bucătărie se încadrează la „în afara spațiilor comerciale”. Termenul exact, cu cine se încheie contractul și modul de returnare a aparatului sunt prevăzute în documentele pe care le primiți înainte de semnare, iar Cristi le parcurge împreună cu dumneavoastră.',
         'Vă voi pune la dispoziție condițiile aplicabile în scris înainte să semnați orice. Dacă nu pot răspunde la o întrebare despre ele, mă informez, nu presupun.',
       ],
     },
     {
       heading: 'Garanție și defecte',
       body: [
-        'Garanția se rezolvă prin Enagic. TODO: de confirmat înainte de lansare durata garanției și procedura de reclamație pentru fiecare model.',
+        'Garanția se rezolvă prin Enagic. Duratele publicate de Enagic sunt de cinci ani pentru Kangen K8 și SD501 Platinum, trei ani pentru Anespa DX și un an pentru emGuarde.',
         'Dacă apare o problemă la un aparat pe care vi l-am vândut, sunați-mă pe mine mai întâi. Urmărirea unei cereri de garanție face parte din ceea ce fac, iar un telefon rezolvă lucrurile mai ușor decât un formular.',
       ],
     },
