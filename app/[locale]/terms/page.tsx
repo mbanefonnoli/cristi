@@ -19,8 +19,6 @@ export async function generateMetadata({
     title: t('termsTitle'),
     description: t('termsTitle'),
     alternates: canonicalFor(locale, '/terms'),
-    // Draft legal text should not be indexed before Cristi has reviewed it.
-    robots: { index: false, follow: true },
   };
 }
 

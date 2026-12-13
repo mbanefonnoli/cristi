@@ -19,8 +19,6 @@ export async function generateMetadata({
     title: t('cookiesTitle'),
     description: t('cookiesTitle'),
     alternates: canonicalFor(locale, '/cookies'),
-    // Draft legal text should not be indexed before Cristi has reviewed it.
-    robots: { index: false, follow: true },
   };
 }
 

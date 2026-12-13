@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { isLocale, locales, type Locale } from '@/i18n/routing';
 import { site, waHref } from '@/config/site';
-import { getProduct, products } from '@/content/products';
+import { getProduct, isPlaceholder, products } from '@/content/products';
 import { canonicalFor, productSchema } from '@/lib/seo';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { FaqAccordion } from '@/components/FaqAccordion';
@@ -150,7 +150,9 @@ export default async function ProductPage({
               {product.name} — {t('product.specsTitle')}
             </caption>
             <tbody>
-              {product.specs.map((spec) => (
+              {product.specs
+                .filter((spec) => !isPlaceholder(spec.value[locale]))
+                .map((spec) => (
                 <tr key={spec.label[locale]} className="border-b border-line">
                   <th
                     scope="row"
@@ -173,7 +175,9 @@ export default async function ProductPage({
       {/* ------------------------------------------------------ Care and filters */}
       <Section title={t('product.careTitle')}>
         <ul className="max-w-2xl space-y-3">
-          {product.care.map((item) => (
+          {product.care
+            .filter((item) => !isPlaceholder(item[locale]))
+            .map((item) => (
             <li key={item[locale]} className="prose-body flex gap-3">
               <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
               <span>{item[locale]}</span>
@@ -186,10 +190,12 @@ export default async function ProductPage({
       <Section title={t('product.faqTitle')} tone="sand">
         <div className="max-w-3xl">
           <FaqAccordion
-            items={product.faq.map((entry) => ({
-              question: entry.question[locale],
-              answer: entry.answer[locale],
-            }))}
+            items={product.faq
+              .filter((entry) => !isPlaceholder(entry.answer[locale]))
+              .map((entry) => ({
+                question: entry.question[locale],
+                answer: entry.answer[locale],
+              }))}
           />
         </div>
       </Section>

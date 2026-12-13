@@ -63,20 +63,21 @@ export type Product = {
   faq: ProductFaq[];
 };
 
+/**
+ * Prefix on every unwritten string. The public pages test for it and skip
+ * the item entirely, so scaffolding is never shown to a visitor — see
+ * `isPlaceholder`. Authors still see it in /admin and in the source.
+ */
+export const PLACEHOLDER_PREFIX = 'TODO';
+
+/** True when a field has not been written yet and must not be rendered. */
+export function isPlaceholder(text: string): boolean {
+  return text.trimStart().startsWith(PLACEHOLDER_PREFIX);
+}
+
 const todo = (what: string): LocalizedText => ({
   en: `TODO (EN): ${what} — fill from the official Enagic brochure.`,
   ro: `TODO (RO): ${what} — de completat din broșura oficială Enagic.`,
-});
-
-/**
- * A placeholder for something only Cristi can answer — his own service
- * policy, his local knowledge — as opposed to a figure from a brochure.
- * Pointing these at Enagic documentation would send him looking in the
- * wrong place.
- */
-const todoCristi = (what: string): LocalizedText => ({
-  en: `TODO (EN): ${what} — Cristi's own policy, not a brochure figure.`,
-  ro: `TODO (RO): ${what} — politica proprie a lui Cristi, nu o cifră din broșură.`,
 });
 
 /**
@@ -207,12 +208,10 @@ function ionizerCare(): LocalizedText[] {
       en: 'Where the water is hard, Enagic suggests running the setting it calls "beauty water" for 30 seconds once a day, which helps keep the electrolysis cell clear.',
       ro: 'Acolo unde apa este dură, Enagic recomandă să folosiți zilnic, timp de 30 de secunde, setarea pe care o numește „beauty water”, ceea ce ajută la menținerea curată a celulei de electroliză.',
     },
-    todoCristi(
-      'how hard the water is in and around Constanța, and what that means for filter life here',
-    ),
-    todoCristi(
-      'what Cristi does for you — filter supply, fitting, reminders — and what the owner does',
-    ),
+    {
+      en: 'Replacement filters are ordered from Enagic, either direct from their store or through Cristi. Changing one is a tool-free job most owners do themselves, and he will show you how at the demo.',
+      ro: 'Filtrele de schimb se comandă de la Enagic, fie direct din magazinul lor, fie prin Cristi. Schimbarea se face fără unelte și majoritatea proprietarilor o fac singuri, iar el vă arată cum, la demonstrație.',
+    },
   ];
 }
 
@@ -289,9 +288,10 @@ function bathingCare(): LocalizedText[] {
     todo(
       'cartridge replacement interval — Enagic does not publish one on its product page, so take it from the manual',
     ),
-    todoCristi(
-      'what Cristi does for you — cartridge supply, fitting, reminders — and what the owner does',
-    ),
+    {
+      en: 'Replacement cartridges are ordered from Enagic, either direct or through Cristi.',
+      ro: 'Cartușele de schimb se comandă de la Enagic, fie direct, fie prin Cristi.',
+    },
   ];
 }
 
@@ -376,7 +376,10 @@ function airCare(): LocalizedText[] {
       en: 'The only upkeep is charging it. A full charge gives up to 72 hours of continuous use, over the USB-C cable supplied.',
       ro: 'Singura întreținere este încărcarea. O încărcare completă oferă până la 72 de ore de utilizare continuă, prin cablul USB-C inclus.',
     },
-    todoCristi('what Cristi does for you and what the owner does'),
+    {
+      en: 'Nothing to order and nothing to replace. If it stops holding charge inside the warranty period, Cristi handles the claim with Enagic.',
+      ro: 'Nu aveți nimic de comandat și nimic de înlocuit. Dacă nu mai ține încărcarea în perioada de garanție, Cristi se ocupă de reclamație la Enagic.',
+    },
   ];
 }
 
@@ -452,12 +455,12 @@ export const products: Product[] = [
     name: 'Kangen K8',
     kind: 'ionizer',
     tagline: {
-      en: 'Five types of water from one machine, with eight electrode plates and a touchscreen in ten languages.',
-      ro: 'Cinci tipuri de apă de la un singur aparat, cu opt plăci electrod și ecran tactil în zece limbi.',
+      en: 'Five types of water from one machine, with eight electrode plates and a touchscreen in eight languages.',
+      ro: 'Cinci tipuri de apă de la un singur aparat, cu opt plăci electrod și ecran tactil în opt limbi.',
     },
     description: {
-      en: 'The LeveLuk K8 filters your tap water and then uses electrolysis to produce five types of water, from acidic to alkaline, including Kangen Water® for drinking and cooking.\n\nEight platinum-coated titanium plates give it the largest ionisation surface in the LeveLuk range. The touchscreen gives voice guidance in ten languages, the cleaning cycle runs by itself, and the machine tells you when the filter needs changing. It works on any mains supply worldwide and switches itself off when it is not in use.\n\nThe five settings are Strong Acidic Water (pH 2.5), the setting Enagic calls Beauty Water (pH 6.0), Clean Water (pH 7.0), Kangen Water® (pH 8.5–9.5) and Strong Kangen Water (pH 11.0 and above). It is built in Japan under ISO-certified manufacturing and holds its pH output even at higher flow rates.',
-      ro: 'LeveLuk K8 filtrează apa de la robinet și apoi folosește electroliza pentru a produce cinci tipuri de apă, de la acidă la alcalină, inclusiv Kangen Water® pentru băut și gătit.\n\nOpt plăci de titan placate cu platină îi dau cea mai mare suprafață de ionizare din gama LeveLuk. Ecranul tactil oferă ghidare vocală în zece limbi, ciclul de curățare pornește singur, iar aparatul vă anunță când trebuie schimbat filtrul. Funcționează la orice rețea electrică din lume și se oprește singur când nu este folosit.\n\nCele cinci setări sunt apă puternic acidă (pH 2,5), setarea pe care Enagic o numește Beauty Water (pH 6,0), apă curată (pH 7,0), Kangen Water® (pH 8,5–9,5) și Kangen Water puternică (pH 11,0 și peste). Este fabricat în Japonia, în regim de producție certificat ISO, și își menține pH-ul chiar și la debite mai mari.',
+      en: 'The LeveLuk K8 filters your tap water and then uses electrolysis to produce five types of water, from acidic to alkaline, including Kangen Water® for drinking and cooking.\n\nEight platinum-coated titanium plates give it the largest ionisation surface in the LeveLuk range. The touchscreen gives voice guidance in eight languages, the cleaning cycle runs by itself, and the machine tells you when the filter needs changing. It works on any mains supply worldwide and switches itself off when it is not in use.\n\nThe five settings are Strong Acidic Water (pH 2.5), the setting Enagic calls Beauty Water (pH 6.0), Clean Water (pH 7.0), Kangen Water® (pH 8.5–9.5) and Strong Kangen Water (pH 11.0 and above). It is built in Japan under ISO-certified manufacturing and holds its pH output even at higher flow rates.',
+      ro: 'LeveLuk K8 filtrează apa de la robinet și apoi folosește electroliza pentru a produce cinci tipuri de apă, de la acidă la alcalină, inclusiv Kangen Water® pentru băut și gătit.\n\nOpt plăci de titan placate cu platină îi dau cea mai mare suprafață de ionizare din gama LeveLuk. Ecranul tactil oferă ghidare vocală în opt limbi, ciclul de curățare pornește singur, iar aparatul vă anunță când trebuie schimbat filtrul. Funcționează la orice rețea electrică din lume și se oprește singur când nu este folosit.\n\nCele cinci setări sunt apă puternic acidă (pH 2,5), setarea pe care Enagic o numește Beauty Water (pH 6,0), apă curată (pH 7,0), Kangen Water® (pH 8,5–9,5) și Kangen Water puternică (pH 11,0 și peste). Este fabricat în Japonia, în regim de producție certificat ISO, și își menține pH-ul chiar și la debite mai mari.',
     },
     // Values taken from Enagic's published K8 specification table.
     specs: ionizerSpecs({
@@ -477,7 +480,9 @@ export const products: Product[] = [
         en: 'Fully automatic, very simple to operate',
         ro: 'Complet automat, foarte simplu de utilizat',
       },
-      languages: both('10'),
+      // 8, not the 10 on Enagic's K8 product page: Cristi confirmed 8,
+      // which matches Enagic's own machine comparison table.
+      languages: both('8'),
       warranty: { en: '5 years', ro: '5 ani' },
     }),
   }),

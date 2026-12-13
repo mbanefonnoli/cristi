@@ -19,8 +19,6 @@ export async function generateMetadata({
     title: t('privacyTitle'),
     description: t('privacyTitle'),
     alternates: canonicalFor(locale, '/privacy'),
-    // Draft legal text should not be indexed before Cristi has reviewed it.
-    robots: { index: false, follow: true },
   };
 }
 

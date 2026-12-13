@@ -34,15 +34,7 @@ export async function LegalPage({
       />
 
       <article className="container-page max-w-3xl py-8 sm:py-12">
-        {/*
-          Draft banner. Every legal page carries it until Cristi has read the
-          page, filled the TODOs and confirmed it matches what he does.
-        */}
-        <p className="rounded-control border border-danger bg-danger/5 px-4 py-3 text-sm font-semibold text-danger">
-          {t('common.draftNotice')}
-        </p>
-
-        <h1 className="mt-6 font-heading text-3xl sm:text-4xl">{title}</h1>
+        <h1 className="font-heading text-3xl sm:text-4xl">{title}</h1>
         <p className="mt-2 text-sm text-muted">
           {t('legal.lastUpdated', { date: formattedDate })}
         </p>

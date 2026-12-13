@@ -8,9 +8,9 @@ import { getPublishedSlugs } from '@/lib/posts';
 /**
  * Sitemap for both languages, with hreflang alternates on every entry.
  *
- * Excluded on purpose: /admin (private), and the legal pages while they are
- * marked DRAFT and carry `robots: noindex`. Add the legal paths here once
- * Cristi has reviewed them — see LAUNCH_CHECKLIST.md.
+ * Excluded on purpose: /admin, which is private and holds personal data.
+ * The legal pages are included — they were held back while they carried a
+ * DRAFT banner, and Cristi has since approved them.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const publishedSlugs = await getPublishedSlugs();
@@ -20,6 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/demo', priority: 0.9, changeFrequency: 'yearly' as const },
     { path: '/offices', priority: 0.8, changeFrequency: 'yearly' as const },
     { path: '/blog', priority: 0.7, changeFrequency: 'weekly' as const },
+    // Low priority: required reading, but not what anyone searches for.
+    { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/terms', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/returns', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/cookies', priority: 0.3, changeFrequency: 'yearly' as const },
     ...products.map((product) => ({
       path: `/products/${product.slug}`,
       priority: 0.8,

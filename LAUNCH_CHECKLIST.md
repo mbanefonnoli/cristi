@@ -16,8 +16,8 @@ polish.
       preview URL and get the sign-off in writing. Distributor agreements
       usually restrict what a distributor may publish; this is the one item
       that can force a rewrite, so do it first, not last.
-- [ ] Confirm Cristi's distributor status is active and that he may present
-      these four products. SD501 was dropped on his instruction
+- [x] Distributor status confirmed active, and he may present these four
+      products. SD501 was dropped on his instruction
       (12 Dec 2026); only the Platinum version is listed now.
 - [ ] **Confirm each product name against Enagic's own Romanian materials.**
       `emGuarde` was initially wrong in two ways here (spelled "E-Mguard" and
@@ -41,8 +41,8 @@ polish.
       Send one test message to it before launch.
 - [ ] Note the surname mismatch: the legal name is Shaddai, the email says
       sarpe. Harmless if intentional, worth a glance if not.
-- [ ] Confirm **Alina Shaddai** is happy for her number to be published on
-      a public website, and that she knows what calls to expect.
+- [x] **Alina Shaddai** has agreed to her number being published and
+      knows what calls to expect.
 
 ### Legal pages
 
@@ -55,11 +55,11 @@ polish.
   - [ ] the exact withdrawal window, who the purchase contract is with, and
         the return procedure, from Enagic's current distributor terms
   - [ ] warranty length and claim procedure per model
-- [ ] Remove `robots: { index: false }` from the four legal pages
+- [x] Removed `robots: { index: false }` from the four legal pages
       (`app/[locale]/{privacy,terms,returns,cookies}/page.tsx`) and add their
       paths to [`app/sitemap.ts`](app/sitemap.ts). They are deliberately
       excluded from indexing while they say DRAFT.
-- [ ] Remove the DRAFT banner from `components/LegalPage.tsx` once reviewed.
+- [x] DRAFT banner removed from `components/LegalPage.tsx`.
 - [ ] Consider having the privacy policy checked by someone qualified. Cristi
       is the data controller personally.
 
@@ -73,21 +73,17 @@ polish.
 - [ ] **Verify every spec figure against Enagic's Romanian materials.**
       K8, SD501 Platinum and Anespa DX are filled from enagic.com.
       Still outstanding:
-  - [ ] SD501: only plates, water types, wattage, languages and warranty
-        are confirmed. Enagic publishes no standalone SD501 spec table,
-        so plate size, ORP, pH, weight, dimensions and production rate
-        were NOT copied from the Platinum. Get them from the brochure.
-  - [ ] Anespa DX: shower/bath connection type for Romania.
-  - [ ] **emGuarde: confirm which product Cristi actually sells.** The
-        page is now filled from Enagic's CURRENT emGuarde listing — a
-        portable battery unit sold in pairs. Older Enagic material
-        describes a mains-powered room unit instead. If Cristi stocks
-        that older one, every spec row and the description are wrong.
+  - [x] SD501 Platinum: all 12 spec rows filled from Enagic's published
+        table. (The earlier "5 of 12" gap was the plain SD501, now dropped.)
+  - [ ] Anespa DX: which shower/bath fittings it attaches to in Romania,
+        and how often the cartridge is replaced. Both are blank on the
+        product page right now — see the note below.
+  - [x] **emGuarde confirmed as the portable unit** — everything written matches it.
   - [ ] Descriptions are adapted from Enagic's own copy with health and
         wellness wording removed (see the notes in content/products.ts).
         Have Cristi and the upline read all five before launch.
-  - [ ] Note: Enagic's comparison page lists K8 languages as 8, its K8
-        product page says 10. The site uses 10. Confirm which is right.
+  - [x] K8 languages set to **8** on Cristi's instruction, matching
+        Enagic's comparison table rather than its product page.
 - [ ] **Never annotate the Negative ORP row.** The number alone is a
       measurement; explaining what it supposedly does to the body is a
       health claim and is prohibited.
@@ -105,11 +101,8 @@ polish.
 - [ ] Hero photo, offices photo and Cristi's portrait. Every remaining grey
       box on the site is a labelled placeholder.
 - [ ] Logo, favicon and an Open Graph image.
-- [ ] **Confirm Enagic permits use of their product photography.** The 15
-      product images are Enagic's own official photos, taken from
-      enagic.com and re-encoded. Distributors normally get these through a
-      media kit — fold this into the Enagic approval above, and ask for the
-      media kit versions, which will be higher resolution.
+- [x] **Enagic product photography approved for use.** Still worth
+      asking for media-kit versions — they will be higher resolution.
 - [ ] **Replace `portrait.webp`** with a real photograph of Cristi. It is
       still generated placeholder artwork. Do not use an AI-generated
       person for a real named individual.
