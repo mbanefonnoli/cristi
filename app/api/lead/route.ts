@@ -6,7 +6,6 @@ import { checkRateLimit, clientIpFrom } from '@/lib/rateLimit';
 import {
   sendCustomerConfirmationEmail,
   sendLeadAlertEmail,
-  sendLeadAlertSms,
 } from '@/lib/notify';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { verifyTurnstile } from '@/lib/turnstile';
@@ -108,10 +107,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'storage' }, { status: 500 });
   }
 
-  // 4-6. Notifications. Failures are logged and swallowed inside each helper.
+  // 4-5. Notifications. Failures are logged and swallowed inside each helper.
   await Promise.allSettled([
     sendLeadAlertEmail(lead, leadId),
-    sendLeadAlertSms(lead),
     sendCustomerConfirmationEmail(lead),
   ]);
 

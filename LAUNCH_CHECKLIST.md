@@ -130,15 +130,19 @@ polish.
 - [ ] Open `/admin/posts` and confirm the six seeded drafts are listed.
 - [ ] Write a throwaway post, preview it, publish it, check it appears on
       `/ro/blog`, then unpublish and delete it.
+- [ ] **Add the Supabase keep-alive.** A free project pauses after 7 days
+      of no database activity, which would silently drop the next lead.
+      Add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as repository
+      secrets, then run the "Keep Supabase awake" workflow once by hand to
+      prove it. Not needed on Supabase Pro.
 - [ ] Schedule `prune_lead_submissions()` (daily) and `prune_inactive_leads()`
       (monthly) in Supabase Cron. The 24-month retention is a promise made in
       the privacy policy — it needs something actually enforcing it.
 - [ ] Resend account, and the sending domain **verified with SPF and DKIM**.
       Until this is done, confirmation emails go to spam.
 - [ ] `EMAIL_FROM` set to a verified sender on that domain.
-- [ ] Twilio number active, able to send SMS to Romanian mobiles, with
-      enough balance. Check whether alphanumeric sender IDs need
-      pre-registration for Romania.
+- [x] SMS dropped. Twilio removed from the code, the dependencies and
+      the privacy policy's processor list. Cristi is alerted by email.
 - [ ] Cloudflare Turnstile site created for `harmonizedhome.com`; site key and
       secret key set.
 - [ ] `ADMIN_USER` and `ADMIN_PASSWORD` set to a strong, unique password
@@ -171,10 +175,9 @@ polish.
 ### End-to-end test
 
 - [ ] **Submit the demo form on a real phone, on mobile data, in Romanian**,
-      and confirm all four outcomes:
+      and confirm all three outcomes:
   - [ ] the lead appears in `/admin`
   - [ ] Cristi receives the alert email, with working `tel:` and WhatsApp links
-  - [ ] Cristi receives the SMS
   - [ ] the customer receives the confirmation email, in Romanian, not in spam
 - [ ] Repeat in English.
 - [ ] Submit from a product page and confirm that machine arrives preselected.

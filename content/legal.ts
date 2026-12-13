@@ -1,14 +1,17 @@
 /**
- * Legal page drafts.
+ * The four legal pages, in both languages.
  *
- * EVERY PAGE HERE IS MARKED "DRAFT — review before launch". These are
- * plain-language drafts written to be read, not lawyer-reviewed text. Cristi
- * must read them, fill the remaining TODO placeholders (postal address,
- * the withdrawal window, the warranty claim procedure) and
- * confirm they match what he actually does before the site goes live.
+ * Plain-language text written to be read, not lawyer-reviewed drafting.
+ * Cristi has approved it and it is now public and indexable.
  *
- * If the site ever changes what it collects, who processes it, or starts
- * setting a non-essential cookie, these pages must change with it.
+ * Two things still to confirm with the upline: the exact withdrawal window
+ * and who the purchase contract is with, and the warranty claim procedure.
+ * Neither currently shows a gap to the reader.
+ *
+ * KEEP IN SYNC: if the site changes what it collects, who processes it, or
+ * starts setting a non-essential cookie, these pages must change in the
+ * same commit. Twilio was removed from the processor list when SMS alerts
+ * were dropped — that is the standard to hold.
  */
 
 import type { Locale } from '@/i18n/routing';
@@ -34,10 +37,9 @@ export type LegalSlug = 'privacy' | 'terms' | 'returns' | 'cookies';
 const UPDATED = '2026-12-06';
 
 /**
- * The postal address is still unset. Rather than print the placeholder on
- * four public, indexable pages, the address sentence is simply omitted
- * until a real one exists. Set `site.legalAddress` and it appears
- * everywhere automatically.
+ * Guard kept deliberately: if the address is ever cleared back to a
+ * placeholder, the sentence drops out rather than printing scaffolding on
+ * four public pages.
  */
 const hasAddress = !site.legalAddress.startsWith('TODO');
 
@@ -112,7 +114,6 @@ const privacyEn: LegalDoc = {
       list: [
         'Supabase — stores the form submissions. The database is in the EU (Frankfurt, Germany).',
         'Resend — sends the alert email to me and the confirmation email to you.',
-        'Twilio — sends me a short SMS saying a request came in. It contains your name and phone number only.',
         'Cloudflare — hosts the site, provides the Turnstile anti-spam check on the form, and provides cookieless visit statistics that do not identify anyone.',
       ],
     },
@@ -120,7 +121,7 @@ const privacyEn: LegalDoc = {
       heading: 'Transfers outside the EU',
       body: [
         'Supabase stores the form submissions in the EU (Frankfurt, Germany), so that data does not leave the Union.',
-        'Resend, Twilio and Cloudflare are US-based. These providers rely on the standard safeguards in Chapter V of the GDPR — Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework.',
+        'Resend and Cloudflare are US-based. These providers rely on the standard safeguards in Chapter V of the GDPR — Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework.',
       ],
     },
     {
@@ -355,7 +356,6 @@ const privacyRo: LegalDoc = {
       list: [
         'Supabase — stochează formularele trimise. Baza de date se află în Uniunea Europeană (Frankfurt, Germania).',
         'Resend — trimite emailul de alertă către mine și emailul de confirmare către dumneavoastră.',
-        'Twilio — îmi trimite un SMS scurt care anunță că a venit o solicitare. Conține doar numele și numărul dumneavoastră de telefon.',
         'Cloudflare — găzduiește site-ul, asigură verificarea anti-spam Turnstile de pe formular și oferă statistici de vizitare fără cookie-uri, care nu identifică nicio persoană.',
       ],
     },
@@ -363,7 +363,7 @@ const privacyRo: LegalDoc = {
       heading: 'Transferuri în afara UE',
       body: [
         'Supabase stochează formularele trimise în Uniunea Europeană (Frankfurt, Germania), deci acele date nu părăsesc Uniunea.',
-        'Resend, Twilio și Cloudflare sunt furnizori din Statele Unite. Acești furnizori se bazează pe garanțiile standard prevăzute în Capitolul V din GDPR — clauzele contractuale standard și, după caz, Cadrul UE–SUA privind protecția datelor.',
+        'Resend și Cloudflare sunt furnizori din Statele Unite. Acești furnizori se bazează pe garanțiile standard prevăzute în Capitolul V din GDPR — clauzele contractuale standard și, după caz, Cadrul UE–SUA privind protecția datelor.',
       ],
     },
     {

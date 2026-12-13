@@ -1,0 +1,50 @@
+#
+# Keeps the free-tier Supabase project from pausing.
+#
+# Supabase pauses a free project after 7 days with no database activity.
+# For a lead form that is a silent failure: the next enquiry after a quiet
+# week would hit a paused database and be lost. One read a day prevents it.
+#
+# SETUP — two repository secrets are required:
+#   Settings -> Secrets and variables -> Actions -> New repository secret
+#     SUPABASE_URL               https://<ref>.supabase.co
+#     SUPABASE_SERVICE_ROLE_KEY  the sb_secret_... key
+#
+# Scheduled runs are disabled automatically on repos with no activity for
+# 60 days. GitHub emails you first; pushing any commit re-enables them.
+#
+name: Keep Supabase awake
+
+on:
+  schedule:
+    # 06:00 UTC daily. Cron on GitHub is best-effort and can run late;
+    # that is fine when the deadline is seven days away.
+    - cron: '0 6 * * *'
+  # Lets you prove it works without waiting for the schedule.
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # Only the Supabase client is needed, but a full install keeps the
+      # lockfile honest and takes well under a minute.
+      - run: pnpm install --frozen-lockfile
+
+      - run: node scripts/keep-supabase-awake.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

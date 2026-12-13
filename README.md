@@ -37,7 +37,7 @@ payments*; Cristi places orders manually through his upline.
 | Styling | Tailwind CSS v4 (tokens in `app/globals.css`) |
 | Database | Supabase Postgres, **EU — Frankfurt** |
 | Email | Resend |
-| SMS | Twilio |
+| SMS | *none — dropped; the email alert covers it* |
 | Spam protection | Cloudflare Turnstile + honeypot + per-IP rate limit |
 | i18n | next-intl, `/en/...` and `/ro/...` |
 | Blog | Posts in Supabase, written in `/admin` |
@@ -90,7 +90,6 @@ Locally they go in `.env.local`; in production they are Cloudflare secrets
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph, JSON-LD |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Saving and reading leads |
 | `RESEND_API_KEY`, `ALERT_EMAIL_TO`, `EMAIL_FROM` | Alert + confirmation email |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `ALERT_SMS_TO` | SMS alert |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Spam check on the form |
 | `ADMIN_USER`, `ADMIN_PASSWORD` | `/admin` Basic Auth |
 
@@ -418,10 +417,6 @@ pnpm wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 pnpm wrangler secret put RESEND_API_KEY
 pnpm wrangler secret put ALERT_EMAIL_TO
 pnpm wrangler secret put EMAIL_FROM
-pnpm wrangler secret put TWILIO_ACCOUNT_SID
-pnpm wrangler secret put TWILIO_AUTH_TOKEN
-pnpm wrangler secret put TWILIO_FROM
-pnpm wrangler secret put ALERT_SMS_TO
 pnpm wrangler secret put TURNSTILE_SITE_KEY
 pnpm wrangler secret put TURNSTILE_SECRET_KEY
 pnpm wrangler secret put ADMIN_USER

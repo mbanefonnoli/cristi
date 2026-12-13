@@ -10,7 +10,7 @@ import type { Locale } from '@/i18n/routing';
  * Notifications for a saved lead.
  *
  * Every function here is best-effort and never throws: the lead is already in
- * the database by the time these run, and a Resend or Twilio outage must not
+ * the database by the time these run, and a Resend outage must not
  * turn a captured lead into an error page for the customer.
  */
 
@@ -173,31 +173,5 @@ export async function sendCustomerConfirmationEmail(lead: LeadInput) {
     if (error) console.error('[notify] confirmation email failed', error);
   } catch (error) {
     console.error('[notify] confirmation email threw', error);
-  }
-}
-
-/** SMS alert to Cristi only. Deliberately short and content-free. */
-export async function sendLeadAlertSms(lead: LeadInput) {
-  const accountSid = process.env.TWILIO_ACCOUNT_SID;
-  const authToken = process.env.TWILIO_AUTH_TOKEN;
-  const from = process.env.TWILIO_FROM;
-  const to = process.env.ALERT_SMS_TO;
-
-  if (!accountSid || !authToken || !from || !to) {
-    console.error('[notify] SMS alert not configured');
-    return;
-  }
-
-  try {
-    // Imported lazily so the Twilio SDK is not pulled into every server bundle.
-    const { default: twilio } = await import('twilio');
-    const client = twilio(accountSid, authToken);
-    await client.messages.create({
-      from,
-      to,
-      body: `Harmonized Home: new demo request from ${lead.fullName}, ${lead.phone}. Check email.`,
-    });
-  } catch (error) {
-    console.error('[notify] SMS alert failed', error);
   }
 }
