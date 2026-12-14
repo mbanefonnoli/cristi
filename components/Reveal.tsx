@@ -38,6 +38,20 @@ export function Reveal({
     const node = ref.current;
     if (!node) return;
 
+    /*
+     * Never arm something the visitor is already looking at.
+     *
+     * Arming unconditionally used to make the hero fade OUT and back in on
+     * every load: the server painted it visible, hydration flipped it to
+     * opacity-0, and the observer only restored it a frame later. That is
+     * the exact failure this component exists to prevent, so above-the-fold
+     * content is settled as shown and never animates.
+     */
+    if (node.getBoundingClientRect().top < window.innerHeight) {
+      setShown(true);
+      return;
+    }
+
     // Only now do we allow the hidden start state.
     setArmed(true);
 

@@ -59,11 +59,32 @@
     text-wrap: balance;
   }
 
-  /* Visible focus ring on every interactive element (WCAG 2.4.7). */
+  /*
+   * Visible focus ring on every interactive element (WCAG 2.4.7).
+   *
+   * Two-tone on purpose. A single green ring disappeared completely against
+   * the green CTA bands at the foot of the product and offices pages —
+   * green on green is about 1:1, so a keyboard user tabbing to the highest
+   * intent button on the page saw nothing at all.
+   *
+   * The white outline carries the shape and the green halo sits outside it,
+   * so one rule survives both a light ground and the primary ground without
+   * needing a per-section override to remember.
+   */
   :focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 3px solid var(--color-primary-contrast);
     outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--color-primary);
     border-radius: 2px;
+  }
+
+  /*
+   * On the green bands the two tones swap, so the ring reads as green inside
+   * a white halo instead of vanishing into its own background.
+   */
+  .bg-primary :focus-visible {
+    outline-color: var(--color-primary);
+    box-shadow: 0 0 0 6px var(--color-primary-contrast);
   }
 
   /* Respect the user's motion preference everywhere (WCAG 2.3.3). */

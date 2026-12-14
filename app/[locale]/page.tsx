@@ -12,7 +12,7 @@ import {
   waHref,
 } from '@/config/site';
 import { flags } from '@/config/flags';
-import { isPlaceholder, products } from '@/content/products';
+import { isPlaceholder, productCounts, products } from '@/content/products';
 import { getLatestPosts, formatPostDate, postDate } from '@/lib/posts';
 import { canonicalFor, ogImages } from '@/lib/seo';
 import { Section } from '@/components/Section';
@@ -55,6 +55,18 @@ export default async function HomePage({
   const t = await getTranslations({ locale });
   const latestPosts = await getLatestPosts(locale, 3);
 
+  /*
+   * Counts are spelled out so the lead reads as a sentence rather than a
+   * spec line. The numbers still come from the catalogue — that is the
+   * point of F1 — only their surface form is localised here.
+   */
+  const numberWord: Record<Locale, string[]> = {
+    en: ['no', 'One', 'Two', 'Three', 'Four', 'Five'],
+    ro: ['niciun', 'Un', 'Două', 'Trei', 'Patru', 'Cinci'],
+  };
+  const waterWord =
+    numberWord[locale][productCounts.ionizer] ?? String(productCounts.ionizer);
+
   const steps = [
     { title: t('home.howStep1Title'), body: t('home.howStep1Body') },
     { title: t('home.howStep2Title'), body: t('home.howStep2Body') },
@@ -96,7 +108,10 @@ export default async function HomePage({
       <Section
         id="products"
         title={t('home.productsTitle')}
-        lead={t('home.productsBody')}
+        lead={t('home.productsBody', {
+          water: waterWord,
+          bathing: productCounts.bathing,
+        })}
       >
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (

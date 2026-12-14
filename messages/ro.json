@@ -1,17 +1,17 @@
 {
   "common": {
-    "skipToContent": "Sari la conținut",
-    "bookDemo": "Programează o demonstrație gratuită",
-    "bookDemoShort": "Programează o demonstrație",
-    "askMonthly": "Întreabă despre plata în rate",
-    "callCristi": "Sună-l pe Cristi",
+    "skipToContent": "Săriți la conținut",
+    "bookDemo": "Programați o demonstrație gratuită",
+    "bookDemoShort": "Programați o demonstrație",
+    "askMonthly": "Întrebați despre plata în rate",
+    "callCristi": "Sunați-l pe Cristi",
     "call": "Sună",
     "whatsapp": "WhatsApp",
     "email": "Email",
     "monthlyAvailable": "Plata în rate lunare este disponibilă",
     "askForPrice": "Cere prețul actual",
-    "learnMore": "Vezi detalii",
-    "readMore": "Citește mai mult",
+    "learnMore": "Vedeți detalii",
+    "readMore": "Citiți mai mult",
     "photoPlaceholder": "Fotografie de adăugat",
     "portraitPlaceholder": "Portret de adăugat",
     "languageSwitch": "Limbă",
@@ -21,7 +21,7 @@
     "home": "Acasă",
     "openMenu": "Deschide meniul",
     "closeMenu": "Închide meniul",
-    "callAlina": "Sun-o pe Alina",
+    "callAlina": "Sunați-o pe Alina",
     "heroPhotoAlt": "Un robinet de bucătărie deasupra chiuvetei, cu un pahar cu apă alături, pe blat",
     "officesPhotoAlt": "O mică bucătărie de birou, cu chiuvetă, fierbător și o masă cu două scaune"
   },
@@ -34,14 +34,14 @@
   },
   "home": {
     "metaTitle": "Harmonized Home — aparate de apă Kangen în Constanța",
-    "metaDescription": "Aparate de apă Enagic Kangen pentru case și firme în Constanța. Programează o demonstrație gratuită cu Cristi, distribuitor independent pe care îl poți suna. Plata în rate disponibilă.",
-    "heroTitle": "Apă mai bună acasă și la birou, explicată de cineva pe care îl poți suna.",
+    "metaDescription": "Aparate de apă Enagic Kangen pentru case și firme în Constanța. Programați o demonstrație gratuită cu Cristi, distribuitor independent pe care îl puteți suna. Plata în rate disponibilă.",
+    "heroTitle": "Apă mai bună acasă și la birou, explicată de cineva pe care îl puteți suna.",
     "heroBody": "Sunt Cristi, distribuitor independent Enagic în Constanța. Vin cu aparatul la dumneavoastră, vă arăt cum funcționează la propriul robinet, răspund la întrebări și vă las să vă gândiți. Fără presiune, fără obligații.",
     "productsTitle": "Produsele",
-    "productsBody": "Patru aparate de apă Enagic pentru case, bucătării și locuri de muncă diferite, plus emGuarde, care nu este un produs pentru apă. Întrebați-mă care se potrivește la dumneavoastră — exact pentru asta există demonstrația.",
+    "productsBody": "{water} aparate Kangen pentru apă de băut, {bathing, plural, one {un sistem pentru duș și baie} other {# sisteme pentru duș și baie}} și emGuarde, care nu are nicio funcție legată de apă. Întrebați-mă care se potrivește la dumneavoastră — exact pentru asta există demonstrația.",
     "monthlyTitle": "Plata în rate",
     "monthlyBody": "Un aparat este o achiziție serioasă, iar majoritatea oamenilor preferă să împartă costul. Există opțiuni de plată lunară, iar condițiile depind de model și de plan. Vă arăt cifrele actuale în scris înainte să decideți orice, inclusiv totalul pe care l-ați plăti. Fără costuri ascunse.",
-    "monthlyCta": "Întreabă despre plata în rate",
+    "monthlyCta": "Întrebați despre plata în rate",
     "howTitle": "Cum funcționează o demonstrație gratuită",
     "howStep1Title": "Mă contactați",
     "howStep1Body": "Completați formularul, sunați-mă sau trimiteți un mesaj pe WhatsApp. Spuneți-mi unde sunteți și când vă este comod.",
@@ -51,7 +51,7 @@
     "howStep3Body": "Vă las informațiile, prețurile și opțiunile de plată lunară în scris. Dacă vreți să vă gândiți o lună, este perfect în regulă.",
     "officesTitle": "Pentru birouri și firme",
     "officesBody": "Birouri, restaurante, cafenele, săli de sport, cabinete și școli în Constanța și în jur. Vin la fața locului, mă uit la robinete și la consumul dumneavoastră și vă spun ce ar funcționa cu adevărat.",
-    "officesCta": "Vezi pagina pentru firme",
+    "officesCta": "Vedeți pagina pentru firme",
     "testimonialsTitle": "Ce spun oamenii",
     "blogTitle": "De pe blog",
     "blogCta": "Toate articolele",
@@ -73,20 +73,20 @@
     "priceTitle": "Preț",
     "priceNote": "TVA inclus. Instalarea și primul set de filtre se discută la demonstrație.",
     "monthlyNote": "Pentru acest model există plată în rate lunare. Întrebați la demonstrație și primiți condițiile și totalul în scris.",
-    "ctaDemo": "Programează o demonstrație pentru acest aparat",
-    "ctaWhatsapp": "Întreabă pe WhatsApp",
+    "ctaDemo": "Programați o demonstrație pentru acest aparat",
+    "ctaWhatsapp": "Întrebați pe WhatsApp",
     "whatsappMessage": "Bună, Cristi. Am văzut {product} pe harmonizedhome.com și aș vrea să aflu mai multe.",
     "specsTitle": "Specificații",
     "careTitle": "Întreținere",
     "faqTitle": "Întrebări frecvente",
     "bottomCtaTitle": "Nu sunteți sigur că este modelul potrivit?",
     "bottomCtaBody": "Este cea mai frecventă întrebare pe care o primesc. Programați o demonstrație gratuită și vedem împreună, la propriul dumneavoastră robinet.",
-    "metaDescription": "{product} de la Enagic, prezentat și explicat în Constanța de Cristi, distribuitor independent. Programează o demonstrație gratuită. Plata în rate disponibilă."
+    "metaDescription": "{product} de la Enagic, prezentat și explicat în Constanța de Cristi, distribuitor independent. Programați o demonstrație gratuită. Plata în rate disponibilă."
   },
   "demo": {
-    "metaTitle": "Programează o demonstrație gratuită — Harmonized Home",
-    "metaDescription": "Programează o demonstrație gratuită, fără obligații, la domiciliu sau la locul de muncă în Constanța. Cristi vine la dumneavoastră și explică cum funcționează aparatul la propriul robinet.",
-    "title": "Programează o demonstrație gratuită",
+    "metaTitle": "Programați o demonstrație gratuită — Harmonized Home",
+    "metaDescription": "Programați o demonstrație gratuită, fără obligații, la domiciliu sau la locul de muncă în Constanța. Cristi vine la dumneavoastră și explică cum funcționează aparatul la propriul robinet.",
+    "title": "Programați o demonstrație gratuită",
     "intro": "Completați formularul și vă contactez pentru a stabili o oră. Demonstrația este gratuită, durează aproximativ o oră și nu vă obligă la nimic.",
     "fullName": "Nume complet",
     "phone": "Telefon",
@@ -109,7 +109,7 @@
     "messageOptional": "Opțional",
     "wantsMonthly": "Aș vrea să aflu despre plata în rate",
     "consent": "Sunt de acord ca Cristi să îmi păstreze datele și să mă contacteze în legătură cu această solicitare de demonstrație.",
-    "consentLink": "Citește politica de confidențialitate",
+    "consentLink": "Citiți politica de confidențialitate",
     "required": "Obligatoriu",
     "submit": "Trimite solicitarea",
     "submitting": "Se trimite…",
@@ -138,7 +138,7 @@
   },
   "offices": {
     "metaTitle": "Aparate de apă pentru birouri și firme — Harmonized Home",
-    "metaDescription": "Aparate de apă Kangen pentru birouri, restaurante, cafenele, săli de sport, cabinete și școli în Constanța. Programează o vizită gratuită la fața locului cu Cristi.",
+    "metaDescription": "Aparate de apă Kangen pentru birouri, restaurante, cafenele, săli de sport, cabinete și școli în Constanța. Programați o vizită gratuită la fața locului cu Cristi.",
     "title": "Pentru birouri și firme",
     "intro": "Dacă echipa dumneavoastră bea apă la locul de muncă, deja plătiți pentru ea — în baxuri, în livrări, în spațiu de depozitare și în timpul cuiva. Vin la fața locului, mă uit la ce consumați în realitate și vă spun deschis dacă un aparat are sens pentru dumneavoastră.",
     "whoTitle": "Pentru cine este",
@@ -159,7 +159,7 @@
     "processStep4Body": "Mă ocup de instalare și rămân persoana dumneavoastră de contact pentru filtre și întrebări.",
     "ctaTitle": "Programați o vizită la locul dumneavoastră de muncă",
     "ctaBody": "Fără cost și fără obligații. Dacă nu se potrivește firmei dumneavoastră, vă spun direct.",
-    "ctaButton": "Programează o vizită",
+    "ctaButton": "Programați o vizită",
     "onlineNote": "Prea departe pentru o vizită la fața locului? Pot face prima întâlnire printr-un apel video și să vin ulterior doar dacă merită timpul dumneavoastră."
   },
   "blog": {
@@ -200,11 +200,12 @@
   "notFound": {
     "title": "Pagina nu a fost găsită",
     "body": "Pagina nu există sau a fost mutată. Încercați pagina de produse sau sunați-mă și vă îndrum.",
-    "cta": "Mergi la pagina principală"
+    "cta": "Mergeți la pagina principală"
   },
   "error": {
     "title": "A apărut o problemă",
     "body": "Ne pare rău — pagina nu s-a încărcat. Încercați din nou. Dacă problema persistă, sunați-mă la {phone}.",
-    "retry": "Încearcă din nou"
-  }
+    "retry": "Încercați din nou"
+  },
+  "_note": "REGISTER: formal (dumneavoastra / plural imperative) throughout. Decided 14 Dec 2026. The hero previously used informal \"poti\" directly above formal body copy, which read as two different people speaking. Keep every new string formal."
 }

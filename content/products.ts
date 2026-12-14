@@ -618,5 +618,19 @@ export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
-/** The four products that actually involve water. Excludes emGuarde. */
+/** The products that actually involve water. Excludes emGuarde. */
 export const waterProducts = products.filter((p) => p.kind !== 'air');
+
+/**
+ * Counts by kind, so prose about the catalogue cannot drift out of step with
+ * the catalogue. The home page's product lead once said "four water machines
+ * plus emGuarde" and stayed that way after SD501 was dropped, leaving the
+ * page contradicting itself and calling the Anespa a water machine. Copy that
+ * counts things should read the count.
+ */
+export const productCounts = {
+  ionizer: products.filter((p) => p.kind === 'ionizer').length,
+  bathing: products.filter((p) => p.kind === 'bathing').length,
+  air: products.filter((p) => p.kind === 'air').length,
+  total: products.length,
+} as const;
