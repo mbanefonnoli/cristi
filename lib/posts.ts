@@ -109,17 +109,23 @@ export async function getLatestPosts(
 
 /** Every published slug, for the sitemap. */
 export async function getPublishedSlugs(): Promise<
-  { locale: Locale; slug: string }[]
+  { locale: Locale; slug: string; updated_at: string | null }[]
 > {
   try {
     const supabase = getSupabaseAdmin();
     const { data, error } = await supabase
       .from('posts')
-      .select('locale, slug')
+      // updated_at travels with the slug so the sitemap can give each post a
+      // real lastmod instead of the build time.
+      .select('locale, slug, updated_at')
       .eq('published', true);
 
     if (error) throw error;
-    return (data ?? []) as { locale: Locale; slug: string }[];
+    return (data ?? []) as {
+      locale: Locale;
+      slug: string;
+      updated_at: string | null;
+    }[];
   } catch (error) {
     console.error('[posts] failed to load slugs', error);
     return [];

@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { isLocale, type Locale } from '@/i18n/routing';
 import { site, telHref } from '@/config/site';
-import { canonicalFor, ogImages } from '@/lib/seo';
+import { canonicalFor, ogImages, ogLocale } from '@/lib/seo';
 import { Section } from '@/components/Section';
 import { SitePhoto } from '@/components/SitePhoto';
 
@@ -23,6 +23,7 @@ export async function generateMetadata({
     description: t('metaDescription'),
     alternates: canonicalFor(locale, '/offices'),
     openGraph: {
+      ...ogLocale(locale as Locale),
       images: ogImages,
       title: t('metaTitle'),
       description: t('metaDescription'),

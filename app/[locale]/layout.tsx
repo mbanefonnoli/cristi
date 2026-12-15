@@ -12,7 +12,12 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MobileActionBar } from '@/components/MobileActionBar';
 import { JsonLd } from '@/components/JsonLd';
-import { localBusinessSchema, ogImages } from '@/lib/seo';
+import {
+  localBusinessSchema,
+  ogImages,
+  ogLocale,
+  webSiteSchema,
+} from '@/lib/seo';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -36,6 +41,7 @@ export async function generateMetadata({
     },
     description: t('metaDescription'),
     openGraph: {
+      ...ogLocale(locale as Locale),
       images: ogImages,
       type: 'website',
       siteName: site.name,
@@ -89,7 +95,12 @@ export default async function LocaleLayout({
           {/* Clears the sticky mobile bar so it never covers the footer. */}
           <div aria-hidden className="h-20 md:hidden" />
           <MobileActionBar />
+          {/*
+            The two entities every other page's structured data points back
+            to by @id. Emitted once, in the layout, rather than repeated.
+          */}
           <JsonLd data={localBusinessSchema()} />
+          <JsonLd data={webSiteSchema(locale as Locale)} />
         </NextIntlClientProvider>
         {/*
           Analytics: Cloudflare Web Analytics, enabled in the Cloudflare

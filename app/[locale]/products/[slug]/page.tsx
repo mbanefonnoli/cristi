@@ -6,7 +6,14 @@ import { Link } from '@/i18n/navigation';
 import { isLocale, locales, type Locale } from '@/i18n/routing';
 import { site, waHref } from '@/config/site';
 import { getProduct, isPlaceholder, products } from '@/content/products';
-import { canonicalFor, ogImages, productSchema } from '@/lib/seo';
+import {
+  breadcrumbSchema,
+  canonicalFor,
+  faqSchema,
+  ogImages,
+  ogLocale,
+  productSchema,
+} from '@/lib/seo';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { JsonLd } from '@/components/JsonLd';
@@ -36,6 +43,7 @@ export async function generateMetadata({
     description,
     alternates: canonicalFor(locale, `/products/${product.slug}`),
     openGraph: {
+      ...ogLocale(locale as Locale),
       images: ogImages,
       title: `${product.name} — ${site.name}`,
       description,
@@ -232,6 +240,21 @@ export default async function ProductPage({
         no aggregateRating — see lib/seo.ts.
       */}
       <JsonLd data={productSchema(product, locale)} />
+
+      {/* Mirrors the visible breadcrumb exactly. */}
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: t('common.home'), path: '' },
+          { name: t('nav.products'), path: '/#products' },
+          { name: product.name },
+        ])}
+      />
+
+      {/* Only emitted when at least two questions have real answers. */}
+      {(() => {
+        const faq = faqSchema(product, locale);
+        return faq ? <JsonLd data={faq} /> : null;
+      })()}
     </>
   );
 }

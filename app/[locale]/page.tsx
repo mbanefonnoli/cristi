@@ -14,7 +14,7 @@ import {
 import { flags } from '@/config/flags';
 import { isPlaceholder, productCounts, products } from '@/content/products';
 import { getLatestPosts, formatPostDate, postDate } from '@/lib/posts';
-import { canonicalFor, ogImages } from '@/lib/seo';
+import { canonicalFor, ogImages, ogLocale } from '@/lib/seo';
 import { Section } from '@/components/Section';
 import { ProductCard } from '@/components/ProductCard';
 import { SitePhoto } from '@/components/SitePhoto';
@@ -35,6 +35,7 @@ export async function generateMetadata({
     description: t('metaDescription'),
     alternates: canonicalFor(locale, '/'),
     openGraph: {
+      ...ogLocale(locale as Locale),
       images: ogImages,
       title: t('metaTitle'),
       description: t('metaDescription'),
