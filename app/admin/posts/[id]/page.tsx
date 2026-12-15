@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 
 import { getPostById } from '@/lib/posts';
 import { AdminNav } from '@/components/admin/AdminNav';
+import { AdminLoadError } from '@/components/admin/AdminLoadError';
 import { PostEditor } from '@/components/admin/PostEditor';
 import { deletePost, updatePost } from '../actions';
 
@@ -17,7 +18,19 @@ export default async function EditPostPage({
   const { id } = await params;
   const { saved, error } = await searchParams;
 
-  const post = await getPostById(id);
+  /*
+   * A database failure here used to escape as an uncaught throw, which Next
+   * renders as a black "This page couldn't load" screen saying nothing.
+   * A missing post is a 404; an unreachable database is a configuration
+   * problem, and the page should say which.
+   */
+  let post;
+  try {
+    post = await getPostById(id);
+  } catch (error) {
+    console.error('[admin/posts/:id] failed to load post', error);
+    return <AdminLoadError what="this post" current="posts" />;
+  }
   if (!post) notFound();
 
   return (

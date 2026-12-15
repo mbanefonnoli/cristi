@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { formatPostDate, getPostById, postDate } from '@/lib/posts';
 import { PostBody } from '@/components/PostBody';
+import { AdminLoadError } from '@/components/admin/AdminLoadError';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,7 +34,13 @@ export default async function PostPreviewPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const post = await getPostById(id);
+  let post;
+  try {
+    post = await getPostById(id);
+  } catch (error) {
+    console.error('[admin/posts/:id/preview] failed to load post', error);
+    return <AdminLoadError what="this preview" current="posts" />;
+  }
   if (!post) notFound();
 
   return (
