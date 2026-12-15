@@ -19,6 +19,7 @@ import { Section } from '@/components/Section';
 import { ProductCard } from '@/components/ProductCard';
 import { SitePhoto } from '@/components/SitePhoto';
 import { Reveal } from '@/components/Reveal';
+import { PartnerBadge } from '@/components/PartnerBadge';
 
 export async function generateMetadata({
   params,
@@ -92,6 +93,7 @@ export default async function HomePage({
                 {t('common.callCristi')}
               </a>
             </div>
+            <PartnerBadge className="mt-6" />
           </Reveal>
           <Reveal delay={120}>
             <SitePhoto

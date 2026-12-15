@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { mailtoHref, site, telHref, waHref } from '@/config/site';
+import { PartnerBadge } from './PartnerBadge';
 
 export async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
@@ -97,6 +98,16 @@ export async function Footer({ locale }: { locale: Locale }) {
               </a>
             </li>
           </ul>
+        </div>
+      </div>
+
+      {/*
+        Partner badge. The header hides it below xl, so this is where it is
+        guaranteed to appear on a phone.
+      */}
+      <div className="border-t border-line">
+        <div className="container-page py-6">
+          <PartnerBadge />
         </div>
       </div>
 

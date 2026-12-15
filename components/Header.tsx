@@ -8,6 +8,7 @@ import { isPlaceholder } from '@/content/products';
 import type { Locale } from '@/i18n/routing';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
+import { PartnerBadge } from './PartnerBadge';
 
 export function Header({ locale }: { locale: Locale }) {
   const t = useTranslations();
@@ -50,6 +51,13 @@ export function Header({ locale }: { locale: Locale }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/*
+            Below xl the header is already carrying nav, the language switch
+            and the demo CTA; the badge is the first thing to give up its
+            space. It reappears in the hero and the footer, so it is never
+            lost on a phone.
+          */}
+          <PartnerBadge size="compact" className="hidden xl:inline-flex" />
           <LanguageSwitcher locale={locale} />
           <Link href="/demo" className="btn-primary hidden md:inline-flex">
             {t('common.bookDemoShort')}
