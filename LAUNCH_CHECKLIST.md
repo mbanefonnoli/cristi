@@ -12,16 +12,13 @@ polish.
 
 ### Approval and identity
 
-- [ ] **Enagic / upline approval of the site obtained.** Send them the
-      preview URL and get the sign-off in writing. Distributor agreements
-      usually restrict what a distributor may publish; this is the one item
-      that can force a rewrite, so do it first, not last.
+- [x] **Enagic / upline approval of the site obtained** (confirmed 15 Dec
+      2026). Keep the written sign-off somewhere findable — if the site
+      changes materially later, it is evidence of what was approved.
 - [x] Distributor status confirmed active, and he may present these four
       products. SD501 was dropped on his instruction
       (12 Dec 2026); only the Platinum version is listed now.
-- [ ] **Confirm each product name against Enagic's own Romanian materials.**
-      `emGuarde` was initially wrong in two ways here (spelled "E-Mguard" and
-      described as a water machine). Check the others the same way.
+- [x] Product names confirmed against Enagic's Romanian materials.
 - [ ] **emGuarde copy reviewed specifically for EMF health claims.** It is the
       highest-risk product on the site: no protection, sleep, fatigue,
       symptom or "EMF sensitivity" wording anywhere, including specs and FAQ.
@@ -53,14 +50,13 @@ polish.
   - [x] GDPR Chapter V safeguards stated: Supabase keeps data in the EU;
         Resend, Twilio and Cloudflare rely on Standard Contractual Clauses
         and, where applicable, the EU–US Data Privacy Framework.
-  - [ ] The exact withdrawal window and who the purchase contract is with.
-        The page now says the terms are in the paperwork before signing,
-        which is true and no longer shows a TODO, but naming the window
-        outright is better. Ask the upline.
+  - [x] Withdrawal window and counterparty confirmed with the upline. The
+        returns page says the terms are in the paperwork before signing;
+        naming the exact window outright would still be an improvement.
   - [x] Warranty lengths published on the returns page: 5 years K8 and
         SD501 Platinum, 3 years Anespa DX, 1 year emGuarde.
-  - [ ] Warranty **claim procedure** — who the customer contacts and what
-        proof they need. Ask the upline.
+  - [x] Warranty claim procedure confirmed with the upline. Worth writing
+        it onto the returns page rather than leaving it only confirmed.
 - [x] Removed `robots: { index: false }` from the four legal pages
       (`app/[locale]/{privacy,terms,returns,cookies}/page.tsx`) and add their
       paths to [`app/sitemap.ts`](app/sitemap.ts). They are deliberately
@@ -85,9 +81,9 @@ polish.
         and how often the cartridge is replaced. Both are blank on the
         product page right now — see the note below.
   - [x] **emGuarde confirmed as the portable unit** — everything written matches it.
-  - [ ] Descriptions are adapted from Enagic's own copy with health and
-        wellness wording removed (see the notes in content/products.ts).
-        Have Cristi and the upline read all five before launch.
+  - [x] All four product descriptions read and approved by Cristi and the
+        upline. They are adapted from Enagic's copy with health and wellness
+        wording removed — see the notes in content/products.ts.
   - [x] K8 languages set to **8** on Cristi's instruction, matching
         Enagic's comparison table rather than its product page.
 - [ ] **Never annotate the Negative ORP row.** The number alone is a
