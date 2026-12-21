@@ -59,7 +59,17 @@ export function Header({ locale }: { locale: Locale }) {
           */}
           <PartnerBadge size="compact" className="hidden xl:inline-flex" />
           <LanguageSwitcher locale={locale} />
-          <Link href="/demo" className="btn-primary hidden md:inline-flex">
+          {/*
+            whitespace-nowrap + shrink-0: in the squeeze between the language
+            switcher and the mobile-menu button at narrower widths, this was
+            wrapping onto two lines ("Book a" / "demo"), which made the pill
+            taller than the badge and language switch beside it even though
+            all three share the same min-h-[44px].
+          */}
+          <Link
+            href="/demo"
+            className="btn-primary hidden shrink-0 whitespace-nowrap md:inline-flex"
+          >
             {t('common.bookDemoShort')}
           </Link>
           <button
