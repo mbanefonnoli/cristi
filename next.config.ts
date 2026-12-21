@@ -26,6 +26,25 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Baseline hardening on every route. Deliberately NOT a
+        // Content-Security-Policy: this site loads the Turnstile widget
+        // script and Google Fonts from third-party origins, and a CSP
+        // written without testing each of those against the live deploy
+        // risks silently breaking the lead form — the one thing on this
+        // site that must never fail quietly. Add one later, tested against
+        // a preview deploy first.
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+        ],
+      },
+      {
         source: '/admin/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },

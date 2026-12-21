@@ -246,18 +246,41 @@ export const ogImages = [
   },
 ];
 
-/** Open Graph locale fields, which Next does not infer per page. */
+/**
+ * Open Graph locale fields, which Next does not infer per page.
+ *
+ * `siteName` lives here, not in a shared base `openGraph` object, because
+ * every page's `generateMetadata` defines its own `openGraph` and Next
+ * replaces that object wholesale rather than merging it with the layout's —
+ * a plain `siteName: site.name` on the layout was silently lost on every
+ * route. Every page already spreads `...ogLocale(locale)` into its own
+ * `openGraph`, so putting it here is the one place that actually reaches
+ * every page.
+ */
 export function ogLocale(locale: Locale) {
   const tag = (l: Locale) => (l === 'ro' ? 'ro_RO' : 'en_GB');
   return {
+    siteName: site.name,
     locale: tag(locale),
     alternateLocale: locales.filter((l) => l !== locale).map(tag),
   };
 }
 
+/**
+ * Normalises a path to its URL suffix, with one rule: the home page gets no
+ * trailing slash. Without this, `/` became `/en/` here while every other
+ * piece of metadata that builds the same URL by hand (og:url, JSON-LD)
+ * wrote it as `/en` — same page, two different canonical forms on one
+ * response.
+ */
+function suffixFor(path: string) {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return clean === '/' ? '' : clean;
+}
+
 /** hreflang alternates for a path that exists in both languages. */
 export function alternatesFor(path: string) {
-  const clean = path.startsWith('/') ? path : `/${path}`;
+  const clean = suffixFor(path);
   return {
     languages: {
       en: `${site.url}/en${clean}`,
@@ -269,7 +292,7 @@ export function alternatesFor(path: string) {
 
 /** Canonical + hreflang for one locale of a shared path. */
 export function canonicalFor(locale: Locale, path: string) {
-  const clean = path.startsWith('/') ? path : `/${path}`;
+  const clean = suffixFor(path);
   return {
     canonical: `${site.url}/${locale}${clean}`,
     ...alternatesFor(clean),
