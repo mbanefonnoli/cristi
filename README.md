@@ -1,4 +1,4 @@
-# Harmonized Home — harmonizedhome.com
+# PureWaveLiving — purewaveliving.com
 
 Presentation site for Cristi, an independent Enagic distributor in Constanța,
 Romania. Five pages in English and Romanian, plus a demo-request form that
@@ -461,19 +461,19 @@ To replace them with real photos:
 
 ## Connecting the domain
 
-1. Buy `harmonizedhome.com`.
+1. Buy `purewaveliving.com`.
 2. Cloudflare dashboard → Workers & Pages → your Worker → **Settings → Domains & Routes → Add**, enter
-   `harmonizedhome.com`, and add `www.harmonizedhome.com` too, then
+   `purewaveliving.com`, and add `www.purewaveliving.com` too, then
    redirect one to the other with a Cloudflare redirect rule.
 3. If the domain's nameservers are on Cloudflare, adding a custom domain
    creates the DNS records for you. If not, move the domain to Cloudflare
    first — custom domains on Workers require it.
 4. Cloudflare issues the SSL certificate automatically. Wait for the domain
    to show as active.
-5. Set `NEXT_PUBLIC_SITE_URL=https://harmonizedhome.com` in Production and
+5. Set `NEXT_PUBLIC_SITE_URL=https://purewaveliving.com` in Production and
    redeploy, so canonical URLs, `hreflang`, the sitemap and JSON-LD all point
    at the real domain.
-6. Submit `https://harmonizedhome.com/sitemap.xml` in Google Search Console.
+6. Submit `https://purewaveliving.com/sitemap.xml` in Google Search Console.
 
 If email is also set up on the domain, add the Resend SPF and DKIM records
 **before** sending the first real confirmation email, or it will land in spam.

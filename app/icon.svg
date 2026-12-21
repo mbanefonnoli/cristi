@@ -4,10 +4,8 @@
     
   <path d="M20 3.5c0 0 11.5 11.2 11.5 19.1C31.5 29.4 26.3 34.5 20 34.5S8.5 29.4 8.5 22.6C8.5 14.7 20 3.5 20 3.5Z"
         fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
-  <path d="M14.2 22.8 20 17.6l5.8 5.2"
-        fill="none" stroke="#ffffff" stroke-width="2.5999999999999996" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16.1 23.4v6.1h7.8v-6.1"
-        fill="none" stroke="#ffffff" stroke-width="2.5999999999999996" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 23.5q3.5-4 7 0t7 0"
+        fill="none" stroke="#ffffff" stroke-width="2.5999999999999996" stroke-linecap="round"/>
 
   </g>
 </svg>

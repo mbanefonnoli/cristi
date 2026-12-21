@@ -7,7 +7,7 @@ import { isAdminRequest } from '@/lib/adminAuth';
 import { AdminLocked } from '@/components/admin/AdminLocked';
 
 export const metadata: Metadata = {
-  title: 'Leads — Harmonized Home admin',
+  title: 'Leads — PureWaveLiving admin',
   // Belt and braces: robots.txt disallows /admin, the proxy sets
   // X-Robots-Tag, and this stops it being indexed if either is missed.
   robots: { index: false, follow: false, nocache: true },

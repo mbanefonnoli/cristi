@@ -78,8 +78,8 @@ export async function GET(request: Request) {
 
   const date = new Date().toISOString().slice(0, 10);
   const fileName = status
-    ? `harmonized-home-leads-${status}-${date}.csv`
-    : `harmonized-home-leads-${date}.csv`;
+    ? `purewaveliving-leads-${status}-${date}.csv`
+    : `purewaveliving-leads-${date}.csv`;
 
   return new Response(`﻿${rows.join('\r\n')}\r\n`, {
     headers: {

@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "harmonized-home",
+  "name": "purewaveliving",
   "main": ".open-next/worker.js",
 
   // Keep this current. OpenNext relies on recent workerd features.

@@ -113,7 +113,7 @@ export async function sendLeadAlertEmail(lead: LeadInput, leadId: string) {
 
 const customerCopy: Record<Locale, { subject: string; heading: string; body: string[]; signoff: string }> = {
   en: {
-    subject: 'Your demo request — Harmonized Home',
+    subject: 'Your demo request — PureWaveLiving',
     heading: 'Thank you for your request',
     body: [
       'I have your demo request and I will get back to you to agree a time that suits you.',
@@ -123,7 +123,7 @@ const customerCopy: Record<Locale, { subject: string; heading: string; body: str
     signoff: 'Cristi — independent Enagic distributor, Constanța',
   },
   ro: {
-    subject: 'Solicitarea dumneavoastră de demonstrație — Harmonized Home',
+    subject: 'Solicitarea dumneavoastră de demonstrație — PureWaveLiving',
     heading: 'Vă mulțumesc pentru solicitare',
     body: [
       'Am primit solicitarea dumneavoastră de demonstrație și vă voi contacta pentru a stabili o oră care vă convine.',
@@ -156,7 +156,7 @@ export async function sendCustomerConfirmationEmail(lead: LeadInput) {
       </p>
       <p style="margin:24px 0 0;color:#45413b">${escapeHtml(copy.signoff)}</p>
       <p style="margin:16px 0 0;font-size:12px;color:#45413b">
-        Harmonized Home is run by Cristi, an independent Enagic distributor.
+        PureWaveLiving is run by Cristi, an independent Enagic distributor.
         Enagic&reg; and Kangen Water&reg; are trademarks of Enagic Co., Ltd.
         This email does not make medical claims.
       </p>

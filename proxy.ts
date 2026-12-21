@@ -19,7 +19,7 @@ function unauthorized() {
   return new NextResponse('Authentication required', {
     status: 401,
     headers: {
-      'WWW-Authenticate': 'Basic realm="Harmonized Home admin", charset="UTF-8"',
+      'WWW-Authenticate': 'Basic realm="PureWaveLiving admin", charset="UTF-8"',
       'X-Robots-Tag': 'noindex, nofollow',
     },
   });

@@ -9,7 +9,7 @@
  * Workers where that is one more thing to go wrong for an image that never
  * changes.
  *
- * The mark is the same droplet-and-house as components/Logo.tsx. If that
+ * The mark is the same droplet-and-wave as components/Logo.tsx. If that
  * changes, change it here too and re-run.
  */
 
@@ -26,10 +26,8 @@ const LINE = '#d9d6d0';
 const mark = (stroke, width = 2.4) => `
   <path d="M20 3.5c0 0 11.5 11.2 11.5 19.1C31.5 29.4 26.3 34.5 20 34.5S8.5 29.4 8.5 22.6C8.5 14.7 20 3.5 20 3.5Z"
         fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round"/>
-  <path d="M14.2 22.8 20 17.6l5.8 5.2"
-        fill="none" stroke="${stroke}" stroke-width="${width - 0.2}" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16.1 23.4v6.1h7.8v-6.1"
-        fill="none" stroke="${stroke}" stroke-width="${width - 0.2}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 23.5q3.5-4 7 0t7 0"
+        fill="none" stroke="${stroke}" stroke-width="${width - 0.2}" stroke-linecap="round"/>
 `;
 
 // ------------------------------------------------------------- favicon.svg
@@ -62,7 +60,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   </g>
 
   <text x="96" y="340" font-family="Verdana, DejaVu Sans, sans-serif"
-        font-size="62" font-weight="700" fill="${INK}">Harmonized Home</text>
+        font-size="62" font-weight="700" fill="${INK}">PureWaveLiving</text>
 
   <text x="96" y="404" font-family="Verdana, DejaVu Sans, sans-serif"
         font-size="29" fill="${MUTED}">Kangen water machines in Constan&#539;a</text>
@@ -73,7 +71,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
         font-size="26" fill="${MUTED}">Free demo at your home or workplace</text>
 
   <text x="96" y="556" font-family="Verdana, DejaVu Sans, sans-serif"
-        font-size="26" fill="${PRIMARY}" font-weight="700">harmonizedhome.com</text>
+        font-size="26" fill="${PRIMARY}" font-weight="700">purewaveliving.com</text>
 </svg>`;
 
 await writeFile('app/icon.svg', favicon);

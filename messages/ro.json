@@ -34,7 +34,7 @@
     "contact": "Contact"
   },
   "home": {
-    "metaTitle": "Harmonized Home — aparate de apă Kangen în Constanța",
+    "metaTitle": "PureWaveLiving — aparate de apă Kangen în Constanța",
     "metaDescription": "Aparate de apă Enagic Kangen pentru case și firme în Constanța. Programați o demonstrație gratuită cu Cristi, distribuitor independent pe care îl puteți suna. Plata în rate disponibilă.",
     "heroTitle": "Apă mai bună acasă și la birou, explicată de cineva pe care îl puteți suna.",
     "heroBody": "Sunt Cristi, distribuitor independent Enagic în Constanța. Vin cu aparatul la dumneavoastră, vă arăt cum funcționează la propriul robinet, răspund la întrebări și vă las să vă gândiți. Fără presiune, fără obligații.",
@@ -76,7 +76,7 @@
     "monthlyNote": "Pentru acest model există plată în rate lunare. Întrebați la demonstrație și primiți condițiile și totalul în scris.",
     "ctaDemo": "Programați o demonstrație pentru acest aparat",
     "ctaWhatsapp": "Întrebați pe WhatsApp",
-    "whatsappMessage": "Bună, Cristi. Am văzut {product} pe harmonizedhome.com și aș vrea să aflu mai multe.",
+    "whatsappMessage": "Bună, Cristi. Am văzut {product} pe purewaveliving.com și aș vrea să aflu mai multe.",
     "specsTitle": "Specificații",
     "careTitle": "Întreținere",
     "faqTitle": "Întrebări frecvente",
@@ -85,7 +85,7 @@
     "metaDescription": "{product} de la Enagic, prezentat și explicat în Constanța de Cristi, distribuitor independent. Programați o demonstrație gratuită. Plata în rate disponibilă."
   },
   "demo": {
-    "metaTitle": "Programați o demonstrație gratuită — Harmonized Home",
+    "metaTitle": "Programați o demonstrație gratuită — PureWaveLiving",
     "metaDescription": "Programați o demonstrație gratuită, fără obligații, la domiciliu sau la locul de muncă în Constanța. Cristi vine la dumneavoastră și explică cum funcționează aparatul la propriul robinet.",
     "title": "Programați o demonstrație gratuită",
     "intro": "Completați formularul și vă contactez pentru a stabili o oră. Demonstrația este gratuită, durează aproximativ o oră și nu vă obligă la nimic.",
@@ -138,7 +138,7 @@
     "demoForOnlineHint": "Alegeți această variantă dacă sunteți în afara Constanței — demonstrația se face printr-un apel video."
   },
   "offices": {
-    "metaTitle": "Aparate de apă pentru birouri și firme — Harmonized Home",
+    "metaTitle": "Aparate de apă pentru birouri și firme — PureWaveLiving",
     "metaDescription": "Aparate de apă Kangen pentru birouri, restaurante, cafenele, săli de sport, cabinete și școli în Constanța. Programați o vizită gratuită la fața locului cu Cristi.",
     "title": "Pentru birouri și firme",
     "intro": "Dacă echipa dumneavoastră bea apă la locul de muncă, deja plătiți pentru ea — în baxuri, în livrări, în spațiu de depozitare și în timpul cuiva. Vin la fața locului, mă uit la ce consumați în realitate și vă spun deschis dacă un aparat are sens pentru dumneavoastră.",
@@ -164,7 +164,7 @@
     "onlineNote": "Prea departe pentru o vizită la fața locului? Pot face prima întâlnire printr-un apel video și să vin ulterior doar dacă merită timpul dumneavoastră."
   },
   "blog": {
-    "metaTitle": "Blog — Harmonized Home",
+    "metaTitle": "Blog — PureWaveLiving",
     "metaDescription": "Explicații pe înțelesul tuturor despre aparatele de apă, filtre și alegerea unui model, scrise de Cristi, distribuitor independent Enagic în Constanța.",
     "title": "Blog",
     "intro": "Răspunsuri clare la întrebările care mi se pun cel mai des.",
@@ -188,7 +188,7 @@
     "contactForRights": "Pentru a exercita oricare dintre aceste drepturi, scrieți la {email}. Veți primi un răspuns în termen de 30 de zile."
   },
   "footer": {
-    "disclaimer": "Harmonized Home este administrat de Cristi, distribuitor independent Enagic. Enagic® și Kangen Water® sunt mărci înregistrate ale Enagic Co., Ltd. Acest site nu face afirmații medicale.",
+    "disclaimer": "PureWaveLiving este administrat de Cristi, distribuitor independent Enagic. Enagic® și Kangen Water® sunt mărci înregistrate ale Enagic Co., Ltd. Acest site nu face afirmații medicale.",
     "privacy": "Confidențialitate",
     "terms": "Termeni",
     "returns": "Retur",
@@ -196,7 +196,7 @@
     "sectionsNav": "Pagini",
     "sectionsLegal": "Legal",
     "sectionsContact": "Contact",
-    "copyright": "© {year} Harmonized Home"
+    "copyright": "© {year} PureWaveLiving"
   },
   "notFound": {
     "title": "Pagina nu a fost găsită",

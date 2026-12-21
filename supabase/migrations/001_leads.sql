@@ -1,4 +1,4 @@
--- Harmonized Home — leads schema
+-- PureWaveLiving — leads schema
 --
 -- Run against a Supabase project in the EU (Frankfurt) region.
 --

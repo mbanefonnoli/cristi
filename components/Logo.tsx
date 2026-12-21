@@ -1,13 +1,16 @@
 /**
- * Harmonized Home logo mark.
+ * PureWaveLiving logo mark.
  *
- * A droplet whose inner negative space reads as a house — "harmonized" +
- * "home" in one shape. Drawn as inline SVG rather than an image file so it
- * stays crisp at any size, costs no network request, and recolours itself
- * from the brand token (`currentColor`) if Cristi changes the green.
+ * The droplet outline is kept from the Harmonized Home mark — it still
+ * reads correctly for "Pure" and for water — but the house-shaped negative
+ * space inside it was drawn for a name with "Home" in it and no longer
+ * refers to anything under this name. It is replaced with a single wave
+ * line, the one word of the new name the old interior didn't carry.
  *
- * This is a working mark, not a finished identity. If Cristi commissions a
- * designer, replace this component and nothing else changes.
+ * Still inline SVG, still recolours from `currentColor`, same viewBox and
+ * stroke weights as before — only the interior changed. This remains a
+ * working mark, not a finished identity; if a designer is commissioned,
+ * replace this component and nothing else changes.
  */
 export function LogoMark({ className = '' }: { className?: string }) {
   return (
@@ -18,27 +21,19 @@ export function LogoMark({ className = '' }: { className?: string }) {
       className={className}
       fill="none"
     >
-      {/* Droplet outline */}
+      {/* Droplet outline, unchanged */}
       <path
         d="M20 3.5c0 0 11.5 11.2 11.5 19.1C31.5 29.4 26.3 34.5 20 34.5S8.5 29.4 8.5 22.6C8.5 14.7 20 3.5 20 3.5Z"
         stroke="currentColor"
         strokeWidth="2.4"
         strokeLinejoin="round"
       />
-      {/* House inside: roof + body, left open at the base so it reads as negative space */}
+      {/* A single wave, in place of the old house */}
       <path
-        d="M14.2 22.8 20 17.6l5.8 5.2"
+        d="M13 23.5q3.5-4 7 0t7 0"
         stroke="currentColor"
         strokeWidth="2.2"
         strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M16.1 23.4v6.1h7.8v-6.1"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
       />
     </svg>
   );
@@ -56,7 +51,7 @@ export function Logo({
     <span className={`flex items-center gap-2.5 ${className}`}>
       <LogoMark className={`${markClassName} shrink-0 text-primary`} />
       <span className="font-heading text-lg font-semibold leading-tight text-ink">
-        Harmonized Home
+        PureWaveLiving
       </span>
     </span>
   );

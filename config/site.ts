@@ -4,7 +4,7 @@
  */
 
 export const site = {
-  name: 'Harmonized Home',
+  name: 'PureWaveLiving',
   /** Full legal name of the person running the site. Appears on all four legal pages. */
   legalName: 'Cristi Shaddai',
   /**
@@ -39,7 +39,7 @@ export const site = {
     whatsapp: '40726872806',
   },
 
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://harmonizedhome.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://purewaveliving.com',
 
   /** Shown on the About section. TODO: replace with Cristi's own words. */
   ownerFirstName: 'Cristi',

@@ -34,7 +34,7 @@
     "contact": "Contact"
   },
   "home": {
-    "metaTitle": "Harmonized Home — Kangen water machines in Constanța",
+    "metaTitle": "PureWaveLiving — Kangen water machines in Constanța",
     "metaDescription": "Enagic Kangen water machines for homes and businesses in Constanța. Book a free demo with Cristi, an independent distributor you can call. Monthly payments available.",
     "heroTitle": "Better water at home and at work, explained by someone you can call.",
     "heroBody": "I am Cristi, an independent Enagic distributor in Constanța. I bring the machine to you, show you how it works on your own tap, answer your questions, and leave you to think about it. No pressure, no obligation.",
@@ -76,7 +76,7 @@
     "monthlyNote": "Monthly payments are available for this model. Ask at your demo and you will get the terms and the total in writing.",
     "ctaDemo": "Book a demo for this machine",
     "ctaWhatsapp": "Ask on WhatsApp",
-    "whatsappMessage": "Hello Cristi, I saw the {product} on harmonizedhome.com and I would like to know more.",
+    "whatsappMessage": "Hello Cristi, I saw the {product} on purewaveliving.com and I would like to know more.",
     "specsTitle": "Specifications",
     "careTitle": "Care and maintenance",
     "faqTitle": "Common questions",
@@ -85,7 +85,7 @@
     "metaDescription": "{product} from Enagic, shown and explained in Constanța by Cristi, an independent distributor. Book a free demo. Monthly payments available."
   },
   "demo": {
-    "metaTitle": "Book a free demo — Harmonized Home",
+    "metaTitle": "Book a free demo — PureWaveLiving",
     "metaDescription": "Book a free, no-obligation water machine demo at your home or workplace in Constanța. Cristi comes to you and explains how the machine works on your own tap.",
     "title": "Book a free demo",
     "intro": "Fill this in and I will get back to you to agree a time. The demo is free, it takes about an hour, and there is no obligation to buy anything.",
@@ -138,7 +138,7 @@
     "demoForOnlineHint": "Choose this if you are outside Constanța — the demo runs over a video call."
   },
   "offices": {
-    "metaTitle": "Water machines for offices and businesses — Harmonized Home",
+    "metaTitle": "Water machines for offices and businesses — PureWaveLiving",
     "metaDescription": "Kangen water machines for offices, restaurants, cafés, gyms, clinics and schools in Constanța. Book a free on-site visit with Cristi.",
     "title": "For offices and businesses",
     "intro": "If your team drinks water at work, you are already paying for it — in bottles, in deliveries, in storage space and in someone's time. I visit your site, look at what you actually use, and tell you plainly whether a machine makes sense for you.",
@@ -164,7 +164,7 @@
     "onlineNote": "Too far for a site visit? I can do the first meeting over a video call and come out later only if it is worth your time."
   },
   "blog": {
-    "metaTitle": "Blog — Harmonized Home",
+    "metaTitle": "Blog — PureWaveLiving",
     "metaDescription": "Plain explanations about water machines, filters and choosing a model, written by Cristi, an independent Enagic distributor in Constanța.",
     "title": "Blog",
     "intro": "Plain answers to the questions I get asked most often.",
@@ -188,7 +188,7 @@
     "contactForRights": "To exercise any of these rights, email {email}. You will get a reply within 30 days."
   },
   "footer": {
-    "disclaimer": "Harmonized Home is run by Cristi, an independent Enagic distributor. Enagic® and Kangen Water® are trademarks of Enagic Co., Ltd. This site does not make medical claims.",
+    "disclaimer": "PureWaveLiving is run by Cristi, an independent Enagic distributor. Enagic® and Kangen Water® are trademarks of Enagic Co., Ltd. This site does not make medical claims.",
     "privacy": "Privacy",
     "terms": "Terms",
     "returns": "Returns",
@@ -196,7 +196,7 @@
     "sectionsNav": "Pages",
     "sectionsLegal": "Legal",
     "sectionsContact": "Contact",
-    "copyright": "© {year} Harmonized Home"
+    "copyright": "© {year} PureWaveLiving"
   },
   "notFound": {
     "title": "Page not found",

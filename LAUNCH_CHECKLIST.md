@@ -1,4 +1,4 @@
-# Launch checklist — harmonizedhome.com
+# Launch checklist — purewaveliving.com
 
 Target launch: **10 December 2026.**
 
@@ -139,13 +139,13 @@ polish.
 - [ ] `EMAIL_FROM` set to a verified sender on that domain.
 - [x] SMS dropped. Twilio removed from the code, the dependencies and
       the privacy policy's processor list. Cristi is alerted by email.
-- [ ] Cloudflare Turnstile site created for `harmonizedhome.com`; site key and
+- [ ] Cloudflare Turnstile site created for `purewaveliving.com`; site key and
       secret key set.
 - [ ] `ADMIN_USER` and `ADMIN_PASSWORD` set to a strong, unique password
       stored in a password manager. `/admin` exposes every lead's personal
       data behind this one password.
 - [ ] Every secret in `.env.example` pushed with `pnpm wrangler secret put`.
-- [ ] `NEXT_PUBLIC_SITE_URL=https://harmonizedhome.com` in the build
+- [ ] `NEXT_PUBLIC_SITE_URL=https://purewaveliving.com` in the build
       environment (it is baked in at build time, not read at runtime).
 - [ ] Cloudflare Web Analytics enabled in the dashboard. It is cookieless,
       which is what keeps the no-consent-banner position valid.
@@ -161,11 +161,11 @@ polish.
 
 ### Domain
 
-- [ ] `harmonizedhome.com` purchased.
+- [ ] `purewaveliving.com` purchased.
 - [ ] Domain added in Cloudflare (Workers & Pages → Settings → Domains),
       apex and `www` both configured.
 - [ ] SSL certificate issued and the domain shows as active in Cloudflare.
-- [ ] `https://harmonizedhome.com` and `http://` both resolve to HTTPS.
+- [ ] `https://purewaveliving.com` and `http://` both resolve to HTTPS.
 - [ ] `www` redirects to the apex (or the other way — just pick one).
 
 ### End-to-end test
@@ -232,7 +232,7 @@ polish.
 
 - [ ] Every page has a unique `<title>` and meta description, in both languages
 - [ ] `hreflang` alternates correct on all pages (`en`, `ro`, `x-default`)
-- [ ] `https://harmonizedhome.com/sitemap.xml` loads and lists both languages
+- [ ] `https://purewaveliving.com/sitemap.xml` loads and lists both languages
 - [ ] `robots.txt` disallows `/admin`
 - [ ] `llms.txt` loads and reads correctly
 - [ ] `Product` JSON-LD validates, with **no `offers`** while price is null

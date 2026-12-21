@@ -15,7 +15,7 @@ export const RATE_LIMIT_WINDOW_MINUTES = 60;
  * by anyone who only has the database.
  */
 export function hashIp(ip: string): string {
-  const salt = process.env.SUPABASE_SERVICE_ROLE_KEY ?? 'harmonized-home';
+  const salt = process.env.SUPABASE_SERVICE_ROLE_KEY ?? 'purewaveliving';
   return createHash('sha256').update(`${salt}:${ip}`).digest('hex');
 }
 

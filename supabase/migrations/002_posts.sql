@@ -1,4 +1,4 @@
--- Harmonized Home — blog posts
+-- PureWaveLiving — blog posts
 --
 -- Moves blog content out of MDX files in the repo and into the database, so
 -- Cristi can write and publish from /admin without touching git.

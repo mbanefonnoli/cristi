@@ -46,9 +46,9 @@ const hasAddress = !site.legalAddress.startsWith('TODO');
 const ADDRESS_EN = hasAddress ? ` Postal address: ${site.legalAddress}.` : '';
 const ADDRESS_RO = hasAddress ? ` Adresa poștală: ${site.legalAddress}.` : '';
 
-const OPERATOR_EN = `This site is run by ${site.legalName}, a private individual based in ${site.city}, ${site.country}, acting as an independent Enagic distributor.${ADDRESS_EN} Contact: ${site.email}, ${site.phoneDisplay}. Harmonized Home is not Enagic Co., Ltd. and does not speak for it.`;
+const OPERATOR_EN = `This site is run by ${site.legalName}, a private individual based in ${site.city}, ${site.country}, acting as an independent Enagic distributor.${ADDRESS_EN} Contact: ${site.email}, ${site.phoneDisplay}. PureWaveLiving is not Enagic Co., Ltd. and does not speak for it.`;
 
-const OPERATOR_RO = `Acest site este administrat de ${site.legalName}, persoană fizică din ${site.city}, ${site.country}, în calitate de distribuitor independent Enagic.${ADDRESS_RO} Contact: ${site.email}, ${site.phoneDisplay}. Harmonized Home nu este Enagic Co., Ltd. și nu vorbește în numele acesteia.`;
+const OPERATOR_RO = `Acest site este administrat de ${site.legalName}, persoană fizică din ${site.city}, ${site.country}, în calitate de distribuitor independent Enagic.${ADDRESS_RO} Contact: ${site.email}, ${site.phoneDisplay}. PureWaveLiving nu este Enagic Co., Ltd. și nu vorbește în numele acesteia.`;
 
 // ---------------------------------------------------------------- English
 
