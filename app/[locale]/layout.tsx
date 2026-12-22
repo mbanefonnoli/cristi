@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { Analytics } from '@vercel/analytics/next';
+
 import '../globals.css';
 import { fontClassNames } from '@/lib/fonts';
 import { isLocale, locales, type Locale } from '@/i18n/routing';
@@ -103,14 +105,19 @@ export default async function LocaleLayout({
           <JsonLd data={webSiteSchema(locale as Locale)} />
         </NextIntlClientProvider>
         {/*
-          Analytics: Cloudflare Web Analytics, enabled in the Cloudflare
-          dashboard rather than by a script tag here. It is cookieless and
-          stores nothing in the visitor's browser, which is why this site
-          still needs no consent banner — see the cookies page.
+          Analytics: Vercel Web Analytics. The site moved hosts from
+          Cloudflare Workers to Vercel, and the dashboard-enabled Cloudflare
+          Web Analytics this slot originally reserved only works for traffic
+          actually proxied through Cloudflare's network — it doesn't see
+          anything once DNS points straight at Vercel. This is cookieless
+          and stores nothing in the visitor's browser, so the site still
+          needs no consent banner — see the cookies page.
 
-          If you ever swap it for something that sets a cookie, a consent
-          banner becomes mandatory and content/legal.ts must change too.
+          If this is ever swapped for something that sets a cookie, a
+          consent banner becomes mandatory and content/legal.ts must change
+          too.
         */}
+        <Analytics />
       </body>
     </html>
   );
